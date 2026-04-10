@@ -1,6 +1,8 @@
 
 # Field
 
+*This model accepts additional fields of type unknown.*
+
 ## Structure
 
 `Field`
@@ -10,14 +12,19 @@
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `field` | `string \| undefined` | Optional | Field name used on the sort |
-| `order` | [`OrderEnum \| undefined`](../../doc/models/order-enum.md) | Optional | Sort direction ASC/DESC |
+| `order` | [`Order \| undefined`](../../doc/models/order.md) | Optional | - |
+| `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
 ## Example (as JSON)
 
 ```json
 {
   "field": "last_name",
-  "order": "asc"
+  "order": "asc",
+  "exampleAdditionalProperty": {
+    "key1": "val1",
+    "key2": "val2"
+  }
 }
 ```
 

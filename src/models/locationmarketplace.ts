@@ -5,12 +5,13 @@
  */
 
 import {
-  expandoObject,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 
 export interface Locationmarketplace {
@@ -28,10 +29,10 @@ export interface Locationmarketplace {
   createdTs?: number | null;
   /** User ID Created the register */
   createdUserId?: string | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const locationmarketplaceSchema: Schema<Locationmarketplace> = expandoObject(
+export const locationmarketplaceSchema: Schema<Locationmarketplace> = typedExpandoObject(
   {
     locationId: ['location_id', optional(string())],
     marketplaceId: ['marketplace_id', optional(string())],
@@ -40,5 +41,7 @@ export const locationmarketplaceSchema: Schema<Locationmarketplace> = expandoObj
     id: ['id', optional(string())],
     createdTs: ['created_ts', optional(nullable(number()))],
     createdUserId: ['created_user_id', optional(nullable(string()))],
-  }
+  },
+  'additionalProperties',
+  optional(unknown())
 );

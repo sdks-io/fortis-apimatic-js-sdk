@@ -1,9 +1,11 @@
 
 # Response 417 Filter Channels
 
+*This model accepts additional fields of type unknown.*
+
 ## Structure
 
-`Response417filterChannels`
+`Response417FilterChannels`
 
 ## Fields
 
@@ -12,6 +14,7 @@
 | `statusCode` | `number \| undefined` | Optional | Response code |
 | `error` | `string \| undefined` | Optional | Expectation Failed |
 | `message` | `string \| undefined` | Optional | Channel filters are not set for this project |
+| `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
 ## Example (as JSON)
 
@@ -19,7 +22,11 @@
 {
   "statusCode": 417,
   "error": "Expectation Failed",
-  "message": "Channel filters are not set for this project"
+  "message": "Channel filters are not set for this project",
+  "exampleAdditionalProperty": {
+    "key1": "val1",
+    "key2": "val2"
+  }
 }
 ```
 

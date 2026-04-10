@@ -6,12 +6,13 @@
 
 import {
   bigint,
-  expandoObject,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 
 export interface Data {
@@ -27,14 +28,18 @@ export interface Data {
   error?: string | null;
   /** The date (in [Epoch Time](https://en.wikipedia.org/wiki/Unix_time)) this status register is set to expire. Usually 30 days after the request. */
   ttl?: bigint;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const dataSchema: Schema<Data> = expandoObject({
-  code: ['code', optional(string())],
-  type: ['type', optional(string())],
-  id: ['id', optional(string())],
-  progress: ['progress', optional(number())],
-  error: ['error', optional(nullable(string()))],
-  ttl: ['ttl', optional(bigint())],
-});
+export const dataSchema: Schema<Data> = typedExpandoObject(
+  {
+    code: ['code', optional(string())],
+    type: ['type', optional(string())],
+    id: ['id', optional(string())],
+    progress: ['progress', optional(number())],
+    error: ['error', optional(nullable(string()))],
+    ttl: ['ttl', optional(bigint())],
+  },
+  'additionalProperties',
+  optional(unknown())
+);

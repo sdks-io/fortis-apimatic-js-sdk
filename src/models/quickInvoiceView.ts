@@ -5,12 +5,13 @@
  */
 
 import {
-  expandoObject,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 
 export interface QuickInvoiceView {
@@ -22,12 +23,16 @@ export interface QuickInvoiceView {
   remoteIp?: string | null;
   /** Created Time Stamp */
   createdTs?: number | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const quickInvoiceViewSchema: Schema<QuickInvoiceView> = expandoObject({
-  id: ['id', optional(string())],
-  quickInvoiceId: ['quick_invoice_id', optional(string())],
-  remoteIp: ['remote_ip', optional(nullable(string()))],
-  createdTs: ['created_ts', optional(nullable(number()))],
-});
+export const quickInvoiceViewSchema: Schema<QuickInvoiceView> = typedExpandoObject(
+  {
+    id: ['id', optional(string())],
+    quickInvoiceId: ['quick_invoice_id', optional(string())],
+    remoteIp: ['remote_ip', optional(nullable(string()))],
+    createdTs: ['created_ts', optional(nullable(number()))],
+  },
+  'additionalProperties',
+  optional(unknown())
+);

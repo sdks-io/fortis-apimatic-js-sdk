@@ -5,11 +5,12 @@
  */
 
 import {
-  expandoObject,
   nullable,
   number,
   optional,
   Schema,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 
 /** A JSON of tip percents the JSON MUST contain only these three fields: percent_1, percent_2, percent_3 */
@@ -20,11 +21,15 @@ export interface TipPercents {
   percent2?: number | null;
   /** field can only contain a value from 0 to 99, if 1 field is NULL, all fields must be null. */
   percent3?: number | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const tipPercentsSchema: Schema<TipPercents> = expandoObject({
-  percent1: ['percent_1', optional(nullable(number()))],
-  percent2: ['percent_2', optional(nullable(number()))],
-  percent3: ['percent_3', optional(nullable(number()))],
-});
+export const tipPercentsSchema: Schema<TipPercents> = typedExpandoObject(
+  {
+    percent1: ['percent_1', optional(nullable(number()))],
+    percent2: ['percent_2', optional(nullable(number()))],
+    percent3: ['percent_3', optional(nullable(number()))],
+  },
+  'additionalProperties',
+  optional(unknown())
+);

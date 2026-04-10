@@ -5,14 +5,15 @@
  */
 
 import {
-  expandoObject,
   lazy,
   nullable,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
-import { BillingAddress5, billingAddress5Schema } from './billingAddress5.js';
+import { BillingAddress9, billingAddress9Schema } from './billingAddress9.js';
 import {
   V1TicketsRequestLocationId,
   v1TicketsRequestLocationIdSchema,
@@ -35,8 +36,7 @@ export interface V1TicketsRequest {
    * >
    */
   accountNumber: string;
-  /** Billing Address Object */
-  billingAddress?: BillingAddress5;
+  billingAddress?: BillingAddress9;
   /** Used to associate the Ticket with a Contact. */
   contactId?: string | null;
   /** Used to associate the Ticket with a Contact. */
@@ -45,19 +45,23 @@ export interface V1TicketsRequest {
   locationId?: V1TicketsRequestLocationId;
   /** Location Api Id */
   locationApiId?: string | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
 export const v1TicketsRequestSchema: Schema<V1TicketsRequest> = lazy(() =>
-  expandoObject({
-    accountHolderName: ['account_holder_name', optional(nullable(string()))],
-    expDate: ['exp_date', string()],
-    cvv: ['cvv', optional(nullable(string()))],
-    accountNumber: ['account_number', string()],
-    billingAddress: ['billing_address', optional(billingAddress5Schema)],
-    contactId: ['contact_id', optional(nullable(string()))],
-    contactApiId: ['contact_api_id', optional(nullable(string()))],
-    locationId: ['location_id', optional(v1TicketsRequestLocationIdSchema)],
-    locationApiId: ['location_api_id', optional(nullable(string()))],
-  })
+  typedExpandoObject(
+    {
+      accountHolderName: ['account_holder_name', optional(nullable(string()))],
+      expDate: ['exp_date', string()],
+      cvv: ['cvv', optional(nullable(string()))],
+      accountNumber: ['account_number', string()],
+      billingAddress: ['billing_address', optional(billingAddress9Schema)],
+      contactId: ['contact_id', optional(nullable(string()))],
+      contactApiId: ['contact_api_id', optional(nullable(string()))],
+      locationId: ['location_id', optional(v1TicketsRequestLocationIdSchema)],
+      locationApiId: ['location_api_id', optional(nullable(string()))],
+    },
+    'additionalProperties',
+    optional(unknown())
+  )
 );

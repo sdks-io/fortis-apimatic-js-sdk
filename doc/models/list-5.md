@@ -1,6 +1,8 @@
 
 # List 5
 
+*This model accepts additional fields of type unknown.*
+
 ## Structure
 
 `List5`
@@ -13,7 +15,7 @@
 | `createdTs` | `number \| undefined` | Optional | Created Time Stamp |
 | `modifiedTs` | `number \| undefined` | Optional | Modified Time Stamp |
 | `accountNumber` | `string \| null \| undefined` | Optional | Account number<br><br>**Constraints**: *Maximum Length*: `32`, *Pattern*: `^[a-zA-Z0-9\-_]+$` |
-| `address` | [`Address1 \| undefined`](../../doc/models/address-1.md) | Optional | Address |
+| `address` | [`Address6 \| undefined`](../../doc/models/address-6.md) | Optional | - |
 | `brandingDomainId` | `string \| null \| undefined` | Optional | GUID for Branding Domain<br><br>**Constraints**: *Pattern*: `^(([0-9a-fA-F\-]{24,36})\|(([0-9a-fA-F]{8})-(([0-9a-fA-F]{4}\-){3})([0-9a-fA-F]{12})))$` |
 | `contactEmailTrxReceiptDefault` | `boolean \| undefined` | Optional | If true, will email contact receipt for any transaction |
 | `defaultAch` | `string \| null \| undefined` | Optional | GUID for Location's default ACH Product Transaction<br><br>**Constraints**: *Minimum Length*: `24`, *Maximum Length*: `36` |
@@ -33,17 +35,18 @@
 | `showContactNotes` | `boolean \| undefined` | Optional | If set to true will show 'Notes' tab on Contact |
 | `showContactFiles` | `boolean \| undefined` | Optional | If set to true will show 'Files' tab on Contact |
 | `createdUserId` | `string \| null \| undefined` | Optional | User ID Created the register<br><br>**Constraints**: *Pattern*: `^(([0-9a-fA-F\-]{24,36})\|(([0-9a-fA-F]{8})-(([0-9a-fA-F]{4}\-){3})([0-9a-fA-F]{12})))$` |
-| `locationType` | [`LocationTypeEnum \| null \| undefined`](../../doc/models/location-type-enum.md) | Optional | Location Type |
+| `locationType` | `unknown \| undefined` | Optional | - |
 | `brandingDomainUrl` | `string \| null \| undefined` | Optional | Branding domain URL |
-| `brandingDomain` | [`BrandingDomain \| undefined`](../../doc/models/branding-domain.md) | Optional | Branding domain array |
+| `brandingDomain` | [`BrandingDomain2 \| undefined`](../../doc/models/branding-domain-2.md) | Optional | - |
 | `productTransactions` | [`ProductTransaction1[] \| undefined`](../../doc/models/product-transaction-1.md) | Optional | Product Transactions array |
-| `productFile` | [`ProductFile \| undefined`](../../doc/models/product-file.md) | Optional | Product file array |
-| `productAccountvault` | [`ProductAccountvault \| undefined`](../../doc/models/product-accountvault.md) | Optional | Product Token array (legacy) |
-| `productToken` | [`ProductToken \| undefined`](../../doc/models/product-token.md) | Optional | Product Token array |
-| `productRecurring` | [`ProductRecurring \| undefined`](../../doc/models/product-recurring.md) | Optional | Product recurring array |
+| `productFile` | [`ProductFile1 \| undefined`](../../doc/models/product-file-1.md) | Optional | - |
+| `productAccountvault` | [`ProductAccountvault1 \| undefined`](../../doc/models/product-accountvault-1.md) | Optional | - |
+| `productToken` | [`ProductToken1 \| undefined`](../../doc/models/product-token-1.md) | Optional | - |
+| `productRecurring` | [`ProductRecurring1 \| undefined`](../../doc/models/product-recurring-1.md) | Optional | - |
 | `tags` | [`Tag[] \| undefined`](../../doc/models/tag.md) | Optional | Tags array |
 | `terminals` | [`Terminal2[] \| undefined`](../../doc/models/terminal-2.md) | Optional | Terminals array |
 | `additionalAccess` | [`AdditionalAccess \| undefined`](../../doc/models/additional-access.md) | Optional | - |
+| `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
 ## Example (as JSON)
 
@@ -72,14 +75,24 @@
   "show_contact_notes": true,
   "show_contact_files": true,
   "created_user_id": "11e95f8ec39de8fbdb0a4f1a",
-  "location_type": "merchant",
   "branding_domain_url": "subdomain.sandbox.domain.com",
   "address": {
     "city": "city6",
     "state": "state2",
     "postal_code": "postal_code8",
-    "country": "US",
-    "street": "street6"
+    "country": {
+      "key1": "val1",
+      "key2": "val2"
+    },
+    "street": "street6",
+    "exampleAdditionalProperty": {
+      "key1": "val1",
+      "key2": "val2"
+    }
+  },
+  "exampleAdditionalProperty": {
+    "key1": "val1",
+    "key2": "val2"
   }
 }
 ```

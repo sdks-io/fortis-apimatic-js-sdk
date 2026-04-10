@@ -6,16 +6,17 @@
 
 import {
   array,
-  expandoObject,
   lazy,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 import { ChangelogDetail, changelogDetailSchema } from './changelogDetail.js';
-import { User, userSchema } from './user.js';
+import { User4, user4Schema } from './user4.js';
 
 export interface Changelog {
   /** Change Log ID */
@@ -32,23 +33,26 @@ export interface Changelog {
   userId?: string | null;
   /** Change Log Details */
   changelogDetails?: ChangelogDetail[];
-  /** User */
-  user?: User;
-  [key: string]: unknown;
+  user?: User4;
+  additionalProperties?: Record<string, unknown>;
 }
 
 export const changelogSchema: Schema<Changelog> = lazy(() =>
-  expandoObject({
-    id: ['id', optional(string())],
-    createdTs: ['created_ts', optional(nullable(number()))],
-    action: ['action', optional(nullable(string()))],
-    model: ['model', optional(nullable(string()))],
-    modelId: ['model_id', optional(nullable(string()))],
-    userId: ['user_id', optional(nullable(string()))],
-    changelogDetails: [
-      'changelog_details',
-      optional(array(changelogDetailSchema)),
-    ],
-    user: ['user', optional(userSchema)],
-  })
+  typedExpandoObject(
+    {
+      id: ['id', optional(string())],
+      createdTs: ['created_ts', optional(nullable(number()))],
+      action: ['action', optional(nullable(string()))],
+      model: ['model', optional(nullable(string()))],
+      modelId: ['model_id', optional(nullable(string()))],
+      userId: ['user_id', optional(nullable(string()))],
+      changelogDetails: [
+        'changelog_details',
+        optional(array(changelogDetailSchema)),
+      ],
+      user: ['user', optional(user4Schema)],
+    },
+    'additionalProperties',
+    optional(unknown())
+  )
 );

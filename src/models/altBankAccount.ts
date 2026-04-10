@@ -5,11 +5,12 @@
  */
 
 import {
-  expandoObject,
   nullable,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 
 /** The Alternative Bank Account. */
@@ -22,12 +23,16 @@ export interface AltBankAccount {
   accountHolderName?: string | null;
   /** Deposit type. */
   depositType?: string | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const altBankAccountSchema: Schema<AltBankAccount> = expandoObject({
-  routingNumber: ['routing_number', optional(nullable(string()))],
-  accountNumber: ['account_number', optional(nullable(string()))],
-  accountHolderName: ['account_holder_name', optional(nullable(string()))],
-  depositType: ['deposit_type', optional(nullable(string()))],
-});
+export const altBankAccountSchema: Schema<AltBankAccount> = typedExpandoObject(
+  {
+    routingNumber: ['routing_number', optional(nullable(string()))],
+    accountNumber: ['account_number', optional(nullable(string()))],
+    accountHolderName: ['account_holder_name', optional(nullable(string()))],
+    depositType: ['deposit_type', optional(nullable(string()))],
+  },
+  'additionalProperties',
+  optional(unknown())
+);

@@ -7,18 +7,19 @@
 import {
   bigint,
   boolean,
-  expandoObject,
   lazy,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 import {
-  FieldConfiguration,
-  fieldConfigurationSchema,
-} from './fieldConfiguration.js';
+  FieldConfiguration2,
+  fieldConfiguration2Schema,
+} from './fieldConfiguration2.js';
 
 /** Hosted Payment Page Information on `expand` */
 export interface HostedPaymentPage {
@@ -42,8 +43,7 @@ export interface HostedPaymentPage {
   redirectUrlOnApprove?: string | null;
   /** Redirect Url On Decline */
   redirectUrlOnDecline?: string | null;
-  /** field_configuration */
-  fieldConfiguration?: FieldConfiguration;
+  fieldConfiguration?: FieldConfiguration2;
   /** Encryption Key */
   encryptionKey?: string | null;
   /** Stylesheet Url */
@@ -62,39 +62,43 @@ export interface HostedPaymentPage {
   createdUserId?: string | null;
   /** System generated id for user who created record */
   modifiedUserId?: string | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
 export const hostedPaymentPageSchema: Schema<HostedPaymentPage> = lazy(() =>
-  expandoObject({
-    userId: ['user_id', optional(nullable(string()))],
-    locationId: ['location_id', optional(nullable(string()))],
-    locationApiId: ['location_api_id', optional(nullable(string()))],
-    productTransactionId: ['product_transaction_id', optional(string())],
-    title: ['title', optional(string())],
-    redirectUrlDelay: ['redirect_url_delay', optional(nullable(number()))],
-    minPaymentAmount: ['min_payment_amount', optional(nullable(number()))],
-    maxPaymentAmount: ['max_payment_amount', optional(nullable(bigint()))],
-    redirectUrlOnApprove: [
-      'redirect_url_on_approve',
-      optional(nullable(string())),
-    ],
-    redirectUrlOnDecline: [
-      'redirect_url_on_decline',
-      optional(nullable(string())),
-    ],
-    fieldConfiguration: [
-      'field_configuration',
-      optional(fieldConfigurationSchema),
-    ],
-    encryptionKey: ['encryption_key', optional(nullable(string()))],
-    stylesheetUrl: ['stylesheet_url', optional(nullable(string()))],
-    parentSendMessage: ['parent_send_message', optional(boolean())],
-    hideOptionalFields: ['hide_optional_fields', optional(boolean())],
-    id: ['id', optional(string())],
-    createdTs: ['created_ts', optional(number())],
-    modifiedTs: ['modified_ts', optional(number())],
-    createdUserId: ['created_user_id', optional(nullable(string()))],
-    modifiedUserId: ['modified_user_id', optional(nullable(string()))],
-  })
+  typedExpandoObject(
+    {
+      userId: ['user_id', optional(nullable(string()))],
+      locationId: ['location_id', optional(nullable(string()))],
+      locationApiId: ['location_api_id', optional(nullable(string()))],
+      productTransactionId: ['product_transaction_id', optional(string())],
+      title: ['title', optional(string())],
+      redirectUrlDelay: ['redirect_url_delay', optional(nullable(number()))],
+      minPaymentAmount: ['min_payment_amount', optional(nullable(number()))],
+      maxPaymentAmount: ['max_payment_amount', optional(nullable(bigint()))],
+      redirectUrlOnApprove: [
+        'redirect_url_on_approve',
+        optional(nullable(string())),
+      ],
+      redirectUrlOnDecline: [
+        'redirect_url_on_decline',
+        optional(nullable(string())),
+      ],
+      fieldConfiguration: [
+        'field_configuration',
+        optional(fieldConfiguration2Schema),
+      ],
+      encryptionKey: ['encryption_key', optional(nullable(string()))],
+      stylesheetUrl: ['stylesheet_url', optional(nullable(string()))],
+      parentSendMessage: ['parent_send_message', optional(boolean())],
+      hideOptionalFields: ['hide_optional_fields', optional(boolean())],
+      id: ['id', optional(string())],
+      createdTs: ['created_ts', optional(number())],
+      modifiedTs: ['modified_ts', optional(number())],
+      createdUserId: ['created_user_id', optional(nullable(string()))],
+      modifiedUserId: ['modified_user_id', optional(nullable(string()))],
+    },
+    'additionalProperties',
+    optional(unknown())
+  )
 );

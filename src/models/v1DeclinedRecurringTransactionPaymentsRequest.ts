@@ -7,15 +7,16 @@
 import {
   array,
   boolean,
-  expandoObject,
   lazy,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
-import { BillingAddress, billingAddressSchema } from './billingAddress.js';
+import { BillingAddress7, billingAddress7Schema } from './billingAddress7.js';
 
 export interface V1DeclinedRecurringTransactionPaymentsRequest {
   /** Declined Recurring Transaction Id */
@@ -30,8 +31,7 @@ export interface V1DeclinedRecurringTransactionPaymentsRequest {
   transactionAmount: number;
   /** Description */
   description?: string;
-  /** Billing Address Object */
-  billingAddress?: BillingAddress;
+  billingAddress?: BillingAddress7;
   /** Tags */
   tags?: string[] | null;
   /** Replace AccountVault */
@@ -44,27 +44,34 @@ export interface V1DeclinedRecurringTransactionPaymentsRequest {
   subtotalAmount?: number | null;
   /** Surcharge Amount */
   surchargeAmount?: number | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
 export const v1DeclinedRecurringTransactionPaymentsRequestSchema: Schema<V1DeclinedRecurringTransactionPaymentsRequest> = lazy(
   () =>
-    expandoObject({
-      declinedRecurringTransactionId: [
-        'declined_recurring_transaction_id',
-        string(),
-      ],
-      accountNumber: ['account_number', string()],
-      accountHolderName: ['account_holder_name', optional(nullable(string()))],
-      expDate: ['exp_date', string()],
-      transactionAmount: ['transaction_amount', number()],
-      description: ['description', optional(string())],
-      billingAddress: ['billing_address', optional(billingAddressSchema)],
-      tags: ['tags', optional(nullable(array(string())))],
-      replaceAccountVault: ['replace_account_vault', optional(boolean())],
-      saveAccount: ['save_account', optional(boolean())],
-      saveAccountTitle: ['save_account_title', optional(nullable(string()))],
-      subtotalAmount: ['subtotal_amount', optional(nullable(number()))],
-      surchargeAmount: ['surcharge_amount', optional(nullable(number()))],
-    })
+    typedExpandoObject(
+      {
+        declinedRecurringTransactionId: [
+          'declined_recurring_transaction_id',
+          string(),
+        ],
+        accountNumber: ['account_number', string()],
+        accountHolderName: [
+          'account_holder_name',
+          optional(nullable(string())),
+        ],
+        expDate: ['exp_date', string()],
+        transactionAmount: ['transaction_amount', number()],
+        description: ['description', optional(string())],
+        billingAddress: ['billing_address', optional(billingAddress7Schema)],
+        tags: ['tags', optional(nullable(array(string())))],
+        replaceAccountVault: ['replace_account_vault', optional(boolean())],
+        saveAccount: ['save_account', optional(boolean())],
+        saveAccountTitle: ['save_account_title', optional(nullable(string()))],
+        subtotalAmount: ['subtotal_amount', optional(nullable(number()))],
+        surchargeAmount: ['surcharge_amount', optional(nullable(number()))],
+      },
+      'additionalProperties',
+      optional(unknown())
+    )
 );

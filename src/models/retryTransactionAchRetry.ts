@@ -5,12 +5,13 @@
  */
 
 import {
-  expandoObject,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 
 /** [object Object] */
@@ -29,10 +30,10 @@ export interface RetryTransactionAchRetry {
   createdTs?: number;
   /** User ID Created the register */
   createdUserId?: string;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const retryTransactionAchRetrySchema: Schema<RetryTransactionAchRetry> = expandoObject(
+export const retryTransactionAchRetrySchema: Schema<RetryTransactionAchRetry> = typedExpandoObject(
   {
     rejectedTransactionId: ['rejected_transaction_id', optional(string())],
     returnFee: ['return_fee', optional(nullable(number()))],
@@ -41,5 +42,7 @@ export const retryTransactionAchRetrySchema: Schema<RetryTransactionAchRetry> = 
     returnFeeTransactionId: ['return_fee_transaction_id', optional(string())],
     createdTs: ['created_ts', optional(number())],
     createdUserId: ['created_user_id', optional(string())],
-  }
+  },
+  'additionalProperties',
+  optional(unknown())
 );

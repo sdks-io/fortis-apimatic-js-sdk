@@ -3,6 +3,8 @@
 
 Branding domain array
 
+*This model accepts additional fields of type unknown.*
+
 ## Structure
 
 `BrandingDomain`
@@ -18,7 +20,7 @@ Branding domain array
 | `allowContactSignup` | `boolean \| undefined` | Optional | Allow Contact Signup. |
 | `allowContactRegistration` | `boolean \| undefined` | Optional | Allow Contact Registration. |
 | `allowContactLogin` | `boolean \| undefined` | Optional | Allow Contact Login. |
-| `registrationFields` | [`RegistrationFieldEnum[] \| undefined`](../../doc/models/registration-field-enum.md) | Optional | Registration Fields |
+| `registrationFields` | [`RegistrationField[] \| undefined`](../../doc/models/registration-field.md) | Optional | Registration Fields |
 | `companyName` | `string \| null \| undefined` | Optional | Company Name.<br><br>**Constraints**: *Maximum Length*: `32` |
 | `navColor` | `string \| null \| undefined` | Optional | Nav Color.<br><br>**Constraints**: *Maximum Length*: `7` |
 | `buttonPrimaryColor` | `string \| null \| undefined` | Optional | Button Primary Color.<br><br>**Constraints**: *Maximum Length*: `7` |
@@ -38,12 +40,13 @@ Branding domain array
 | `customJavascript` | `string \| null \| undefined` | Optional | Custom Javascript.<br><br>**Constraints**: *Maximum Length*: `2048`, *Pattern*: `^<script\b[^>]*>([\s\S]*?)<\/script>$` |
 | `customTheme` | `string \| null \| undefined` | Optional | Custom Theme<br><br>**Constraints**: *Maximum Length*: `48` |
 | `customCss` | `string \| null \| undefined` | Optional | Custom CSS<br><br>**Constraints**: *Maximum Length*: `2048` |
-| `contactUserDefaultEntryPage` | [`ContactUserDefaultEntryPageEnum \| null \| undefined`](../../doc/models/contact-user-default-entry-page-enum.md) | Optional | Contact User Default Entry Page |
+| `contactUserDefaultEntryPage` | `unknown \| undefined` | Optional | - |
 | `contactUserDefaultAuthRoles` | `unknown[] \| undefined` | Optional | Contact User Default Auth Role |
 | `customStylesheetUrl` | `string \| null \| undefined` | Optional | Custom Stylesheet URL<br><br>**Constraints**: *Maximum Length*: `256` |
 | `id` | `string \| undefined` | Optional | Id<br><br>**Constraints**: *Pattern*: `^(([0-9a-fA-F\-]{24,36})\|(([0-9a-fA-F]{8})-(([0-9a-fA-F]{4}\-){3})([0-9a-fA-F]{12})))$` |
 | `createdTs` | `number \| undefined` | Optional | Created Time Stamp |
 | `modifiedTs` | `number \| undefined` | Optional | Modified Time Stamp |
+| `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
 ## Example (as JSON)
 
@@ -61,12 +64,15 @@ Branding domain array
   ],
   "email_reply_to": "email@domain.com",
   "email": "email@domain.com",
-  "contact_user_default_entry_page": "dashboard",
   "custom_stylesheet_url": "https://127.0.0.1/receiver",
   "id": "11e95f8ec39de8fbdb0a4f1a",
   "created_ts": 1422040992,
   "modified_ts": 1422040992,
-  "logo": "logo6"
+  "logo": "logo6",
+  "exampleAdditionalProperty": {
+    "key1": "val1",
+    "key2": "val2"
+  }
 }
 ```
 

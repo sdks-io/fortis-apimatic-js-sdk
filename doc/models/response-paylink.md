@@ -1,6 +1,8 @@
 
 # Response Paylink
 
+*This model accepts additional fields of type unknown.*
+
 ## Structure
 
 `ResponsePaylink`
@@ -9,8 +11,9 @@
 
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
-| `type` | [`Type53Enum \| undefined`](../../doc/models/type-53-enum.md) | Optional | Resource Type<br><br>**Default**: `Type53Enum.Paylink` |
+| `type` | [`Type53 \| undefined`](../../doc/models/type-53.md) | Optional | - |
 | `data` | [`Data16 \| undefined`](../../doc/models/data-16.md) | Optional | - |
+| `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
 ## Example (as JSON)
 
@@ -22,7 +25,15 @@
     "cc_product_transaction_id": "cc_product_transaction_id2",
     "email": "email6",
     "amount_due": 196,
-    "location_api_id": "location_api_id0"
+    "location_api_id": "location_api_id0",
+    "exampleAdditionalProperty": {
+      "key1": "val1",
+      "key2": "val2"
+    }
+  },
+  "exampleAdditionalProperty": {
+    "key1": "val1",
+    "key2": "val2"
   }
 }
 ```

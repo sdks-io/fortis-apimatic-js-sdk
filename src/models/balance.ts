@@ -5,12 +5,13 @@
  */
 
 import {
-  expandoObject,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 
 export interface Balance {
@@ -20,11 +21,15 @@ export interface Balance {
   accountType?: string | null;
   /** The amount of balance */
   amount?: number | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const balanceSchema: Schema<Balance> = expandoObject({
-  amountType: ['amount_type', optional(nullable(string()))],
-  accountType: ['account_type', optional(nullable(string()))],
-  amount: ['amount', optional(nullable(number()))],
-});
+export const balanceSchema: Schema<Balance> = typedExpandoObject(
+  {
+    amountType: ['amount_type', optional(nullable(string()))],
+    accountType: ['account_type', optional(nullable(string()))],
+    amount: ['amount', optional(nullable(number()))],
+  },
+  'additionalProperties',
+  optional(unknown())
+);

@@ -7,30 +7,26 @@
 import {
   array,
   boolean,
-  expandoObject,
   lazy,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
-import { Address, addressSchema } from './address.js';
+import { Address4, address4Schema } from './address4.js';
 import { Changelog, changelogSchema } from './changelog.js';
-import { Children, childrenSchema } from './children.js';
-import { CreatedUser, createdUserSchema } from './createdUser.js';
-import { EmailBlacklist, emailBlacklistSchema } from './emailBlacklist.js';
-import { Location, locationSchema } from './location.js';
-import { Parent, parentSchema } from './parent.js';
+import { Children1, children1Schema } from './children1.js';
+import { EmailBlacklist1, emailBlacklist1Schema } from './emailBlacklist1.js';
+import { Location18, location18Schema } from './location18.js';
+import { Parent5, parent5Schema } from './parent5.js';
 import { PostbackLog, postbackLogSchema } from './postbackLog.js';
 import { ReceivedEmail, receivedEmailSchema } from './receivedEmail.js';
 import { Recurring, recurringSchema } from './recurring.js';
-import { SmsBlacklist, smsBlacklistSchema } from './smsBlacklist.js';
-import {
-  UpdateIfExistsEnum,
-  updateIfExistsEnumSchema,
-} from './updateIfExistsEnum.js';
-import { User1, user1Schema } from './user1.js';
+import { SmsBlacklist1, smsBlacklist1Schema } from './smsBlacklist1.js';
+import { User9, user9Schema } from './user9.js';
 
 export interface Data2 {
   /** Location ID */
@@ -47,8 +43,7 @@ export interface Data2 {
   cellPhone?: string | null;
   /** Balance */
   balance?: number | null;
-  /** Address of contact */
-  address?: Address;
+  address?: Address4;
   /** Company Name */
   companyName?: string | null;
   /** Header Message */
@@ -71,8 +66,7 @@ export interface Data2 {
   cellPhoneCountryCode?: string | null;
   /** Header Message Type */
   headerMessageType?: number;
-  /** Update If Exists */
-  updateIfExists?: UpdateIfExistsEnum | null;
+  updateIfExists?: unknown;
   /** Custom field 1 for api users to store custom data */
   contactC1?: string | null;
   /** Custom field 2 for api users to store custom data */
@@ -99,85 +93,79 @@ export interface Data2 {
   receivedEmails?: ReceivedEmail[];
   /** Is Deletable Information on `expand` */
   isDeletable?: boolean;
-  /** Location Information on `expand` */
-  location?: Location;
-  /** User Information on `expand` */
-  user?: User1;
+  location?: Location18;
+  user?: User9;
   /** Recurring Information on `expand` */
   recurrings?: Recurring[];
-  /** Email Blacklist Information on `expand` */
-  emailBlacklist?: EmailBlacklist;
-  /** Sms Blacklist Information on `expand` */
-  smsBlacklist?: SmsBlacklist;
+  emailBlacklist?: EmailBlacklist1;
+  smsBlacklist?: SmsBlacklist1;
   /** Changelog Information on `expand` */
   changelogs?: Changelog[];
   /** Postback Log Information on `expand` */
   postbackLogs?: PostbackLog[];
-  /** User Information on `expand` */
-  createdUser?: CreatedUser;
-  /** Parent Information on `expand` */
-  parent?: Parent;
-  /** Children Information on `expand` */
-  children?: Children;
-  [key: string]: unknown;
+  createdUser?: User9;
+  parent?: Parent5;
+  children?: Children1;
+  additionalProperties?: Record<string, unknown>;
 }
 
 export const data2Schema: Schema<Data2> = lazy(() =>
-  expandoObject({
-    locationId: ['location_id', optional(string())],
-    accountNumber: ['account_number', optional(nullable(string()))],
-    contactApiId: ['contact_api_id', optional(nullable(string()))],
-    firstName: ['first_name', optional(nullable(string()))],
-    lastName: ['last_name', optional(string())],
-    cellPhone: ['cell_phone', optional(nullable(string()))],
-    balance: ['balance', optional(nullable(number()))],
-    address: ['address', optional(addressSchema)],
-    companyName: ['company_name', optional(nullable(string()))],
-    headerMessage: ['header_message', optional(nullable(string()))],
-    dateOfBirth: ['date_of_birth', optional(nullable(string()))],
-    emailTrxReceipt: ['email_trx_receipt', optional(boolean())],
-    homePhone: ['home_phone', optional(nullable(string()))],
-    officePhone: ['office_phone', optional(nullable(string()))],
-    officePhoneExt: ['office_phone_ext', optional(nullable(string()))],
-    homePhoneCountryCode: [
-      'home_phone_country_code',
-      optional(nullable(string())),
-    ],
-    officePhoneCountryCode: [
-      'office_phone_country_code',
-      optional(nullable(string())),
-    ],
-    cellPhoneCountryCode: [
-      'cell_phone_country_code',
-      optional(nullable(string())),
-    ],
-    headerMessageType: ['header_message_type', optional(number())],
-    updateIfExists: [
-      'update_if_exists',
-      optional(nullable(updateIfExistsEnumSchema)),
-    ],
-    contactC1: ['contact_c1', optional(nullable(string()))],
-    contactC2: ['contact_c2', optional(nullable(string()))],
-    contactC3: ['contact_c3', optional(nullable(string()))],
-    parentId: ['parent_id', optional(nullable(string()))],
-    email: ['email', optional(nullable(string()))],
-    tokenImportId: ['token_import_id', optional(nullable(string()))],
-    id: ['id', optional(string())],
-    createdTs: ['created_ts', optional(number())],
-    modifiedTs: ['modified_ts', optional(number())],
-    active: ['active', optional(boolean())],
-    createdUserId: ['created_user_id', optional(nullable(string()))],
-    receivedEmails: ['received_emails', optional(array(receivedEmailSchema))],
-    isDeletable: ['is_deletable', optional(boolean())],
-    location: ['location', optional(locationSchema)],
-    user: ['user', optional(user1Schema)],
-    recurrings: ['recurrings', optional(array(recurringSchema))],
-    emailBlacklist: ['email_blacklist', optional(emailBlacklistSchema)],
-    smsBlacklist: ['sms_blacklist', optional(smsBlacklistSchema)],
-    changelogs: ['changelogs', optional(array(changelogSchema))],
-    postbackLogs: ['postback_logs', optional(array(postbackLogSchema))],
-    createdUser: ['created_user', optional(createdUserSchema)],
-    parent: ['parent', optional(parentSchema)],
-    children: ['children', optional(childrenSchema)],
-  })
+  typedExpandoObject(
+    {
+      locationId: ['location_id', optional(string())],
+      accountNumber: ['account_number', optional(nullable(string()))],
+      contactApiId: ['contact_api_id', optional(nullable(string()))],
+      firstName: ['first_name', optional(nullable(string()))],
+      lastName: ['last_name', optional(string())],
+      cellPhone: ['cell_phone', optional(nullable(string()))],
+      balance: ['balance', optional(nullable(number()))],
+      address: ['address', optional(address4Schema)],
+      companyName: ['company_name', optional(nullable(string()))],
+      headerMessage: ['header_message', optional(nullable(string()))],
+      dateOfBirth: ['date_of_birth', optional(nullable(string()))],
+      emailTrxReceipt: ['email_trx_receipt', optional(boolean())],
+      homePhone: ['home_phone', optional(nullable(string()))],
+      officePhone: ['office_phone', optional(nullable(string()))],
+      officePhoneExt: ['office_phone_ext', optional(nullable(string()))],
+      homePhoneCountryCode: [
+        'home_phone_country_code',
+        optional(nullable(string())),
+      ],
+      officePhoneCountryCode: [
+        'office_phone_country_code',
+        optional(nullable(string())),
+      ],
+      cellPhoneCountryCode: [
+        'cell_phone_country_code',
+        optional(nullable(string())),
+      ],
+      headerMessageType: ['header_message_type', optional(number())],
+      updateIfExists: ['update_if_exists', optional(unknown())],
+      contactC1: ['contact_c1', optional(nullable(string()))],
+      contactC2: ['contact_c2', optional(nullable(string()))],
+      contactC3: ['contact_c3', optional(nullable(string()))],
+      parentId: ['parent_id', optional(nullable(string()))],
+      email: ['email', optional(nullable(string()))],
+      tokenImportId: ['token_import_id', optional(nullable(string()))],
+      id: ['id', optional(string())],
+      createdTs: ['created_ts', optional(number())],
+      modifiedTs: ['modified_ts', optional(number())],
+      active: ['active', optional(boolean())],
+      createdUserId: ['created_user_id', optional(nullable(string()))],
+      receivedEmails: ['received_emails', optional(array(receivedEmailSchema))],
+      isDeletable: ['is_deletable', optional(boolean())],
+      location: ['location', optional(location18Schema)],
+      user: ['user', optional(user9Schema)],
+      recurrings: ['recurrings', optional(array(recurringSchema))],
+      emailBlacklist: ['email_blacklist', optional(emailBlacklist1Schema)],
+      smsBlacklist: ['sms_blacklist', optional(smsBlacklist1Schema)],
+      changelogs: ['changelogs', optional(array(changelogSchema))],
+      postbackLogs: ['postback_logs', optional(array(postbackLogSchema))],
+      createdUser: ['created_user', optional(user9Schema)],
+      parent: ['parent', optional(parent5Schema)],
+      children: ['children', optional(children1Schema)],
+    },
+    'additionalProperties',
+    optional(unknown())
+  )
 );

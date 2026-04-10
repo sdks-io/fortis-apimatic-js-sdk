@@ -5,12 +5,13 @@
  */
 
 import {
-  expandoObject,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 
 export interface TransactionSplit {
@@ -26,14 +27,18 @@ export interface TransactionSplit {
   createdTs?: number;
   /** User ID Created the register */
   createdUserId?: string | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const transactionSplitSchema: Schema<TransactionSplit> = expandoObject({
-  transactionId: ['transaction_id', optional(string())],
-  contactId: ['contact_id', optional(string())],
-  amount: ['amount', optional(number())],
-  id: ['id', optional(string())],
-  createdTs: ['created_ts', optional(number())],
-  createdUserId: ['created_user_id', optional(nullable(string()))],
-});
+export const transactionSplitSchema: Schema<TransactionSplit> = typedExpandoObject(
+  {
+    transactionId: ['transaction_id', optional(string())],
+    contactId: ['contact_id', optional(string())],
+    amount: ['amount', optional(number())],
+    id: ['id', optional(string())],
+    createdTs: ['created_ts', optional(number())],
+    createdUserId: ['created_user_id', optional(nullable(string()))],
+  },
+  'additionalProperties',
+  optional(unknown())
+);

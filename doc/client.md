@@ -5,10 +5,11 @@ The following parameters are configurable for the API Client:
 
 | Parameter | Type | Description |
 |  --- | --- | --- |
-| environment | [`Environment`](../README.md#environments) | The API environment. <br> **Default: `Environment.Sandbox`** |
+| environment | [`Environment`](../README.md#environments) | The API environment. <br> **Default: `Environment.Production`** |
 | timeout | `number` | Timeout for API calls.<br>*Default*: `0` |
 | httpClientOptions | [`Partial<HttpClientOptions>`](../doc/http-client-options.md) | Stable configurable http client options. |
 | unstableHttpClientOptions | `any` | Unstable configurable http client options. |
+| logging | [`PartialLoggingOptions`](../doc/partial-logging-options.md) | Logging Configuration to enable logging |
 | userIdCredentials | [`UserIdCredentials`](auth/custom-header-signature.md) | The credential object for userId |
 | userApiKeyCredentials | [`UserApiKeyCredentials`](auth/custom-header-signature-1.md) | The credential object for userApiKey |
 | developerIdCredentials | [`DeveloperIdCredentials`](auth/custom-header-signature-2.md) | The credential object for developerId |
@@ -19,7 +20,7 @@ The API client can be initialized as follows:
 ## Code-Based Client Initialization
 
 ```ts
-import { Client, Environment } from 'fortis-apimatic-sdk';
+import { Client, Environment, LogLevel } from 'fortis-apimatic-sdk';
 
 const client = new Client({
   userIdCredentials: {
@@ -35,7 +36,16 @@ const client = new Client({
     'access-token': 'access-token'
   },
   timeout: 0,
-  environment: Environment.Sandbox,
+  environment: Environment.Production,
+  logging: {
+    logLevel: LogLevel.Info,
+    logRequest: {
+      logBody: true
+    },
+    logResponse: {
+      logHeaders: true
+    }
+  },
 });
 ```
 

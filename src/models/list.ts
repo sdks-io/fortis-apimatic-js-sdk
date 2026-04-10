@@ -6,20 +6,21 @@
 
 import {
   array,
-  expandoObject,
   lazy,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 import { Changelog, changelogSchema } from './changelog.js';
 import { PostbackLog, postbackLogSchema } from './postbackLog.js';
 import {
-  ProductTransaction,
-  productTransactionSchema,
-} from './productTransaction.js';
+  ProductTransaction1,
+  productTransaction1Schema,
+} from './productTransaction1.js';
 
 export interface List {
   /** Batch ID */
@@ -60,44 +61,50 @@ export interface List {
   changelogs?: Changelog[];
   /** Postback Log Information on `expand` */
   postbackLogs?: PostbackLog[];
-  /** Product Transaction Information on `expand` */
-  productTransaction?: ProductTransaction;
-  [key: string]: unknown;
+  productTransaction?: ProductTransaction1;
+  additionalProperties?: Record<string, unknown>;
 }
 
 export const listSchema: Schema<List> = lazy(() =>
-  expandoObject({
-    id: ['id', optional(string())],
-    createdTs: ['created_ts', optional(number())],
-    productTransactionId: [
-      'product_transaction_id',
-      optional(nullable(string())),
-    ],
-    processingStatusId: ['processing_status_id', optional(number())],
-    batchNum: ['batch_num', optional(nullable(number()))],
-    isOpen: ['is_open', optional(nullable(number()))],
-    settlementFileName: ['settlement_file_name', optional(nullable(string()))],
-    batchCloseTs: ['batch_close_ts', optional(nullable(number()))],
-    batchCloseDetail: ['batch_close_detail', optional(nullable(string()))],
-    totalSaleAmount: ['total_sale_amount', optional(nullable(number()))],
-    totalSaleCount: ['total_sale_count', optional(nullable(number()))],
-    totalRefundAmount: ['total_refund_amount', optional(nullable(number()))],
-    totalRefundCount: ['total_refund_count', optional(nullable(number()))],
-    totalVoidAmount: ['total_void_amount', optional(nullable(number()))],
-    totalVoidCount: ['total_void_count', optional(nullable(number()))],
-    totalBlindRefundAmount: [
-      'total_blind_refund_amount',
-      optional(nullable(number())),
-    ],
-    totalBlindRefundCount: [
-      'total_blind_refund_count',
-      optional(nullable(number())),
-    ],
-    changelogs: ['changelogs', optional(array(changelogSchema))],
-    postbackLogs: ['postback_logs', optional(array(postbackLogSchema))],
-    productTransaction: [
-      'product_transaction',
-      optional(productTransactionSchema),
-    ],
-  })
+  typedExpandoObject(
+    {
+      id: ['id', optional(string())],
+      createdTs: ['created_ts', optional(number())],
+      productTransactionId: [
+        'product_transaction_id',
+        optional(nullable(string())),
+      ],
+      processingStatusId: ['processing_status_id', optional(number())],
+      batchNum: ['batch_num', optional(nullable(number()))],
+      isOpen: ['is_open', optional(nullable(number()))],
+      settlementFileName: [
+        'settlement_file_name',
+        optional(nullable(string())),
+      ],
+      batchCloseTs: ['batch_close_ts', optional(nullable(number()))],
+      batchCloseDetail: ['batch_close_detail', optional(nullable(string()))],
+      totalSaleAmount: ['total_sale_amount', optional(nullable(number()))],
+      totalSaleCount: ['total_sale_count', optional(nullable(number()))],
+      totalRefundAmount: ['total_refund_amount', optional(nullable(number()))],
+      totalRefundCount: ['total_refund_count', optional(nullable(number()))],
+      totalVoidAmount: ['total_void_amount', optional(nullable(number()))],
+      totalVoidCount: ['total_void_count', optional(nullable(number()))],
+      totalBlindRefundAmount: [
+        'total_blind_refund_amount',
+        optional(nullable(number())),
+      ],
+      totalBlindRefundCount: [
+        'total_blind_refund_count',
+        optional(nullable(number())),
+      ],
+      changelogs: ['changelogs', optional(array(changelogSchema))],
+      postbackLogs: ['postback_logs', optional(array(postbackLogSchema))],
+      productTransaction: [
+        'product_transaction',
+        optional(productTransaction1Schema),
+      ],
+    },
+    'additionalProperties',
+    optional(unknown())
+  )
 );

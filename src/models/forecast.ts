@@ -5,12 +5,13 @@
  */
 
 import {
-  expandoObject,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 
 /** Forecast Information on `expand` */
@@ -29,15 +30,19 @@ export interface Forecast {
   createdTs?: number | null;
   /** Modified Time Stamp */
   modifiedTs?: number | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const forecastSchema: Schema<Forecast> = expandoObject({
-  id: ['id', optional(string())],
-  recurringId: ['recurring_id', optional(string())],
-  recurringType: ['recurring_type', optional(nullable(number()))],
-  amount: ['amount', optional(nullable(number()))],
-  month: ['month', optional(nullable(string()))],
-  createdTs: ['created_ts', optional(nullable(number()))],
-  modifiedTs: ['modified_ts', optional(nullable(number()))],
-});
+export const forecastSchema: Schema<Forecast> = typedExpandoObject(
+  {
+    id: ['id', optional(string())],
+    recurringId: ['recurring_id', optional(string())],
+    recurringType: ['recurring_type', optional(nullable(number()))],
+    amount: ['amount', optional(nullable(number()))],
+    month: ['month', optional(nullable(string()))],
+    createdTs: ['created_ts', optional(nullable(number()))],
+    modifiedTs: ['modified_ts', optional(nullable(number()))],
+  },
+  'additionalProperties',
+  optional(unknown())
+);

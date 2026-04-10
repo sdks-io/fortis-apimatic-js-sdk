@@ -5,11 +5,12 @@
  */
 
 import {
-  expandoObject,
   nullable,
   number,
   optional,
   Schema,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 
 /**
@@ -81,10 +82,10 @@ export interface TerminalTimeouts12 {
    * >
    */
   transactionTimeout?: number | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const terminalTimeouts12Schema: Schema<TerminalTimeouts12> = expandoObject(
+export const terminalTimeouts12Schema: Schema<TerminalTimeouts12> = typedExpandoObject(
   {
     cardEntryTimeout: ['card_entry_timeout', optional(nullable(number()))],
     deviceTermsPromptTimeout: [
@@ -104,5 +105,7 @@ export const terminalTimeouts12Schema: Schema<TerminalTimeouts12> = expandoObjec
     statusDisplayTime: ['status_display_time', optional(nullable(number()))],
     tipCashbackTimeout: ['tip_cashback_timeout', optional(nullable(number()))],
     transactionTimeout: ['transaction_timeout', optional(nullable(number()))],
-  }
+  },
+  'additionalProperties',
+  optional(unknown())
 );

@@ -6,60 +6,40 @@
 
 import {
   array,
-  expandoObject,
   lazy,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
-import { AltBankAccount, altBankAccountSchema } from './altBankAccount.js';
-import { AppDeliveryEnum, appDeliveryEnumSchema } from './appDeliveryEnum.js';
-import { BankAccount, bankAccountSchema } from './bankAccount.js';
+import { AltBankAccount2, altBankAccount2Schema } from './altBankAccount2.js';
+import { AppDelivery, appDeliverySchema } from './appDelivery.js';
+import { BankAccount3, bankAccount3Schema } from './bankAccount3.js';
+import { Contact13, contact13Schema } from './contact13.js';
+import { Location19, location19Schema } from './location19.js';
 import {
-  BusinessCategoryEnum,
-  businessCategoryEnumSchema,
-} from './businessCategoryEnum.js';
-import {
-  BusinessTypeEnum,
-  businessTypeEnumSchema,
-} from './businessTypeEnum.js';
-import { Contact11, contact11Schema } from './contact11.js';
-import { Location20, location20Schema } from './location20.js';
-import {
-  OwnershipTypeEnum,
-  ownershipTypeEnumSchema,
-} from './ownershipTypeEnum.js';
-import {
-  PrimaryPrincipal1,
-  primaryPrincipal1Schema,
-} from './primaryPrincipal1.js';
-import { SecCodeEnum, secCodeEnumSchema } from './secCodeEnum.js';
+  PrimaryPrincipal2,
+  primaryPrincipal2Schema,
+} from './primaryPrincipal2.js';
+import { SecCode, secCodeSchema } from './secCode.js';
 
 export interface V1OnboardingRequest {
   /** Location ID */
   parentId?: string | null;
-  /** The Primary Principal. */
-  primaryPrincipal: PrimaryPrincipal1;
+  primaryPrincipal: PrimaryPrincipal2;
   /** The ID of the template to be used - this value will be provided by Fortis. */
   templateCode: string;
   /** Merchant email address. */
   email: string;
   /** Merchant 'Doing Business As' name. */
   dbaName: string;
-  /** The Location. */
-  location: Location20;
-  /** The delivery method of the app to the merchant. */
-  appDelivery: AppDeliveryEnum;
-  /**
-   * The Category of the merchant's business
-   * >(Required if "business_type" is provided). Note: "business_type" must belong to the appropriate "business_category"
-   * >
-   */
-  businessCategory?: BusinessCategoryEnum | null;
-  /** The Type of a merchant's business. */
-  businessType?: BusinessTypeEnum | null;
+  location: Location19;
+  appDelivery: AppDelivery;
+  businessCategory?: unknown;
+  businessType?: unknown;
   /** Description of Goods or Services. */
   businessDescription?: string | null;
   /**
@@ -80,8 +60,7 @@ export interface V1OnboardingRequest {
    * >
    */
   ecommercePercent?: number | null;
-  /** The Ownership Type of the merchant's business. */
-  ownershipType?: OwnershipTypeEnum | null;
+  ownershipType?: unknown;
   /** Federal Tax ID (EIN). */
   fedTaxId?: string | null;
   /**
@@ -126,72 +105,70 @@ export interface V1OnboardingRequest {
    * >
    */
   website?: string | null;
-  /** The Bank Account. */
-  bankAccount?: BankAccount;
-  /** The Alternative Bank Account. */
-  altBankAccount?: AltBankAccount;
+  bankAccount?: BankAccount3;
+  altBankAccount?: AltBankAccount2;
   /**
    * Merchant legal name.
    * >(leave blank if same as DBA name).
    * >
    */
   legalName?: string | null;
-  /** The Contact. */
-  contact: Contact11;
+  contact: Contact13;
   /** Client Issues Id to track that can be used to track each submitted merchant application. This id should be generated and sent in the request payload, and will be returned in the response payload. If no id is submitted in the payload request, this field will be null in the response. */
   clientAppId?: string | null;
   /** Array of SEC codes that will be allowed, Only applicable for ACH. Valid values are 'PPD', 'WEB', 'TEL', 'CCD'. */
-  secCodes?: SecCodeEnum[];
-  [key: string]: unknown;
+  secCodes?: SecCode[];
+  additionalProperties?: Record<string, unknown>;
 }
 
 export const v1OnboardingRequestSchema: Schema<V1OnboardingRequest> = lazy(() =>
-  expandoObject({
-    parentId: ['parent_id', optional(nullable(string()))],
-    primaryPrincipal: ['primary_principal', primaryPrincipal1Schema],
-    templateCode: ['template_code', string()],
-    email: ['email', string()],
-    dbaName: ['dba_name', string()],
-    location: ['location', location20Schema],
-    appDelivery: ['app_delivery', appDeliveryEnumSchema],
-    businessCategory: [
-      'business_category',
-      optional(nullable(businessCategoryEnumSchema)),
-    ],
-    businessType: ['business_type', optional(nullable(businessTypeEnumSchema))],
-    businessDescription: ['business_description', optional(nullable(string()))],
-    swipedPercent: ['swiped_percent', optional(nullable(number()))],
-    keyedPercent: ['keyed_percent', optional(nullable(number()))],
-    ecommercePercent: ['ecommerce_percent', optional(nullable(number()))],
-    ownershipType: [
-      'ownership_type',
-      optional(nullable(ownershipTypeEnumSchema)),
-    ],
-    fedTaxId: ['fed_tax_id', optional(nullable(string()))],
-    ccAverageTicketRange: [
-      'cc_average_ticket_range',
-      optional(nullable(number())),
-    ],
-    ccMonthlyVolumeRange: [
-      'cc_monthly_volume_range',
-      optional(nullable(number())),
-    ],
-    ccHighTicket: ['cc_high_ticket', optional(nullable(number()))],
-    ecAverageTicketRange: [
-      'ec_average_ticket_range',
-      optional(nullable(number())),
-    ],
-    ecMonthlyVolumeRange: [
-      'ec_monthly_volume_range',
-      optional(nullable(number())),
-    ],
-    ecHighTicket: ['ec_high_ticket', optional(nullable(number()))],
-    website: ['website', optional(nullable(string()))],
-    bankAccount: ['bank_account', optional(bankAccountSchema)],
-    altBankAccount: ['alt_bank_account', optional(altBankAccountSchema)],
-    legalName: ['legal_name', optional(nullable(string()))],
-    contact: ['contact', contact11Schema],
-    clientAppId: ['client_app_id', optional(nullable(string()))],
-    secCodes: ['sec_codes', optional(array(secCodeEnumSchema))],
-  })
+  typedExpandoObject(
+    {
+      parentId: ['parent_id', optional(nullable(string()))],
+      primaryPrincipal: ['primary_principal', primaryPrincipal2Schema],
+      templateCode: ['template_code', string()],
+      email: ['email', string()],
+      dbaName: ['dba_name', string()],
+      location: ['location', location19Schema],
+      appDelivery: ['app_delivery', appDeliverySchema],
+      businessCategory: ['business_category', optional(unknown())],
+      businessType: ['business_type', optional(unknown())],
+      businessDescription: [
+        'business_description',
+        optional(nullable(string())),
+      ],
+      swipedPercent: ['swiped_percent', optional(nullable(number()))],
+      keyedPercent: ['keyed_percent', optional(nullable(number()))],
+      ecommercePercent: ['ecommerce_percent', optional(nullable(number()))],
+      ownershipType: ['ownership_type', optional(unknown())],
+      fedTaxId: ['fed_tax_id', optional(nullable(string()))],
+      ccAverageTicketRange: [
+        'cc_average_ticket_range',
+        optional(nullable(number())),
+      ],
+      ccMonthlyVolumeRange: [
+        'cc_monthly_volume_range',
+        optional(nullable(number())),
+      ],
+      ccHighTicket: ['cc_high_ticket', optional(nullable(number()))],
+      ecAverageTicketRange: [
+        'ec_average_ticket_range',
+        optional(nullable(number())),
+      ],
+      ecMonthlyVolumeRange: [
+        'ec_monthly_volume_range',
+        optional(nullable(number())),
+      ],
+      ecHighTicket: ['ec_high_ticket', optional(nullable(number()))],
+      website: ['website', optional(nullable(string()))],
+      bankAccount: ['bank_account', optional(bankAccount3Schema)],
+      altBankAccount: ['alt_bank_account', optional(altBankAccount2Schema)],
+      legalName: ['legal_name', optional(nullable(string()))],
+      contact: ['contact', contact13Schema],
+      clientAppId: ['client_app_id', optional(nullable(string()))],
+      secCodes: ['sec_codes', optional(array(secCodeSchema))],
+    },
+    'additionalProperties',
+    optional(unknown())
+  )
 );

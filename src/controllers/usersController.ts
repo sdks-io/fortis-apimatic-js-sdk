@@ -5,12 +5,12 @@
  */
 
 import { ApiResponse, RequestOptions } from '../core.js';
-import { Expand117Enum, expand117EnumSchema } from '../models/expand117Enum.js';
-import { Field60Enum, field60EnumSchema } from '../models/field60Enum.js';
+import { Expand117, expand117Schema } from '../models/expand117.js';
+import { Field60, field60Schema } from '../models/field60.js';
 import { FilterBy, filterBySchema } from '../models/filterBy.js';
-import { Format1Enum, format1EnumSchema } from '../models/format1Enum.js';
+import { Format1, format1Schema } from '../models/format1.js';
 import { Order21, order21Schema } from '../models/order21.js';
-import { Page, pageSchema } from '../models/page.js';
+import { Page1, page1Schema } from '../models/page1.js';
 import {
   ResponseRemoveVerification,
   responseRemoveVerificationSchema,
@@ -38,32 +38,31 @@ import {
 } from '../models/v1UsersRequest1.js';
 import { array, optional, string } from '../schema.js';
 import { BaseController } from './baseController.js';
-import { Response401tokenError } from '../errors/response401tokenError.js';
+import { Response401TokenError } from '../errors/response401TokenError.js';
 import { Response412Error } from '../errors/response412Error.js';
 
 export class UsersController extends BaseController {
   /**
    * @param userId  User ID
-   * @param expand  Most endpoints in the API have a way to retrieve extra data related to the
-   *                                   current record being retrieved. For example, if the API request is for the
-   *                                   accountvaults endpoint, and the end user also needs to know which contact the
-   *                                   token belongs to, this data can be returned in the accountvaults endpoint
-   *                                   request.
+   * @param expand  Most endpoints in the API have a way to retrieve extra data related to the current
+   *                               record being retrieved. For example, if the API request is for the accountvaults
+   *                               endpoint, and the end user also needs to know which contact the token belongs to,
+   *                               this data can be returned in the accountvaults endpoint request.
    * @return Response from the API call
    */
-  async createANewAPIKey(
+  async createanewApIkey(
     userId: string,
-    expand?: Expand117Enum[],
+    expand?: Expand117[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseUserApiKey>> {
     const req = this.createRequest('POST');
     const mapped = req.prepareArgs({
       userId: [userId, string()],
-      expand: [expand, optional(array(expand117EnumSchema))],
+      expand: [expand, optional(array(expand117Schema))],
     });
     req.query('expand', mapped.expand);
     req.appendTemplatePath`/v1/users/${mapped.userId}/api-key`;
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseUserApiKeySchema, requestOptions);
   }
@@ -77,81 +76,80 @@ export class UsersController extends BaseController {
    *                                              returned in the accountvaults endpoint request.
    * @return Response from the API call
    */
-  async createANewUser(
+  async createanewuser(
     body: V1UsersRequest,
-    expand?: Expand117Enum[],
+    expand?: Expand117[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseUser>> {
     const req = this.createRequest('POST', '/v1/users');
     const mapped = req.prepareArgs({
       body: [body, v1UsersRequestSchema],
-      expand: [expand, optional(array(expand117EnumSchema))],
+      expand: [expand, optional(array(expand117Schema))],
     });
     req.header('Content-Type', 'application/json');
     req.query('expand', mapped.expand);
     req.json(mapped.body);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseUserSchema, requestOptions);
   }
 
   /**
-   * @param page       Use this field to specify paginate your results, by using page size and
-   *                                      number. You can use one of the following methods: >/endpoint?page={ "number":
-   *                                      1, "size": 50 } > >/endpoint?page[number]=1&page[size]=50 >
+   * @param page       Use this field to specify paginate your results, by using page size and number.
+   *                                   You can use one of the following methods: >/endpoint?page={ "number": 1, "size":
+   *                                   50 } > >/endpoint?page[number]=1&page[size]=50 >
    * @param order      Criteria used in query string parameters to order results.  Most fields from
-   *                                      the endpoint results can be used as a `key`.  Unsupported fields or operators
-   *                                      will return a `412`.  Must be encoded, or use syntax that does not require
-   *                                      encoding. >/endpoint?order[0][key]=created_ts&order[0][operator]=asc >
-   *                                      >/endpoint?order=[{ "key": "created_ts", "operator": "asc"}] > >/endpoint?
-   *                                      order=[{ "key": "balance", "operator": "desc"},{ "key": "created_ts",
-   *                                      "operator": "asc"}] >
-   * @param filterBy   Filter criteria that can be used in query string parameters.  Most fields
-   *                                      from the endpoint results can be used as a `key`.  Unsupported fields or
-   *                                      operators will return a `412`. Must be encoded, or use syntax that does not
-   *                                      require encoding. >?
-   *                                      filter_by[0][key]=first_name&filter_by[0][operator]==&filter_by[0][value]=Ste
-   *                                      ve > >/endpoint?filter_by=[{ "key": "first_name", "operator": "=", "value":
-   *                                      "Fred" }] > >/endpoint?filter_by=[{ "key": "account_type", "operator": "=",
-   *                                      "value": "VISA" }] > >/endpoint?filter_by=[{ "key": "created_ts", "operator":
-   *                                      ">=", "value": "946702799" }, { "key": "created_ts", "operator": "<=", value:
-   *                                      "1695061891" }] > >/endpoint?filter_by=[{ "key": "last_name", "operator":
-   *                                      "IN", "value": "Williams,Brown,Allman" }] >
+   *                                   the endpoint results can be used as a `key`.  Unsupported fields or operators
+   *                                   will return a `412`.  Must be encoded, or use syntax that does not require
+   *                                   encoding. >/endpoint?order[0][key]=created_ts&order[0][operator]=asc >
+   *                                   >/endpoint?order=[{ "key": "created_ts", "operator": "asc"}] > >/endpoint?
+   *                                   order=[{ "key": "balance", "operator": "desc"},{ "key": "created_ts", "operator":
+   *                                   "asc"}] >
+   * @param filterBy   Filter criteria that can be used in query string parameters.  Most fields from
+   *                                   the endpoint results can be used as a `key`.  Unsupported fields or operators
+   *                                   will return a `412`. Must be encoded, or use syntax that does not require
+   *                                   encoding. >?
+   *                                   filter_by[0][key]=first_name&filter_by[0][operator]==&filter_by[0][value]=Steve
+   *                                   > >/endpoint?filter_by=[{ "key": "first_name", "operator": "=", "value": "Fred"
+   *                                   }] > >/endpoint?filter_by=[{ "key": "account_type", "operator": "=", "value":
+   *                                   "VISA" }] > >/endpoint?filter_by=[{ "key": "created_ts", "operator": ">=",
+   *                                   "value": "946702799" }, { "key": "created_ts", "operator": "<=", value:
+   *                                   "1695061891" }] > >/endpoint?filter_by=[{ "key": "last_name", "operator": "IN",
+   *                                   "value": "Williams,Brown,Allman" }] >
    * @param expand     Most endpoints in the API have a way to retrieve extra data related to the
-   *                                      current record being retrieved. For example, if the API request is for the
-   *                                      accountvaults endpoint, and the end user also needs to know which contact the
-   *                                      token belongs to, this data can be returned in the accountvaults endpoint
-   *                                      request.
+   *                                   current record being retrieved. For example, if the API request is for the
+   *                                   accountvaults endpoint, and the end user also needs to know which contact the
+   *                                   token belongs to, this data can be returned in the accountvaults endpoint
+   *                                   request.
    * @param format     Reporting format, valid values: csv, tsv
-   * @param typeahead  You can use any `field_name` from this endpoint results to order the list
-   *                                      using the value provided as filter for the same `field_name`. It will be
-   *                                      ordered using the following rules: 1) Exact match, 2) Starts with, 3)
-   *                                      Contains. >/endpoint?filter={ "field_name": "Value" }&_typeahead=field_name
-   *                                      >
-   * @param fields     You can use any `field_name` from this endpoint results to filter the list
-   *                                      of fields returned on the response.
+   * @param typeahead  You can use any `field_name` from this endpoint results to order the list using
+   *                                   the value provided as filter for the same `field_name`. It will be ordered using
+   *                                   the following rules: 1) Exact match, 2) Starts with, 3) Contains. >/endpoint?
+   *                                   filter={ "field_name": "Value" }&_typeahead=field_name >
+   * @param fields     You can use any `field_name` from this endpoint results to filter the list of
+   *                                   fields returned on the response.
    * @return Response from the API call
    */
-  async listAllUser(
-    page?: Page,
+  async listallUser(
+    page?: Page1,
     order?: Order21[],
     filterBy?: FilterBy[],
-    expand?: Expand117Enum[],
-    format?: Format1Enum,
+    expand?: Expand117[],
+    format?: Format1,
     typeahead?: string,
-    fields?: Field60Enum[],
+    fields?: Field60[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseUsersCollection>> {
     const req = this.createRequest('GET', '/v1/users');
     const mapped = req.prepareArgs({
-      page: [page, optional(pageSchema)],
+      page: [page, optional(page1Schema)],
       order: [order, optional(array(order21Schema))],
       filterBy: [filterBy, optional(array(filterBySchema))],
-      expand: [expand, optional(array(expand117EnumSchema))],
-      format: [format, optional(format1EnumSchema)],
+      expand: [expand, optional(array(expand117Schema))],
+      format: [format, optional(format1Schema)],
       typeahead: [typeahead, optional(string())],
-      fields: [fields, optional(array(field60EnumSchema))],
+      fields: [fields, optional(array(field60Schema))],
     });
     req.query('page', mapped.page);
     req.query('order', mapped.order);
@@ -160,7 +158,7 @@ export class UsersController extends BaseController {
     req.query('_format', mapped.format);
     req.query('_typeahead', mapped.typeahead);
     req.query('fields', mapped.fields);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseUsersCollectionSchema, requestOptions);
   }
@@ -169,45 +167,44 @@ export class UsersController extends BaseController {
    * @param userId  User ID
    * @return Response from the API call
    */
-  async deleteAUserRecord(
+  async deleteauserrecord(
     userId: string,
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseUser>> {
     const req = this.createRequest('DELETE');
     const mapped = req.prepareArgs({ userId: [userId, string()] });
     req.appendTemplatePath`/v1/users/${mapped.userId}`;
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseUserSchema, requestOptions);
   }
 
   /**
    * @param userId  User ID
-   * @param expand  Most endpoints in the API have a way to retrieve extra data related to the
-   *                                   current record being retrieved. For example, if the API request is for the
-   *                                   accountvaults endpoint, and the end user also needs to know which contact the
-   *                                   token belongs to, this data can be returned in the accountvaults endpoint
-   *                                   request.
+   * @param expand  Most endpoints in the API have a way to retrieve extra data related to the current
+   *                               record being retrieved. For example, if the API request is for the accountvaults
+   *                               endpoint, and the end user also needs to know which contact the token belongs to,
+   *                               this data can be returned in the accountvaults endpoint request.
    * @param fields  You can use any `field_name` from this endpoint results to filter the list of
-   *                                   fields returned on the response.
+   *                               fields returned on the response.
    * @return Response from the API call
    */
-  async viewSingleUserRecord(
+  async viewsingleuserrecord(
     userId: string,
-    expand?: Expand117Enum[],
-    fields?: Field60Enum[],
+    expand?: Expand117[],
+    fields?: Field60[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseUser>> {
     const req = this.createRequest('GET');
     const mapped = req.prepareArgs({
       userId: [userId, string()],
-      expand: [expand, optional(array(expand117EnumSchema))],
-      fields: [fields, optional(array(field60EnumSchema))],
+      expand: [expand, optional(array(expand117Schema))],
+      fields: [fields, optional(array(field60Schema))],
     });
     req.query('expand', mapped.expand);
     req.query('fields', mapped.fields);
     req.appendTemplatePath`/v1/users/${mapped.userId}`;
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseUserSchema, requestOptions);
   }
@@ -222,50 +219,50 @@ export class UsersController extends BaseController {
    *                                               returned in the accountvaults endpoint request.
    * @return Response from the API call
    */
-  async updateAUserRecord(
+  async updateauserrecord(
     userId: string,
     body: V1UsersRequest1,
-    expand?: Expand117Enum[],
+    expand?: Expand117[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseUser>> {
     const req = this.createRequest('PATCH');
     const mapped = req.prepareArgs({
       userId: [userId, string()],
       body: [body, v1UsersRequest1Schema],
-      expand: [expand, optional(array(expand117EnumSchema))],
+      expand: [expand, optional(array(expand117Schema))],
     });
     req.header('Content-Type', 'application/json');
     req.query('expand', mapped.expand);
     req.json(mapped.body);
     req.appendTemplatePath`/v1/users/${mapped.userId}`;
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseUserSchema, requestOptions);
   }
 
   /**
-   * @param expand Most endpoints in the API have a way to retrieve extra data related to the
-   *                                  current record being retrieved. For example, if the API request is for the
-   *                                  accountvaults endpoint, and the end user also needs to know which contact the
-   *                                  token belongs to, this data can be returned in the accountvaults endpoint request.
-   * @param fields You can use any `field_name` from this endpoint results to filter the list of
-   *                                  fields returned on the response.
+   * @param expand Most endpoints in the API have a way to retrieve extra data related to the current
+   *                              record being retrieved. For example, if the API request is for the accountvaults
+   *                              endpoint, and the end user also needs to know which contact the token belongs to,
+   *                              this data can be returned in the accountvaults endpoint request.
+   * @param fields You can use any `field_name` from this endpoint results to filter the list of fields
+   *                              returned on the response.
    * @return Response from the API call
    */
-  async viewSelfRecord(
-    expand?: Expand117Enum[],
-    fields?: Field60Enum[],
+  async viewselfrecord(
+    expand?: Expand117[],
+    fields?: Field60[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseUser>> {
     const req = this.createRequest('GET', '/v1/users/me');
     const mapped = req.prepareArgs({
-      expand: [expand, optional(array(expand117EnumSchema))],
-      fields: [fields, optional(array(field60EnumSchema))],
+      expand: [expand, optional(array(expand117Schema))],
+      fields: [fields, optional(array(field60Schema))],
     });
     req.query('expand', mapped.expand);
     req.query('fields', mapped.fields);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseUserSchema, requestOptions);
   }
@@ -276,14 +273,14 @@ export class UsersController extends BaseController {
    * @param userId
    * @return Response from the API call
    */
-  async removeVerification(
+  async removeverification(
     userId: string,
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseRemoveVerification>> {
     const req = this.createRequest('DELETE');
     const mapped = req.prepareArgs({ userId: [userId, string()] });
     req.appendTemplatePath`/v1/users/${mapped.userId}/remove-verification`;
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseRemoveVerificationSchema, requestOptions);
   }
@@ -294,14 +291,14 @@ export class UsersController extends BaseController {
    * @param userId
    * @return Response from the API call
    */
-  async sendVerification(
+  async sendverification(
     userId: string,
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseSendVerification>> {
     const req = this.createRequest('POST');
     const mapped = req.prepareArgs({ userId: [userId, string()] });
     req.appendTemplatePath`/v1/users/${mapped.userId}/send-verification`;
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseSendVerificationSchema, requestOptions);
   }

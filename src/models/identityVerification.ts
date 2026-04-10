@@ -5,11 +5,12 @@
  */
 
 import {
-  expandoObject,
   nullable,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 
 /** Identity Verification */
@@ -20,13 +21,15 @@ export interface IdentityVerification {
   dlNumber?: string | null;
   /** Required for certain ACH transactions where Identity Verification has been enabled for the terminal.  Either ssn4 or dob_year will need to be passed in this scenario but NOT BOTH. */
   dobYear?: string | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const identityVerificationSchema: Schema<IdentityVerification> = expandoObject(
+export const identityVerificationSchema: Schema<IdentityVerification> = typedExpandoObject(
   {
     dlState: ['dl_state', optional(nullable(string()))],
     dlNumber: ['dl_number', optional(nullable(string()))],
     dobYear: ['dob_year', optional(nullable(string()))],
-  }
+  },
+  'additionalProperties',
+  optional(unknown())
 );

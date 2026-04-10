@@ -1,12 +1,12 @@
 # 3 DS Transactions
 
 ```ts
-const m3DSTransactionsController = new M3DSTransactionsController(client);
+const m3DsTransactionsController = new M3DsTransactionsController(client);
 ```
 
 ## Class Name
 
-`M3DSTransactionsController`
+`M3DsTransactionsController`
 
 
 # 3 DS Transactions Request
@@ -14,11 +14,11 @@ const m3DSTransactionsController = new M3DSTransactionsController(client);
 For getting results of successful 3DS authentication attempts
 
 ```ts
-async m3DSTransactionsRequest(
+async m3DsTransactionsRequest(
   threeDsServerTransId: string,
   productTransactionId: string,
   requestOptions?: RequestOptions
-): Promise<ApiResponse<ResponseThreeDSTransaction>>
+): Promise<ApiResponse<ResponseThreeDsTransaction>>
 ```
 
 ## Parameters
@@ -31,7 +31,7 @@ async m3DSTransactionsRequest(
 
 ## Response Type
 
-This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The `result` property of this instance returns the response data which is of type [`ResponseThreeDSTransaction`](../../doc/models/response-three-ds-transaction.md).
+This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The `result` property of this instance returns the response data which is of type [`ResponseThreeDsTransaction`](../../doc/models/response-three-ds-transaction.md).
 
 ## Example Usage
 
@@ -41,7 +41,7 @@ const threeDsServerTransId = '516ef0bf-e510-4895-b0a8-c889f2eaf471';
 const productTransactionId = '11e95f8ec39de8fbdb0a4f1a';
 
 try {
-  const response = await m3DSTransactionsController.m3DSTransactionsRequest(
+  const response = await m3DsTransactionsController.m3DsTransactionsRequest(
     threeDsServerTransId,
     productTransactionId
   );
@@ -63,7 +63,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     }
   }
@@ -91,5 +91,5 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 

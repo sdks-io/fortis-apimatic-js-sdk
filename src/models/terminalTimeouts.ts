@@ -5,11 +5,12 @@
  */
 
 import {
-  expandoObject,
   nullable,
   number,
   optional,
   Schema,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 
 /**
@@ -83,26 +84,30 @@ export interface TerminalTimeouts {
    * >
    */
   transactionTimeout?: number | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const terminalTimeoutsSchema: Schema<TerminalTimeouts> = expandoObject({
-  cardEntryTimeout: ['card_entry_timeout', optional(nullable(number()))],
-  deviceTermsPromptTimeout: [
-    'device_terms_prompt_timeout',
-    optional(nullable(number())),
-  ],
-  overallTimeout: ['overall_timeout', optional(nullable(number()))],
-  pinEntryTimeout: ['pin_entry_timeout', optional(nullable(number()))],
-  signatureInputTimeout: [
-    'signature_input_timeout',
-    optional(nullable(number())),
-  ],
-  signatureSubmitTimeout: [
-    'signature_submit_timeout',
-    optional(nullable(number())),
-  ],
-  statusDisplayTime: ['status_display_time', optional(nullable(number()))],
-  tipCashbackTimeout: ['tip_cashback_timeout', optional(nullable(number()))],
-  transactionTimeout: ['transaction_timeout', optional(nullable(number()))],
-});
+export const terminalTimeoutsSchema: Schema<TerminalTimeouts> = typedExpandoObject(
+  {
+    cardEntryTimeout: ['card_entry_timeout', optional(nullable(number()))],
+    deviceTermsPromptTimeout: [
+      'device_terms_prompt_timeout',
+      optional(nullable(number())),
+    ],
+    overallTimeout: ['overall_timeout', optional(nullable(number()))],
+    pinEntryTimeout: ['pin_entry_timeout', optional(nullable(number()))],
+    signatureInputTimeout: [
+      'signature_input_timeout',
+      optional(nullable(number())),
+    ],
+    signatureSubmitTimeout: [
+      'signature_submit_timeout',
+      optional(nullable(number())),
+    ],
+    statusDisplayTime: ['status_display_time', optional(nullable(number()))],
+    tipCashbackTimeout: ['tip_cashback_timeout', optional(nullable(number()))],
+    transactionTimeout: ['transaction_timeout', optional(nullable(number()))],
+  },
+  'additionalProperties',
+  optional(unknown())
+);

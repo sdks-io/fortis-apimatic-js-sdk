@@ -7,27 +7,31 @@
 import {
   array,
   boolean,
-  expandoObject,
   lazy,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
+import {
+  AccountVaultCauProductTransaction,
+  accountVaultCauProductTransactionSchema,
+} from './accountVaultCauProductTransaction.js';
 import {
   AdditionalAccess,
   additionalAccessSchema,
 } from './additionalAccess.js';
 import { Addon, addonSchema } from './addon.js';
-import { Address1, address1Schema } from './address1.js';
-import { BrandingDomain1, brandingDomain1Schema } from './brandingDomain1.js';
+import { Address6, address6Schema } from './address6.js';
+import { BrandingDomain2, brandingDomain2Schema } from './brandingDomain2.js';
 import { Changelog, changelogSchema } from './changelog.js';
-import { CreatedUser, createdUserSchema } from './createdUser.js';
 import {
-  DeveloperCompany,
-  developerCompanySchema,
-} from './developerCompany.js';
+  DeveloperCompany1,
+  developerCompany1Schema,
+} from './developerCompany1.js';
 import { Helppage, helppageSchema } from './helppage.js';
 import {
   LocationBillingAccount,
@@ -37,22 +41,17 @@ import {
   Locationmarketplace,
   locationmarketplaceSchema,
 } from './locationmarketplace.js';
-import {
-  LocationTypeEnum,
-  locationTypeEnumSchema,
-} from './locationTypeEnum.js';
 import { Marketplace, marketplaceSchema } from './marketplace.js';
-import { Parent3, parent3Schema } from './parent3.js';
 import { ProductFile1, productFile1Schema } from './productFile1.js';
-import { ProductInvoice, productInvoiceSchema } from './productInvoice.js';
+import { ProductInvoice1, productInvoice1Schema } from './productInvoice1.js';
 import {
   ProductTransaction1,
   productTransaction1Schema,
 } from './productTransaction1.js';
 import {
-  QuickInvoiceSetting,
-  quickInvoiceSettingSchema,
-} from './quickInvoiceSetting.js';
+  QuickInvoiceSetting1,
+  quickInvoiceSetting1Schema,
+} from './quickInvoiceSetting1.js';
 import { Terminal2, terminal2Schema } from './terminal2.js';
 import { TerminalRouter, terminalRouterSchema } from './terminalRouter.js';
 import { User9, user9Schema } from './user9.js';
@@ -66,8 +65,7 @@ export interface Data10 {
   modifiedTs?: number;
   /** Account number */
   accountNumber?: string | null;
-  /** Address */
-  address?: Address1;
+  address?: Address6;
   /** GUID for Branding Domain */
   brandingDomainId?: string | null;
   /** If true, will email contact receipt for any transaction */
@@ -106,43 +104,36 @@ export interface Data10 {
   showContactFiles?: boolean;
   /** User ID Created the register */
   createdUserId?: string | null;
-  /** Location Type */
-  locationType?: LocationTypeEnum | null;
+  locationType?: unknown;
   /** Name of the parent location */
   parentName?: string | null;
   /** Ticket Hash Key */
   ticketHashKey?: string | null;
   additionalAccess?: AdditionalAccess;
-  /** Parent Information on `expand` */
-  parent?: Parent3;
+  parent?: AccountVaultCauProductTransaction;
   /** User Information on `expand` */
   users?: User9[];
   /** Is Deletable Information on `expand` */
   isDeletable?: boolean;
   /** Terminal Information on `expand` */
   terminals?: Terminal2[];
-  /** Branding Domain Information on `expand` */
-  brandingDomain?: BrandingDomain1;
-  /** Product Invoice Information on `expand` */
-  productInvoice?: ProductInvoice;
+  brandingDomain?: BrandingDomain2;
+  productInvoice?: ProductInvoice1;
   /** Product File Information on `expand` */
   productFiles?: ProductFile1[];
-  /** User Information on `expand` */
-  createdUser?: CreatedUser;
+  createdUser?: User9;
   /** Changelog Information on `expand` */
   changelogs?: Changelog[];
   /** Product Transaction Information on `expand` */
   productTransactions?: ProductTransaction1[];
   /** Terminal Router Information on `expand` */
   terminalRouters?: TerminalRouter[];
-  /** Developer Company Information on `expand` */
-  developerCompany?: DeveloperCompany;
+  developerCompany?: DeveloperCompany1;
   /** Developer Company Id Information on `expand` */
   developerCompanyId?: string | null;
   /** Helppage Information on `expand` */
   helppages?: Helppage[];
-  /** Quick Invoice Setting Information on `expand` */
-  quickInvoiceSetting?: QuickInvoiceSetting;
+  quickInvoiceSetting?: QuickInvoiceSetting1;
   /** Location Billing Account Information on `expand` */
   locationBillingAccounts?: LocationBillingAccount[];
   /** Marketplace Information on `expand` */
@@ -151,75 +142,85 @@ export interface Data10 {
   locationmarketplaces?: Locationmarketplace[];
   /** Addons Information on `expand` */
   addons?: Addon[];
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
 export const data10Schema: Schema<Data10> = lazy(() =>
-  expandoObject({
-    id: ['id', optional(string())],
-    createdTs: ['created_ts', optional(number())],
-    modifiedTs: ['modified_ts', optional(number())],
-    accountNumber: ['account_number', optional(nullable(string()))],
-    address: ['address', optional(address1Schema)],
-    brandingDomainId: ['branding_domain_id', optional(nullable(string()))],
-    contactEmailTrxReceiptDefault: [
-      'contact_email_trx_receipt_default',
-      optional(boolean()),
-    ],
-    defaultAch: ['default_ach', optional(nullable(string()))],
-    defaultCc: ['default_cc', optional(nullable(string()))],
-    emailReplyTo: ['email_reply_to', optional(nullable(string()))],
-    fax: ['fax', optional(nullable(string()))],
-    locationApiId: ['location_api_id', optional(nullable(string()))],
-    locationApiKey: ['location_api_key', optional(nullable(string()))],
-    locationC1: ['location_c1', optional(nullable(string()))],
-    locationC2: ['location_c2', optional(nullable(string()))],
-    locationC3: ['location_c3', optional(nullable(string()))],
-    name: ['name', optional(string())],
-    officePhone: ['office_phone', optional(nullable(string()))],
-    officeExtPhone: ['office_ext_phone', optional(nullable(string()))],
-    tz: ['tz', optional(nullable(string()))],
-    parentId: ['parent_id', optional(string())],
-    showContactNotes: ['show_contact_notes', optional(boolean())],
-    showContactFiles: ['show_contact_files', optional(boolean())],
-    createdUserId: ['created_user_id', optional(nullable(string()))],
-    locationType: ['location_type', optional(nullable(locationTypeEnumSchema))],
-    parentName: ['parent_name', optional(nullable(string()))],
-    ticketHashKey: ['ticket_hash_key', optional(nullable(string()))],
-    additionalAccess: ['additional_access', optional(additionalAccessSchema)],
-    parent: ['parent', optional(parent3Schema)],
-    users: ['users', optional(array(user9Schema))],
-    isDeletable: ['is_deletable', optional(boolean())],
-    terminals: ['terminals', optional(array(terminal2Schema))],
-    brandingDomain: ['branding_domain', optional(brandingDomain1Schema)],
-    productInvoice: ['product_invoice', optional(productInvoiceSchema)],
-    productFiles: ['product_files', optional(array(productFile1Schema))],
-    createdUser: ['created_user', optional(createdUserSchema)],
-    changelogs: ['changelogs', optional(array(changelogSchema))],
-    productTransactions: [
-      'product_transactions',
-      optional(array(productTransaction1Schema)),
-    ],
-    terminalRouters: [
-      'terminal_routers',
-      optional(array(terminalRouterSchema)),
-    ],
-    developerCompany: ['developer_company', optional(developerCompanySchema)],
-    developerCompanyId: ['developer_company_id', optional(nullable(string()))],
-    helppages: ['helppages', optional(array(helppageSchema))],
-    quickInvoiceSetting: [
-      'quick_invoice_setting',
-      optional(quickInvoiceSettingSchema),
-    ],
-    locationBillingAccounts: [
-      'location_billing_accounts',
-      optional(array(locationBillingAccountSchema)),
-    ],
-    marketplaces: ['marketplaces', optional(array(marketplaceSchema))],
-    locationmarketplaces: [
-      'locationmarketplaces',
-      optional(array(locationmarketplaceSchema)),
-    ],
-    addons: ['addons', optional(array(addonSchema))],
-  })
+  typedExpandoObject(
+    {
+      id: ['id', optional(string())],
+      createdTs: ['created_ts', optional(number())],
+      modifiedTs: ['modified_ts', optional(number())],
+      accountNumber: ['account_number', optional(nullable(string()))],
+      address: ['address', optional(address6Schema)],
+      brandingDomainId: ['branding_domain_id', optional(nullable(string()))],
+      contactEmailTrxReceiptDefault: [
+        'contact_email_trx_receipt_default',
+        optional(boolean()),
+      ],
+      defaultAch: ['default_ach', optional(nullable(string()))],
+      defaultCc: ['default_cc', optional(nullable(string()))],
+      emailReplyTo: ['email_reply_to', optional(nullable(string()))],
+      fax: ['fax', optional(nullable(string()))],
+      locationApiId: ['location_api_id', optional(nullable(string()))],
+      locationApiKey: ['location_api_key', optional(nullable(string()))],
+      locationC1: ['location_c1', optional(nullable(string()))],
+      locationC2: ['location_c2', optional(nullable(string()))],
+      locationC3: ['location_c3', optional(nullable(string()))],
+      name: ['name', optional(string())],
+      officePhone: ['office_phone', optional(nullable(string()))],
+      officeExtPhone: ['office_ext_phone', optional(nullable(string()))],
+      tz: ['tz', optional(nullable(string()))],
+      parentId: ['parent_id', optional(string())],
+      showContactNotes: ['show_contact_notes', optional(boolean())],
+      showContactFiles: ['show_contact_files', optional(boolean())],
+      createdUserId: ['created_user_id', optional(nullable(string()))],
+      locationType: ['location_type', optional(unknown())],
+      parentName: ['parent_name', optional(nullable(string()))],
+      ticketHashKey: ['ticket_hash_key', optional(nullable(string()))],
+      additionalAccess: ['additional_access', optional(additionalAccessSchema)],
+      parent: ['parent', optional(accountVaultCauProductTransactionSchema)],
+      users: ['users', optional(array(user9Schema))],
+      isDeletable: ['is_deletable', optional(boolean())],
+      terminals: ['terminals', optional(array(terminal2Schema))],
+      brandingDomain: ['branding_domain', optional(brandingDomain2Schema)],
+      productInvoice: ['product_invoice', optional(productInvoice1Schema)],
+      productFiles: ['product_files', optional(array(productFile1Schema))],
+      createdUser: ['created_user', optional(user9Schema)],
+      changelogs: ['changelogs', optional(array(changelogSchema))],
+      productTransactions: [
+        'product_transactions',
+        optional(array(productTransaction1Schema)),
+      ],
+      terminalRouters: [
+        'terminal_routers',
+        optional(array(terminalRouterSchema)),
+      ],
+      developerCompany: [
+        'developer_company',
+        optional(developerCompany1Schema),
+      ],
+      developerCompanyId: [
+        'developer_company_id',
+        optional(nullable(string())),
+      ],
+      helppages: ['helppages', optional(array(helppageSchema))],
+      quickInvoiceSetting: [
+        'quick_invoice_setting',
+        optional(quickInvoiceSetting1Schema),
+      ],
+      locationBillingAccounts: [
+        'location_billing_accounts',
+        optional(array(locationBillingAccountSchema)),
+      ],
+      marketplaces: ['marketplaces', optional(array(marketplaceSchema))],
+      locationmarketplaces: [
+        'locationmarketplaces',
+        optional(array(locationmarketplaceSchema)),
+      ],
+      addons: ['addons', optional(array(addonSchema))],
+    },
+    'additionalProperties',
+    optional(unknown())
+  )
 );

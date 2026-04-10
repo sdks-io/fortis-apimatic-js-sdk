@@ -5,11 +5,12 @@
  */
 
 import {
-  expandoObject,
   nullable,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 
 /** Billing Address Object */
@@ -18,10 +19,14 @@ export interface BillingAddress5 {
   postalCode?: string | null;
   /** The Street portion of the address associated with the Credit Card. */
   street?: string | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const billingAddress5Schema: Schema<BillingAddress5> = expandoObject({
-  postalCode: ['postal_code', optional(nullable(string()))],
-  street: ['street', optional(nullable(string()))],
-});
+export const billingAddress5Schema: Schema<BillingAddress5> = typedExpandoObject(
+  {
+    postalCode: ['postal_code', optional(nullable(string()))],
+    street: ['street', optional(nullable(string()))],
+  },
+  'additionalProperties',
+  optional(unknown())
+);

@@ -5,12 +5,13 @@
  */
 
 import {
-  expandoObject,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 
 export interface LineItem20 {
@@ -34,18 +35,22 @@ export interface LineItem20 {
   unitCode: string;
   /** Unit cost of the item ,Can accept Four (4) decimal places. */
   unitCost: number;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const lineItem20Schema: Schema<LineItem20> = expandoObject({
-  description: ['description', string()],
-  commodityCode: ['commodity_code', string()],
-  discountAmount: ['discount_amount', optional(nullable(number()))],
-  otherTaxAmount: ['other_tax_amount', optional(nullable(number()))],
-  productCode: ['product_code', string()],
-  quantity: ['quantity', optional(nullable(number()))],
-  taxAmount: ['tax_amount', optional(nullable(number()))],
-  taxRate: ['tax_rate', optional(nullable(number()))],
-  unitCode: ['unit_code', string()],
-  unitCost: ['unit_cost', number()],
-});
+export const lineItem20Schema: Schema<LineItem20> = typedExpandoObject(
+  {
+    description: ['description', string()],
+    commodityCode: ['commodity_code', string()],
+    discountAmount: ['discount_amount', optional(nullable(number()))],
+    otherTaxAmount: ['other_tax_amount', optional(nullable(number()))],
+    productCode: ['product_code', string()],
+    quantity: ['quantity', optional(nullable(number()))],
+    taxAmount: ['tax_amount', optional(nullable(number()))],
+    taxRate: ['tax_rate', optional(nullable(number()))],
+    unitCode: ['unit_code', string()],
+    unitCost: ['unit_cost', number()],
+  },
+  'additionalProperties',
+  optional(unknown())
+);

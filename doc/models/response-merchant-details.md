@@ -1,6 +1,8 @@
 
 # Response Merchant Details
 
+*This model accepts additional fields of type unknown.*
+
 ## Structure
 
 `ResponseMerchantDetails`
@@ -9,8 +11,9 @@
 
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
-| `type` | [`Type137Enum \| undefined`](../../doc/models/type-137-enum.md) | Optional | Resource Type<br><br>**Default**: `Type137Enum.MerchantDetails` |
+| `type` | [`Type137 \| undefined`](../../doc/models/type-137.md) | Optional | - |
 | `data` | [`Data38 \| undefined`](../../doc/models/data-38.md) | Optional | - |
+| `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
 ## Example (as JSON)
 
@@ -27,7 +30,15 @@
         "key1": "val1",
         "key2": "val2"
       }
-    ]
+    ],
+    "exampleAdditionalProperty": {
+      "key1": "val1",
+      "key2": "val2"
+    }
+  },
+  "exampleAdditionalProperty": {
+    "key1": "val1",
+    "key2": "val2"
   }
 }
 ```

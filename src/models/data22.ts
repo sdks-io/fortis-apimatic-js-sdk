@@ -5,14 +5,15 @@
  */
 
 import {
-  expandoObject,
   lazy,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
-import { Location, locationSchema } from './location.js';
+import { Location18, location18Schema } from './location18.js';
 
 export interface Data22 {
   /** Location ID */
@@ -25,18 +26,21 @@ export interface Data22 {
   createdTs?: number;
   /** Modified Time Stamp */
   modifiedTs?: number;
-  /** Location Information on `expand` */
-  location?: Location;
-  [key: string]: unknown;
+  location?: Location18;
+  additionalProperties?: Record<string, unknown>;
 }
 
 export const data22Schema: Schema<Data22> = lazy(() =>
-  expandoObject({
-    locationId: ['location_id', optional(string())],
-    title: ['title', optional(string())],
-    id: ['id', optional(string())],
-    createdTs: ['created_ts', optional(number())],
-    modifiedTs: ['modified_ts', optional(number())],
-    location: ['location', optional(locationSchema)],
-  })
+  typedExpandoObject(
+    {
+      locationId: ['location_id', optional(string())],
+      title: ['title', optional(string())],
+      id: ['id', optional(string())],
+      createdTs: ['created_ts', optional(number())],
+      modifiedTs: ['modified_ts', optional(number())],
+      location: ['location', optional(location18Schema)],
+    },
+    'additionalProperties',
+    optional(unknown())
+  )
 );

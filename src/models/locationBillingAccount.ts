@@ -5,12 +5,13 @@
  */
 
 import {
-  expandoObject,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 
 export interface LocationBillingAccount {
@@ -50,10 +51,10 @@ export interface LocationBillingAccount {
   paymentMethod?: string | null;
   /** Portfolio Id */
   portfolioId?: string;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const locationBillingAccountSchema: Schema<LocationBillingAccount> = expandoObject(
+export const locationBillingAccountSchema: Schema<LocationBillingAccount> = typedExpandoObject(
   {
     title: ['title', optional(string())],
     locationId: ['location_id', optional(nullable(string()))],
@@ -73,5 +74,7 @@ export const locationBillingAccountSchema: Schema<LocationBillingAccount> = expa
     billingDescriptor: ['billing_descriptor', optional(nullable(string()))],
     paymentMethod: ['payment_method', optional(nullable(string()))],
     portfolioId: ['portfolio_id', optional(string())],
-  }
+  },
+  'additionalProperties',
+  optional(unknown())
 );

@@ -6,12 +6,13 @@
 
 import {
   boolean,
-  expandoObject,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 
 /** Sms Blacklist Information on `expand` */
@@ -24,12 +25,16 @@ export interface SmsBlacklist {
   detail?: boolean;
   /** Created Time Stamp */
   createdTs?: number | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const smsBlacklistSchema: Schema<SmsBlacklist> = expandoObject({
-  id: ['id', optional(nullable(string()))],
-  isBlacklisted: ['isBlacklisted', optional(boolean())],
-  detail: ['detail', optional(boolean())],
-  createdTs: ['created_ts', optional(nullable(number()))],
-});
+export const smsBlacklistSchema: Schema<SmsBlacklist> = typedExpandoObject(
+  {
+    id: ['id', optional(nullable(string()))],
+    isBlacklisted: ['isBlacklisted', optional(boolean())],
+    detail: ['detail', optional(boolean())],
+    createdTs: ['created_ts', optional(nullable(number()))],
+  },
+  'additionalProperties',
+  optional(unknown())
+);

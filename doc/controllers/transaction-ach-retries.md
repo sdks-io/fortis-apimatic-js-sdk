@@ -1,26 +1,26 @@
 # Transaction ACH Retries
 
 ```ts
-const transactionACHRetriesController = new TransactionACHRetriesController(client);
+const transactionAchRetriesController = new TransactionAchRetriesController(client);
 ```
 
 ## Class Name
 
-`TransactionACHRetriesController`
+`TransactionAchRetriesController`
 
 ## Methods
 
-* [Create a Transaction ACH Retry](../../doc/controllers/transaction-ach-retries.md#create-a-transaction-ach-retry)
-* [List All Transaction ACH Retries Related](../../doc/controllers/transaction-ach-retries.md#list-all-transaction-ach-retries-related)
-* [View Single Transaction ACH Retry Record](../../doc/controllers/transaction-ach-retries.md#view-single-transaction-ach-retry-record)
+* [Createa Transaction ACH Retry](../../doc/controllers/transaction-ach-retries.md#createa-transaction-ach-retry)
+* [Listall Transaction ACH Retriesrelated](../../doc/controllers/transaction-ach-retries.md#listall-transaction-ach-retriesrelated)
+* [Viewsingle Transaction ACH Retryrecord](../../doc/controllers/transaction-ach-retries.md#viewsingle-transaction-ach-retryrecord)
 
 
-# Create a Transaction ACH Retry
+# Createa Transaction ACH Retry
 
 ```ts
-async createATransactionACHRetry(
+async createaTransactionAchRetry(
   body: V1TransactionAchRetriesRequest,
-  expand?: Expand57Enum[],
+  expand?: Expand57[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseTransactionAchRetry>>
 ```
@@ -30,7 +30,7 @@ async createATransactionACHRetry(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `body` | [`V1TransactionAchRetriesRequest`](../../doc/models/v1-transaction-ach-retries-request.md) | Body, Required | - |
-| `expand` | [`Expand57Enum[] \| undefined`](../../doc/models/expand-57-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand57[] \| undefined`](../../doc/models/expand-57.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -45,7 +45,7 @@ const body: V1TransactionAchRetriesRequest = {
 };
 
 try {
-  const response = await transactionACHRetriesController.createATransactionACHRetry(body);
+  const response = await transactionAchRetriesController.createaTransactionAchRetry(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -64,7 +64,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -572,21 +572,21 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# List All Transaction ACH Retries Related
+# Listall Transaction ACH Retriesrelated
 
 ```ts
-async listAllTransactionACHRetriesRelated(
-  page?: Page,
+async listallTransactionAchRetriesrelated(
+  page?: Page1,
   order?: Order21[],
   filterBy?: FilterBy[],
-  expand?: Expand57Enum[],
-  format?: Format1Enum,
+  expand?: Expand57[],
+  format?: Format1,
   typeahead?: string,
-  fields?: Field55Enum[],
+  fields?: Field55[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseTransactionAchRetrysCollection>>
 ```
@@ -595,13 +595,13 @@ async listAllTransactionACHRetriesRelated(
 
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
-| `page` | [`Page \| undefined`](../../doc/models/page.md) | Query, Optional | Use this field to specify paginate your results, by using page size and number. You can use one of the following methods:<br><br>> /endpoint?page={ "number": 1, "size": 50 }<br>> <br>> /endpoint?page[number]=1&page[size]=50 |
+| `page` | [`Page1 \| undefined`](../../doc/models/page-1.md) | Query, Optional | Use this field to specify paginate your results, by using page size and number. You can use one of the following methods:<br><br>> /endpoint?page={ "number": 1, "size": 50 }<br>> <br>> /endpoint?page[number]=1&page[size]=50 |
 | `order` | [`Order21[] \| undefined`](../../doc/models/order-21.md) | Query, Optional | Criteria used in query string parameters to order results.  Most fields from the endpoint results can be used as a `key`.  Unsupported fields or operators will return a `412`.  Must be encoded, or use syntax that does not require encoding.<br><br>> /endpoint?order[0][key]=created_ts&order[0][operator]=asc<br>> <br>> /endpoint?order=[{ "key": "created_ts", "operator": "asc"}]<br>> <br>> /endpoint?order=[{ "key": "balance", "operator": "desc"},{ "key": "created_ts", "operator": "asc"}]<br><br>**Constraints**: *Minimum Items*: `1` |
 | `filterBy` | [`FilterBy[] \| undefined`](../../doc/models/filter-by.md) | Query, Optional | Filter criteria that can be used in query string parameters.  Most fields from the endpoint results can be used as a `key`.  Unsupported fields or operators will return a `412`. Must be encoded, or use syntax that does not require encoding.<br><br>> ?filter_by[0][key]=first_name&filter_by[0][operator]==&filter_by[0][value]=Steve<br>> <br>> /endpoint?filter_by=[{ "key": "first_name", "operator": "=", "value": "Fred" }]<br>> <br>> /endpoint?filter_by=[{ "key": "account_type", "operator": "=", "value": "VISA" }]<br>> <br>> /endpoint?filter_by=[{ "key": "created_ts", "operator": ">=", "value": "946702799" }, { "key": "created_ts", "operator": "<=", value: "1695061891" }]<br>> <br>> /endpoint?filter_by=[{ "key": "last_name", "operator": "IN", "value": "Williams,Brown,Allman" }]<br><br>**Constraints**: *Minimum Items*: `1` |
-| `expand` | [`Expand57Enum[] \| undefined`](../../doc/models/expand-57-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
-| `format` | [`Format1Enum \| undefined`](../../doc/models/format-1-enum.md) | Query, Optional | Reporting format, valid values: csv, tsv |
+| `expand` | [`Expand57[] \| undefined`](../../doc/models/expand-57.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
+| `format` | [`Format1 \| undefined`](../../doc/models/format-1.md) | Query, Optional | Reporting format, valid values: csv, tsv |
 | `typeahead` | `string \| undefined` | Query, Optional | You can use any `field_name` from this endpoint results to order the list using the value provided as filter for the same `field_name`. It will be ordered using the following rules: 1) Exact match, 2) Starts with, 3) Contains.<br><br>> /endpoint?filter={ "field_name": "Value" }&_typeahead=field_name |
-| `fields` | [`Field55Enum[] \| undefined`](../../doc/models/field-55-enum.md) | Query, Optional | You can use any `field_name` from this endpoint results to filter the list of fields returned on the response. |
+| `fields` | [`Field55[] \| undefined`](../../doc/models/field-55.md) | Query, Optional | You can use any `field_name` from this endpoint results to filter the list of fields returned on the response. |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -611,7 +611,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 ## Example Usage
 
 ```ts
-const page: Page = {
+const page: Page1 = {
   number: 1,
   size: 50,
 };
@@ -619,20 +619,20 @@ const page: Page = {
 const order: Order21[] = [
   {
     key: 'first_name',
-    operator: OperatorEnum.Asc,
+    operator: Operator.Asc,
   }
 ];
 
 const filterBy: FilterBy[] = [
   {
     key: 'first_name',
-    operator: Operator1Enum.Enum1,
+    operator: Operator1.Enum1,
     value: 'Fred',
   }
 ];
 
 try {
-  const response = await transactionACHRetriesController.listAllTransactionACHRetriesRelated(
+  const response = await transactionAchRetriesController.listallTransactionAchRetriesrelated(
     page,
     order,
     filterBy
@@ -655,7 +655,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     }
   }
@@ -1186,16 +1186,16 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 
 
-# View Single Transaction ACH Retry Record
+# Viewsingle Transaction ACH Retryrecord
 
 ```ts
-async viewSingleTransactionACHRetryRecord(
+async viewsingleTransactionAchRetryrecord(
   transactionAchRetryId: string,
-  expand?: Expand57Enum[],
-  fields?: Field55Enum[],
+  expand?: Expand57[],
+  fields?: Field55[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseTransactionAchRetry>>
 ```
@@ -1205,8 +1205,8 @@ async viewSingleTransactionACHRetryRecord(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `transactionAchRetryId` | `string` | Template, Required | Transaction ACH Retry ID.<br><br>**Constraints**: *Pattern*: `^(([0-9a-fA-F\-]{24,36})\|(([0-9a-fA-F]{8})-(([0-9a-fA-F]{4}\-){3})([0-9a-fA-F]{12})))$` |
-| `expand` | [`Expand57Enum[] \| undefined`](../../doc/models/expand-57-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
-| `fields` | [`Field55Enum[] \| undefined`](../../doc/models/field-55-enum.md) | Query, Optional | You can use any `field_name` from this endpoint results to filter the list of fields returned on the response. |
+| `expand` | [`Expand57[] \| undefined`](../../doc/models/expand-57.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
+| `fields` | [`Field55[] \| undefined`](../../doc/models/field-55.md) | Query, Optional | You can use any `field_name` from this endpoint results to filter the list of fields returned on the response. |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -1219,7 +1219,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 const transactionAchRetryId = '11e95f8ec39de8fbdb0a4f1a';
 
 try {
-  const response = await transactionACHRetriesController.viewSingleTransactionACHRetryRecord(transactionAchRetryId);
+  const response = await transactionAchRetriesController.viewsingleTransactionAchRetryrecord(transactionAchRetryId);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -1238,7 +1238,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     }
   }
@@ -1744,5 +1744,5 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 

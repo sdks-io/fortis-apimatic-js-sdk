@@ -5,11 +5,12 @@
  */
 
 import {
-  expandoObject,
   nullable,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 
 /** The Location. */
@@ -26,14 +27,18 @@ export interface Location20 {
   postalCode?: string | null;
   /** Merchant's business phone number. */
   phoneNumber: string;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const location20Schema: Schema<Location20> = expandoObject({
-  addressLine1: ['address_line_1', optional(nullable(string()))],
-  addressLine2: ['address_line_2', optional(nullable(string()))],
-  city: ['city', optional(nullable(string()))],
-  stateProvince: ['state_province', optional(nullable(string()))],
-  postalCode: ['postal_code', optional(nullable(string()))],
-  phoneNumber: ['phone_number', string()],
-});
+export const location20Schema: Schema<Location20> = typedExpandoObject(
+  {
+    addressLine1: ['address_line_1', optional(nullable(string()))],
+    addressLine2: ['address_line_2', optional(nullable(string()))],
+    city: ['city', optional(nullable(string()))],
+    stateProvince: ['state_province', optional(nullable(string()))],
+    postalCode: ['postal_code', optional(nullable(string()))],
+    phoneNumber: ['phone_number', string()],
+  },
+  'additionalProperties',
+  optional(unknown())
+);

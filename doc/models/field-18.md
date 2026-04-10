@@ -1,6 +1,8 @@
 
 # Field 18
 
+*This model accepts additional fields of type unknown.*
+
 ## Structure
 
 `Field18`
@@ -17,6 +19,7 @@
 | `readonly` | `boolean \| undefined` | Optional | Read Only |
 | `visible` | `boolean \| undefined` | Optional | Visible |
 | `value` | `string \| null \| undefined` | Optional | Value |
+| `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
 ## Example (as JSON)
 
@@ -33,7 +36,11 @@
   ],
   "required": true,
   "readonly": true,
-  "visible": true
+  "visible": true,
+  "exampleAdditionalProperty": {
+    "key1": "val1",
+    "key2": "val2"
+  }
 }
 ```
 

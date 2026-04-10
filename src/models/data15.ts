@@ -6,59 +6,40 @@
 
 import {
   array,
-  expandoObject,
   lazy,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
-import { AltBankAccount, altBankAccountSchema } from './altBankAccount.js';
-import { BankAccount, bankAccountSchema } from './bankAccount.js';
+import { AltBankAccount2, altBankAccount2Schema } from './altBankAccount2.js';
+import { BankAccount3, bankAccount3Schema } from './bankAccount3.js';
+import { Contact2, contact2Schema } from './contact2.js';
+import { Location52, location52Schema } from './location52.js';
 import {
-  BusinessCategoryEnum,
-  businessCategoryEnumSchema,
-} from './businessCategoryEnum.js';
-import {
-  BusinessTypeEnum,
-  businessTypeEnumSchema,
-} from './businessTypeEnum.js';
-import { Contact, contactSchema } from './contact.js';
-import { Location5, location5Schema } from './location5.js';
-import {
-  OwnershipTypeEnum,
-  ownershipTypeEnumSchema,
-} from './ownershipTypeEnum.js';
-import {
-  PrimaryPrincipal,
-  primaryPrincipalSchema,
-} from './primaryPrincipal.js';
-import { SecCodeEnum, secCodeEnumSchema } from './secCodeEnum.js';
+  PrimaryPrincipal3,
+  primaryPrincipal3Schema,
+} from './primaryPrincipal3.js';
+import { SecCode, secCodeSchema } from './secCode.js';
 
 export interface Data15 {
   /** Location ID */
   parentId?: string | null;
-  /** The Primary Principal. */
-  primaryPrincipal?: PrimaryPrincipal;
+  primaryPrincipal?: PrimaryPrincipal3;
   /** The ID of the template to be used - this value will be provided by Fortis. */
   templateCode?: string;
   /** Merchant email address. */
   email?: string;
   /** Merchant 'Doing Business As' name. */
   dbaName?: string;
-  /** The Location. */
-  location?: Location5;
+  location?: Location52;
   /** The delivery method of the app to the merchant. */
   appDelivery?: string;
-  /**
-   * The Category of the merchant's business
-   * >(Required if "business_type" is provided). Note: "business_type" must belong to the appropriate "business_category"
-   * >
-   */
-  businessCategory?: BusinessCategoryEnum | null;
-  /** The Type of a merchant's business. */
-  businessType?: BusinessTypeEnum | null;
+  businessCategory?: unknown;
+  businessType?: unknown;
   /** Description of Goods or Services. */
   businessDescription?: string | null;
   /**
@@ -79,8 +60,7 @@ export interface Data15 {
    * >
    */
   ecommercePercent?: number | null;
-  /** The Ownership Type of the merchant's business. */
-  ownershipType?: OwnershipTypeEnum | null;
+  ownershipType?: unknown;
   /** Federal Tax ID (EIN). */
   fedTaxId?: string | null;
   /**
@@ -125,75 +105,76 @@ export interface Data15 {
    * >
    */
   website?: string | null;
-  /** The Bank Account. */
-  bankAccount?: BankAccount;
-  /** The Alternative Bank Account. */
-  altBankAccount?: AltBankAccount;
+  bankAccount?: BankAccount3;
+  altBankAccount?: AltBankAccount2;
   /**
    * Merchant legal name.
    * >(leave blank if same as DBA name).
    * >
    */
   legalName?: string | null;
-  /** The Contact. */
-  contact?: Contact;
+  contact?: Contact2;
   /** Client Issues Id to track that can be used to track each submitted merchant application. This id should be generated and sent in the request payload, and will be returned in the response payload. If no id is submitted in the payload request, this field will be null in the response. */
   clientAppId?: string;
   /** Array of SEC codes that will be allowed, Only applicable for ACH. Valid values are 'PPD', 'WEB', 'TEL', 'CCD'. */
-  secCodes?: SecCodeEnum[];
+  secCodes?: SecCode[];
   /** A full page or iframeable link, set in the request app_delivery field, that can be used to retrieve and resume the generated merchant application. No link will be returned if app_delivery is direct */
   appLink?: string | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
 export const data15Schema: Schema<Data15> = lazy(() =>
-  expandoObject({
-    parentId: ['parent_id', optional(nullable(string()))],
-    primaryPrincipal: ['primary_principal', optional(primaryPrincipalSchema)],
-    templateCode: ['template_code', optional(string())],
-    email: ['email', optional(string())],
-    dbaName: ['dba_name', optional(string())],
-    location: ['location', optional(location5Schema)],
-    appDelivery: ['app_delivery', optional(string())],
-    businessCategory: [
-      'business_category',
-      optional(nullable(businessCategoryEnumSchema)),
-    ],
-    businessType: ['business_type', optional(nullable(businessTypeEnumSchema))],
-    businessDescription: ['business_description', optional(nullable(string()))],
-    swipedPercent: ['swiped_percent', optional(nullable(number()))],
-    keyedPercent: ['keyed_percent', optional(nullable(number()))],
-    ecommercePercent: ['ecommerce_percent', optional(nullable(number()))],
-    ownershipType: [
-      'ownership_type',
-      optional(nullable(ownershipTypeEnumSchema)),
-    ],
-    fedTaxId: ['fed_tax_id', optional(nullable(string()))],
-    ccAverageTicketRange: [
-      'cc_average_ticket_range',
-      optional(nullable(number())),
-    ],
-    ccMonthlyVolumeRange: [
-      'cc_monthly_volume_range',
-      optional(nullable(number())),
-    ],
-    ccHighTicket: ['cc_high_ticket', optional(nullable(number()))],
-    ecAverageTicketRange: [
-      'ec_average_ticket_range',
-      optional(nullable(number())),
-    ],
-    ecMonthlyVolumeRange: [
-      'ec_monthly_volume_range',
-      optional(nullable(number())),
-    ],
-    ecHighTicket: ['ec_high_ticket', optional(nullable(number()))],
-    website: ['website', optional(nullable(string()))],
-    bankAccount: ['bank_account', optional(bankAccountSchema)],
-    altBankAccount: ['alt_bank_account', optional(altBankAccountSchema)],
-    legalName: ['legal_name', optional(nullable(string()))],
-    contact: ['contact', optional(contactSchema)],
-    clientAppId: ['client_app_id', optional(string())],
-    secCodes: ['sec_codes', optional(array(secCodeEnumSchema))],
-    appLink: ['app_link', optional(nullable(string()))],
-  })
+  typedExpandoObject(
+    {
+      parentId: ['parent_id', optional(nullable(string()))],
+      primaryPrincipal: [
+        'primary_principal',
+        optional(primaryPrincipal3Schema),
+      ],
+      templateCode: ['template_code', optional(string())],
+      email: ['email', optional(string())],
+      dbaName: ['dba_name', optional(string())],
+      location: ['location', optional(location52Schema)],
+      appDelivery: ['app_delivery', optional(string())],
+      businessCategory: ['business_category', optional(unknown())],
+      businessType: ['business_type', optional(unknown())],
+      businessDescription: [
+        'business_description',
+        optional(nullable(string())),
+      ],
+      swipedPercent: ['swiped_percent', optional(nullable(number()))],
+      keyedPercent: ['keyed_percent', optional(nullable(number()))],
+      ecommercePercent: ['ecommerce_percent', optional(nullable(number()))],
+      ownershipType: ['ownership_type', optional(unknown())],
+      fedTaxId: ['fed_tax_id', optional(nullable(string()))],
+      ccAverageTicketRange: [
+        'cc_average_ticket_range',
+        optional(nullable(number())),
+      ],
+      ccMonthlyVolumeRange: [
+        'cc_monthly_volume_range',
+        optional(nullable(number())),
+      ],
+      ccHighTicket: ['cc_high_ticket', optional(nullable(number()))],
+      ecAverageTicketRange: [
+        'ec_average_ticket_range',
+        optional(nullable(number())),
+      ],
+      ecMonthlyVolumeRange: [
+        'ec_monthly_volume_range',
+        optional(nullable(number())),
+      ],
+      ecHighTicket: ['ec_high_ticket', optional(nullable(number()))],
+      website: ['website', optional(nullable(string()))],
+      bankAccount: ['bank_account', optional(bankAccount3Schema)],
+      altBankAccount: ['alt_bank_account', optional(altBankAccount2Schema)],
+      legalName: ['legal_name', optional(nullable(string()))],
+      contact: ['contact', optional(contact2Schema)],
+      clientAppId: ['client_app_id', optional(string())],
+      secCodes: ['sec_codes', optional(array(secCodeSchema))],
+      appLink: ['app_link', optional(nullable(string()))],
+    },
+    'additionalProperties',
+    optional(unknown())
+  )
 );

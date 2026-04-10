@@ -1,6 +1,8 @@
 
 # Response Error
 
+*This model accepts additional fields of type unknown.*
+
 ## Structure
 
 `ResponseError`
@@ -13,8 +15,9 @@
 | `id` | `string \| undefined` | Optional | Unique identifier for this API call |
 | `statusCode` | `number \| undefined` | Optional | HTTP status code |
 | `title` | `string \| undefined` | Optional | Error title |
-| `detail` | [`Detail1 \| undefined`](../../doc/models/detail-1.md) | Optional | Error details |
+| `detail` | [`Detail12 \| undefined`](../../doc/models/detail-12.md) | Optional | - |
 | `meta` | `unknown \| undefined` | Optional | Object with additional error details |
+| `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
 ## Example (as JSON)
 
@@ -29,7 +32,15 @@
     "acs_trans_id": "acs_trans_id8",
     "ds_trans_id": "ds_trans_id4",
     "error_code": "error_code4",
-    "error_component": "error_component2"
+    "error_component": "error_component2",
+    "exampleAdditionalProperty": {
+      "key1": "val1",
+      "key2": "val2"
+    }
+  },
+  "exampleAdditionalProperty": {
+    "key1": "val1",
+    "key2": "val2"
   }
 }
 ```

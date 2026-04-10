@@ -5,11 +5,12 @@
  */
 
 import {
-  expandoObject,
   nullable,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 
 export interface ChangelogDetail {
@@ -21,12 +22,16 @@ export interface ChangelogDetail {
   field?: string | null;
   /** Old Value */
   oldValue?: string | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const changelogDetailSchema: Schema<ChangelogDetail> = expandoObject({
-  id: ['id', optional(nullable(string()))],
-  changelogId: ['changelog_id', optional(nullable(string()))],
-  field: ['field', optional(nullable(string()))],
-  oldValue: ['old_value', optional(nullable(string()))],
-});
+export const changelogDetailSchema: Schema<ChangelogDetail> = typedExpandoObject(
+  {
+    id: ['id', optional(nullable(string()))],
+    changelogId: ['changelog_id', optional(nullable(string()))],
+    field: ['field', optional(nullable(string()))],
+    oldValue: ['old_value', optional(nullable(string()))],
+  },
+  'additionalProperties',
+  optional(unknown())
+);

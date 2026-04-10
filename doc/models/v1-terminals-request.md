@@ -1,6 +1,8 @@
 
 # V1 Terminals Request
 
+*This model accepts additional fields of type unknown.*
+
 ## Structure
 
 `V1TerminalsRequest`
@@ -13,15 +15,15 @@
 | `defaultProductTransactionId` | `string \| null \| undefined` | Optional | Product Transaction ID<br><br>**Constraints**: *Pattern*: `^(([0-9a-fA-F\-]{24,36})\|(([0-9a-fA-F]{8})-(([0-9a-fA-F]{4}\-){3})([0-9a-fA-F]{12})))$` |
 | `terminalApplicationId` | `string` | Required | Terminal Application ID<br><br>**Constraints**: *Pattern*: `^(([0-9a-fA-F\-]{24,36})\|(([0-9a-fA-F]{8})-(([0-9a-fA-F]{4}\-){3})([0-9a-fA-F]{12})))$` |
 | `terminalCvmId` | `string \| null \| undefined` | Optional | Terminal CVM ID<br><br>**Constraints**: *Pattern*: `^(([0-9a-fA-F\-]{24,36})\|(([0-9a-fA-F]{8})-(([0-9a-fA-F]{4}\-){3})([0-9a-fA-F]{12})))$` |
-| `terminalManufacturerCode` | [`TerminalManufacturerCodeEnum`](../../doc/models/terminal-manufacturer-code-enum.md) | Required | Terminal Manufacturer Code |
+| `terminalManufacturerCode` | [`TerminalManufacturerCode`](../../doc/models/terminal-manufacturer-code.md) | Required | - |
 | `title` | `string` | Required | Terminal Name<br><br>**Constraints**: *Maximum Length*: `64` |
 | `macAddress` | `string \| null \| undefined` | Optional | Terminal MAC Address<br><br>**Constraints**: *Pattern*: `^([0-9a-fA-F]{2}[:-]?){5}([0-9a-fA-F]{2})$` |
 | `localIpAddress` | `string \| undefined` | Optional | Terminal Local IP Address |
 | `port` | `number \| undefined` | Optional | Terminal Port<br><br>**Default**: `10009`<br><br>**Constraints**: `>= 0`, `<= 65535` |
 | `serialNumber` | `string` | Required | Terminal Serial Number<br><br>**Constraints**: *Maximum Length*: `24`, *Pattern*: `^[a-zA-Z0-9]*$` |
 | `terminalNumber` | `string \| undefined` | Optional | Terminal Number<br><br>**Constraints**: *Minimum Length*: `15`, *Maximum Length*: `15` |
-| `terminalTimeouts` | [`TerminalTimeouts \| undefined`](../../doc/models/terminal-timeouts.md) | Optional | The following options outlines some configurable timeout values that can be used to customize the experience at the terminal for the cardholder.<br><br>> These timeouts are specific to Ingenico devices only.<br>> <br>> These timeouts are specific to Ingenico devices only. |
-| `tipPercents` | [`TipPercents \| undefined`](../../doc/models/tip-percents.md) | Optional | A JSON of tip percents the JSON MUST contain only these three fields: percent_1, percent_2, percent_3 |
+| `terminalTimeouts` | [`TerminalTimeouts1 \| undefined`](../../doc/models/terminal-timeouts-1.md) | Optional | - |
+| `tipPercents` | [`TipPercents1 \| undefined`](../../doc/models/tip-percents-1.md) | Optional | - |
 | `locationApiId` | `string \| null \| undefined` | Optional | Location Api ID<br><br>**Constraints**: *Maximum Length*: `64` |
 | `terminalApiId` | `string \| null \| undefined` | Optional | Terminal Api ID<br><br>**Constraints**: *Maximum Length*: `64` |
 | `headerLine1` | `string \| null \| undefined` | Optional | Header Line 1<br><br>**Constraints**: *Maximum Length*: `32` |
@@ -46,8 +48,9 @@
 | `isProvisioned` | `boolean \| undefined` | Optional | Is Provisioned |
 | `tipEnable` | `boolean \| undefined` | Optional | Tip Enable |
 | `validatedDecryption` | `boolean \| undefined` | Optional | Validated Decryption |
-| `communicationType` | [`CommunicationTypeEnum \| null \| undefined`](../../doc/models/communication-type-enum.md) | Optional | Communication Type |
+| `communicationType` | `unknown \| undefined` | Optional | - |
 | `active` | `boolean \| undefined` | Optional | Active |
+| `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
 ## Example (as JSON)
 
@@ -86,8 +89,11 @@
   "is_provisioned": false,
   "tip_enable": false,
   "validated_decryption": false,
-  "communication_type": "http",
-  "active": true
+  "active": true,
+  "exampleAdditionalProperty": {
+    "key1": "val1",
+    "key2": "val2"
+  }
 }
 ```
 

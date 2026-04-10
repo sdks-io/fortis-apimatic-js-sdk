@@ -5,23 +5,22 @@
  */
 
 import {
-  expandoObject,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
   unknown,
 } from '../schema.js';
-import { Resource2Enum, resource2EnumSchema } from './resource2Enum.js';
+import { Resource2, resource2Schema } from './resource2.js';
 
 export interface File {
   /** File Object */
   file?: unknown;
   /** Resource Id */
   resourceId?: string;
-  /** Resource */
-  resource?: Resource2Enum;
+  resource?: Resource2;
   /** Product File Id */
   productFileId?: string | null;
   /** File Category Id */
@@ -44,22 +43,26 @@ export interface File {
   modifiedTs?: number;
   /** User ID Created the register */
   createdUserId?: string | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const fileSchema: Schema<File> = expandoObject({
-  file: ['file', optional(unknown())],
-  resourceId: ['resource_id', optional(string())],
-  resource: ['resource', optional(resource2EnumSchema)],
-  productFileId: ['product_file_id', optional(nullable(string()))],
-  fileCategoryId: ['file_category_id', optional(nullable(string()))],
-  visibilityGroupId: ['visibility_group_id', optional(nullable(string()))],
-  fileDescription: ['file_description', optional(nullable(string()))],
-  id: ['id', optional(string())],
-  fileName: ['file_name', optional(nullable(string()))],
-  fileExtension: ['file_extension', optional(nullable(string()))],
-  fileSizeBytes: ['file_size_bytes', optional(nullable(number()))],
-  createdTs: ['created_ts', optional(number())],
-  modifiedTs: ['modified_ts', optional(number())],
-  createdUserId: ['created_user_id', optional(nullable(string()))],
-});
+export const fileSchema: Schema<File> = typedExpandoObject(
+  {
+    file: ['file', optional(unknown())],
+    resourceId: ['resource_id', optional(string())],
+    resource: ['resource', optional(resource2Schema)],
+    productFileId: ['product_file_id', optional(nullable(string()))],
+    fileCategoryId: ['file_category_id', optional(nullable(string()))],
+    visibilityGroupId: ['visibility_group_id', optional(nullable(string()))],
+    fileDescription: ['file_description', optional(nullable(string()))],
+    id: ['id', optional(string())],
+    fileName: ['file_name', optional(nullable(string()))],
+    fileExtension: ['file_extension', optional(nullable(string()))],
+    fileSizeBytes: ['file_size_bytes', optional(nullable(number()))],
+    createdTs: ['created_ts', optional(number())],
+    modifiedTs: ['modified_ts', optional(number())],
+    createdUserId: ['created_user_id', optional(nullable(string()))],
+  },
+  'additionalProperties',
+  optional(unknown())
+);

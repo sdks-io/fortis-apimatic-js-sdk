@@ -5,12 +5,13 @@
  */
 
 import {
-  expandoObject,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 
 export interface Detail2 {
@@ -30,19 +31,23 @@ export interface Detail2 {
   settledDate?: string | null;
   /** Merchant ID */
   mid?: string | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const detail2Schema: Schema<Detail2> = expandoObject({
-  processorBatchNumber: [
-    'processor_batch_number',
-    optional(nullable(string())),
-  ],
-  productCode: ['product_code', optional(nullable(string()))],
-  depositDetailType: ['deposit_detail_type', optional(nullable(string()))],
-  amount: ['amount', optional(number())],
-  memo: ['memo', optional(nullable(string()))],
-  reportedDate: ['reported_date', optional(nullable(string()))],
-  settledDate: ['settled_date', optional(nullable(string()))],
-  mid: ['mid', optional(nullable(string()))],
-});
+export const detail2Schema: Schema<Detail2> = typedExpandoObject(
+  {
+    processorBatchNumber: [
+      'processor_batch_number',
+      optional(nullable(string())),
+    ],
+    productCode: ['product_code', optional(nullable(string()))],
+    depositDetailType: ['deposit_detail_type', optional(nullable(string()))],
+    amount: ['amount', optional(number())],
+    memo: ['memo', optional(nullable(string()))],
+    reportedDate: ['reported_date', optional(nullable(string()))],
+    settledDate: ['settled_date', optional(nullable(string()))],
+    mid: ['mid', optional(nullable(string()))],
+  },
+  'additionalProperties',
+  optional(unknown())
+);

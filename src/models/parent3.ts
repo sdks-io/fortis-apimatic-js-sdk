@@ -6,23 +6,20 @@
 
 import {
   boolean,
-  expandoObject,
   lazy,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 import {
   AdditionalAccess,
   additionalAccessSchema,
 } from './additionalAccess.js';
-import { Address1, address1Schema } from './address1.js';
-import {
-  LocationTypeEnum,
-  locationTypeEnumSchema,
-} from './locationTypeEnum.js';
+import { Address6, address6Schema } from './address6.js';
 
 /** Parent Information on `expand` */
 export interface Parent3 {
@@ -34,8 +31,7 @@ export interface Parent3 {
   modifiedTs?: number;
   /** Account number */
   accountNumber?: string | null;
-  /** Address */
-  address?: Address1;
+  address?: Address6;
   /** GUID for Branding Domain */
   brandingDomainId?: string | null;
   /** If true, will email contact receipt for any transaction */
@@ -74,48 +70,51 @@ export interface Parent3 {
   showContactFiles?: boolean;
   /** User ID Created the register */
   createdUserId?: string | null;
-  /** Location Type */
-  locationType?: LocationTypeEnum | null;
+  locationType?: unknown;
   /** Name of the parent location */
   parentName?: string | null;
   /** Ticket Hash Key */
   ticketHashKey?: string | null;
   additionalAccess?: AdditionalAccess;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
 export const parent3Schema: Schema<Parent3> = lazy(() =>
-  expandoObject({
-    id: ['id', optional(string())],
-    createdTs: ['created_ts', optional(number())],
-    modifiedTs: ['modified_ts', optional(number())],
-    accountNumber: ['account_number', optional(nullable(string()))],
-    address: ['address', optional(address1Schema)],
-    brandingDomainId: ['branding_domain_id', optional(nullable(string()))],
-    contactEmailTrxReceiptDefault: [
-      'contact_email_trx_receipt_default',
-      optional(boolean()),
-    ],
-    defaultAch: ['default_ach', optional(nullable(string()))],
-    defaultCc: ['default_cc', optional(nullable(string()))],
-    emailReplyTo: ['email_reply_to', optional(nullable(string()))],
-    fax: ['fax', optional(nullable(string()))],
-    locationApiId: ['location_api_id', optional(nullable(string()))],
-    locationApiKey: ['location_api_key', optional(nullable(string()))],
-    locationC1: ['location_c1', optional(nullable(string()))],
-    locationC2: ['location_c2', optional(nullable(string()))],
-    locationC3: ['location_c3', optional(nullable(string()))],
-    name: ['name', optional(string())],
-    officePhone: ['office_phone', optional(nullable(string()))],
-    officeExtPhone: ['office_ext_phone', optional(nullable(string()))],
-    tz: ['tz', optional(nullable(string()))],
-    parentId: ['parent_id', optional(string())],
-    showContactNotes: ['show_contact_notes', optional(boolean())],
-    showContactFiles: ['show_contact_files', optional(boolean())],
-    createdUserId: ['created_user_id', optional(nullable(string()))],
-    locationType: ['location_type', optional(nullable(locationTypeEnumSchema))],
-    parentName: ['parent_name', optional(nullable(string()))],
-    ticketHashKey: ['ticket_hash_key', optional(nullable(string()))],
-    additionalAccess: ['additional_access', optional(additionalAccessSchema)],
-  })
+  typedExpandoObject(
+    {
+      id: ['id', optional(string())],
+      createdTs: ['created_ts', optional(number())],
+      modifiedTs: ['modified_ts', optional(number())],
+      accountNumber: ['account_number', optional(nullable(string()))],
+      address: ['address', optional(address6Schema)],
+      brandingDomainId: ['branding_domain_id', optional(nullable(string()))],
+      contactEmailTrxReceiptDefault: [
+        'contact_email_trx_receipt_default',
+        optional(boolean()),
+      ],
+      defaultAch: ['default_ach', optional(nullable(string()))],
+      defaultCc: ['default_cc', optional(nullable(string()))],
+      emailReplyTo: ['email_reply_to', optional(nullable(string()))],
+      fax: ['fax', optional(nullable(string()))],
+      locationApiId: ['location_api_id', optional(nullable(string()))],
+      locationApiKey: ['location_api_key', optional(nullable(string()))],
+      locationC1: ['location_c1', optional(nullable(string()))],
+      locationC2: ['location_c2', optional(nullable(string()))],
+      locationC3: ['location_c3', optional(nullable(string()))],
+      name: ['name', optional(string())],
+      officePhone: ['office_phone', optional(nullable(string()))],
+      officeExtPhone: ['office_ext_phone', optional(nullable(string()))],
+      tz: ['tz', optional(nullable(string()))],
+      parentId: ['parent_id', optional(string())],
+      showContactNotes: ['show_contact_notes', optional(boolean())],
+      showContactFiles: ['show_contact_files', optional(boolean())],
+      createdUserId: ['created_user_id', optional(nullable(string()))],
+      locationType: ['location_type', optional(unknown())],
+      parentName: ['parent_name', optional(nullable(string()))],
+      ticketHashKey: ['ticket_hash_key', optional(nullable(string()))],
+      additionalAccess: ['additional_access', optional(additionalAccessSchema)],
+    },
+    'additionalProperties',
+    optional(unknown())
+  )
 );

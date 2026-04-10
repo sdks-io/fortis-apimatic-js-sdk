@@ -5,12 +5,13 @@
  */
 
 import {
-  expandoObject,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 
 /** Surcharge Transaction Information on `expand` */
@@ -39,10 +40,10 @@ export interface SurchargeTransaction {
   createdUserId?: string | null;
   /** Last User ID that updated the register */
   modifiedUserId?: string | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const surchargeTransactionSchema: Schema<SurchargeTransaction> = expandoObject(
+export const surchargeTransactionSchema: Schema<SurchargeTransaction> = typedExpandoObject(
   {
     id: ['id', optional(string())],
     modelName: ['model_name', optional(string())],
@@ -62,5 +63,7 @@ export const surchargeTransactionSchema: Schema<SurchargeTransaction> = expandoO
     modified: ['modified', optional(nullable(number()))],
     createdUserId: ['created_user_id', optional(nullable(string()))],
     modifiedUserId: ['modified_user_id', optional(nullable(string()))],
-  }
+  },
+  'additionalProperties',
+  optional(unknown())
 );

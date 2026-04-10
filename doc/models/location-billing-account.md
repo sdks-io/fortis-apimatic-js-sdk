@@ -1,6 +1,8 @@
 
 # Location Billing Account
 
+*This model accepts additional fields of type unknown.*
+
 ## Structure
 
 `LocationBillingAccount`
@@ -27,6 +29,7 @@
 | `billingDescriptor` | `string \| null \| undefined` | Optional | Billing Descriptor |
 | `paymentMethod` | `string \| null \| undefined` | Optional | Billing Descriptor |
 | `portfolioId` | `string \| undefined` | Optional | Portfolio Id<br><br>**Constraints**: *Pattern*: `^(([0-9a-fA-F\-]{24,36})\|(([0-9a-fA-F]{8})-(([0-9a-fA-F]{4}\-){3})([0-9a-fA-F]{12})))$` |
+| `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
 ## Example (as JSON)
 
@@ -45,7 +48,11 @@
   "portfolio_id": "11e95f8ec39de8fbdb0a4f1a",
   "location_api_id": "location_api_id4",
   "ach_sec_code": "ach_sec_code6",
-  "account_number": "account_number4"
+  "account_number": "account_number4",
+  "exampleAdditionalProperty": {
+    "key1": "val1",
+    "key2": "val2"
+  }
 }
 ```
 

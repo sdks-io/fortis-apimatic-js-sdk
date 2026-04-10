@@ -3,6 +3,8 @@
 
 Transaction Batch Information on `expand`
 
+*This model accepts additional fields of type unknown.*
+
 ## Structure
 
 `TransactionBatch`
@@ -28,6 +30,7 @@ Transaction Batch Information on `expand`
 | `totalVoidCount` | `number \| null \| undefined` | Optional | Total Void Count |
 | `totalBlindRefundAmount` | `number \| null \| undefined` | Optional | Total Blind Refund Amount |
 | `totalBlindRefundCount` | `number \| null \| undefined` | Optional | Total Blind Refund Count |
+| `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
 ## Example (as JSON)
 
@@ -49,7 +52,11 @@ Transaction Batch Information on `expand`
   "total_void_amount": 2342,
   "total_void_count": 17,
   "total_blind_refund_amount": 2342,
-  "total_blind_refund_count": 16
+  "total_blind_refund_count": 16,
+  "exampleAdditionalProperty": {
+    "key1": "val1",
+    "key2": "val2"
+  }
 }
 ```
 

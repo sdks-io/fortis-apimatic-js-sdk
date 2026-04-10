@@ -1,9 +1,11 @@
 
 # Response 401 Token Error
 
+*This model accepts additional fields of type unknown.*
+
 ## Structure
 
-`Response401tokenError`
+`Response401TokenError`
 
 ## Fields
 
@@ -12,6 +14,7 @@
 | `statusCode` | `number \| undefined` | Optional | Response code |
 | `error` | `string \| undefined` | Optional | Unauthorized |
 | `message` | `string \| undefined` | Optional | Invalid token |
+| `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
 ## Example (as JSON)
 
@@ -19,7 +22,11 @@
 {
   "statusCode": 401,
   "error": "Unauthorized",
-  "message": "Invalid token"
+  "message": "Invalid token",
+  "exampleAdditionalProperty": {
+    "key1": "val1",
+    "key2": "val2"
+  }
 }
 ```
 

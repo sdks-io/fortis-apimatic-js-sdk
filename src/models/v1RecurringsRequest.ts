@@ -7,24 +7,17 @@
 import {
   array,
   boolean,
-  expandoObject,
   lazy,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
-import {
-  IntervalTypeEnum,
-  intervalTypeEnumSchema,
-} from './intervalTypeEnum.js';
+import { IntervalType, intervalTypeSchema } from './intervalType.js';
 import { Joi, joiSchema } from './joi.js';
-import {
-  PaymentMethod1Enum,
-  paymentMethod1EnumSchema,
-} from './paymentMethod1Enum.js';
-import { StatusEnum, statusEnumSchema } from './statusEnum.js';
 
 export interface V1RecurringsRequest {
   /** Token ID */
@@ -48,14 +41,12 @@ export interface V1RecurringsRequest {
   installmentTotalCount?: number | null;
   /** Interval */
   interval: number;
-  /** Interval Type */
-  intervalType: IntervalTypeEnum;
+  intervalType: IntervalType;
   /** Location ID */
   locationId: string;
   /** Notification Days */
   notificationDays?: number | null;
-  /** Payment Method */
-  paymentMethod?: PaymentMethod1Enum | null;
+  paymentMethod?: unknown;
   /** Product Transaction ID */
   productTransactionId?: string | null;
   /** Recurring ID */
@@ -64,8 +55,7 @@ export interface V1RecurringsRequest {
   recurringApiId?: string | null;
   /** Start date */
   startDate: string;
-  /** Status */
-  status?: StatusEnum | null;
+  status?: unknown;
   /** Transaction amount */
   transactionAmount: number;
   /** Terms Agree */
@@ -84,48 +74,49 @@ export interface V1RecurringsRequest {
   tags?: string[] | null;
   /** Retained Amount */
   secondaryAmount?: number | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
 export const v1RecurringsRequestSchema: Schema<V1RecurringsRequest> = lazy(() =>
-  expandoObject({
-    accountVaultId: ['account_vault_id', optional(string())],
-    tokenId: ['token_id', optional(string())],
-    contactId: ['contact_id', optional(nullable(string()))],
-    accountVaultApiId: ['account_vault_api_id', optional(nullable(string()))],
-    tokenApiId: ['token_api_id', optional(nullable(string()))],
-    joi: ['_joi', optional(joiSchema)],
-    active: ['active', optional(boolean())],
-    description: ['description', optional(nullable(string()))],
-    endDate: ['end_date', optional(nullable(string()))],
-    installmentTotalCount: [
-      'installment_total_count',
-      optional(nullable(number())),
-    ],
-    interval: ['interval', number()],
-    intervalType: ['interval_type', intervalTypeEnumSchema],
-    locationId: ['location_id', string()],
-    notificationDays: ['notification_days', optional(nullable(number()))],
-    paymentMethod: [
-      'payment_method',
-      optional(nullable(paymentMethod1EnumSchema)),
-    ],
-    productTransactionId: [
-      'product_transaction_id',
-      optional(nullable(string())),
-    ],
-    recurringId: ['recurring_id', optional(nullable(string()))],
-    recurringApiId: ['recurring_api_id', optional(nullable(string()))],
-    startDate: ['start_date', string()],
-    status: ['status', optional(nullable(statusEnumSchema))],
-    transactionAmount: ['transaction_amount', number()],
-    termsAgree: ['terms_agree', optional(boolean())],
-    termsAgreeIp: ['terms_agree_ip', optional(nullable(string()))],
-    recurringC1: ['recurring_c1', optional(nullable(string()))],
-    recurringC2: ['recurring_c2', optional(nullable(string()))],
-    recurringC3: ['recurring_c3', optional(nullable(string()))],
-    sendToProcAsRecur: ['send_to_proc_as_recur', optional(boolean())],
-    tags: ['tags', optional(nullable(array(string())))],
-    secondaryAmount: ['secondary_amount', optional(nullable(number()))],
-  })
+  typedExpandoObject(
+    {
+      accountVaultId: ['account_vault_id', optional(string())],
+      tokenId: ['token_id', optional(string())],
+      contactId: ['contact_id', optional(nullable(string()))],
+      accountVaultApiId: ['account_vault_api_id', optional(nullable(string()))],
+      tokenApiId: ['token_api_id', optional(nullable(string()))],
+      joi: ['_joi', optional(joiSchema)],
+      active: ['active', optional(boolean())],
+      description: ['description', optional(nullable(string()))],
+      endDate: ['end_date', optional(nullable(string()))],
+      installmentTotalCount: [
+        'installment_total_count',
+        optional(nullable(number())),
+      ],
+      interval: ['interval', number()],
+      intervalType: ['interval_type', intervalTypeSchema],
+      locationId: ['location_id', string()],
+      notificationDays: ['notification_days', optional(nullable(number()))],
+      paymentMethod: ['payment_method', optional(unknown())],
+      productTransactionId: [
+        'product_transaction_id',
+        optional(nullable(string())),
+      ],
+      recurringId: ['recurring_id', optional(nullable(string()))],
+      recurringApiId: ['recurring_api_id', optional(nullable(string()))],
+      startDate: ['start_date', string()],
+      status: ['status', optional(unknown())],
+      transactionAmount: ['transaction_amount', number()],
+      termsAgree: ['terms_agree', optional(boolean())],
+      termsAgreeIp: ['terms_agree_ip', optional(nullable(string()))],
+      recurringC1: ['recurring_c1', optional(nullable(string()))],
+      recurringC2: ['recurring_c2', optional(nullable(string()))],
+      recurringC3: ['recurring_c3', optional(nullable(string()))],
+      sendToProcAsRecur: ['send_to_proc_as_recur', optional(boolean())],
+      tags: ['tags', optional(nullable(array(string())))],
+      secondaryAmount: ['secondary_amount', optional(nullable(number()))],
+    },
+    'additionalProperties',
+    optional(unknown())
+  )
 );

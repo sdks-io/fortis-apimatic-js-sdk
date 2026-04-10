@@ -3,6 +3,8 @@
 
 Array of merchant addresses.
 
+*This model accepts additional fields of type unknown.*
+
 ## Structure
 
 `Address81`
@@ -17,7 +19,8 @@ Array of merchant addresses.
 | `stateProvince` | `string` | Required | State or province of address.<br><br>**Constraints**: *Maximum Length*: `2` |
 | `postalCode` | `string` | Required | Postal code of address.<br><br>**Constraints**: *Maximum Length*: `10` |
 | `countryCode` | `string` | Required | Country of address.<br><br>**Constraints**: *Maximum Length*: `2` |
-| `addressType` | [`AddressTypeEnum`](../../doc/models/address-type-enum.md) | Required | Address type of address.<br><br>**Constraints**: *Maximum Length*: `20` |
+| `addressType` | [`AddressType`](../../doc/models/address-type.md) | Required | **Constraints**: *Maximum Length*: `20` |
+| `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
 ## Example (as JSON)
 
@@ -29,7 +32,11 @@ Array of merchant addresses.
   "state_province": "TX",
   "postal_code": "75087",
   "country_code": "US",
-  "address_type": "location"
+  "address_type": "corporate",
+  "exampleAdditionalProperty": {
+    "key1": "val1",
+    "key2": "val2"
+  }
 }
 ```
 

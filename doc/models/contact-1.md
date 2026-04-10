@@ -3,6 +3,8 @@
 
 Contact Information on `expand`
 
+*This model accepts additional fields of type unknown.*
+
 ## Structure
 
 `Contact1`
@@ -18,7 +20,7 @@ Contact Information on `expand`
 | `lastName` | `string \| undefined` | Optional | Last Name<br><br>**Constraints**: *Maximum Length*: `64` |
 | `cellPhone` | `string \| null \| undefined` | Optional | Cell phone of contact<br><br>**Constraints**: *Minimum Length*: `10`, *Maximum Length*: `10`, *Pattern*: `^\d{10}$` |
 | `balance` | `number \| null \| undefined` | Optional | Balance<br><br>**Constraints**: `>= -99999999.99`, `<= 99999999.99` |
-| `address` | [`Address \| undefined`](../../doc/models/address.md) | Optional | Address of contact |
+| `address` | [`Address4 \| undefined`](../../doc/models/address-4.md) | Optional | - |
 | `companyName` | `string \| null \| undefined` | Optional | Company Name<br><br>**Constraints**: *Maximum Length*: `64` |
 | `headerMessage` | `string \| null \| undefined` | Optional | Header Message<br><br>**Constraints**: *Maximum Length*: `250` |
 | `dateOfBirth` | `string \| null \| undefined` | Optional | Contacts DOB, Format: yyyy-MM-dd<br><br>**Constraints**: *Maximum Length*: `10`, *Pattern*: `^[\d]{4}-[\d]{2}-[\d]{2}$` |
@@ -30,7 +32,7 @@ Contact Information on `expand`
 | `officePhoneCountryCode` | `string \| null \| undefined` | Optional | Office phone country code<br><br>**Constraints**: *Maximum Length*: `6`, *Pattern*: `^\+([\d]+)$` |
 | `cellPhoneCountryCode` | `string \| null \| undefined` | Optional | Cell phone country code<br><br>**Constraints**: *Maximum Length*: `6`, *Pattern*: `^\+([\d]+)$` |
 | `headerMessageType` | `number \| undefined` | Optional | Header Message Type<br><br>**Constraints**: `>= 0`, `<= 4` |
-| `updateIfExists` | [`UpdateIfExistsEnum \| null \| undefined`](../../doc/models/update-if-exists-enum.md) | Optional | Update If Exists |
+| `updateIfExists` | `unknown \| undefined` | Optional | - |
 | `contactC1` | `string \| null \| undefined` | Optional | Custom field 1 for api users to store custom data<br><br>**Constraints**: *Maximum Length*: `128` |
 | `contactC2` | `string \| null \| undefined` | Optional | Custom field 2 for api users to store custom data<br><br>**Constraints**: *Maximum Length*: `128` |
 | `contactC3` | `string \| null \| undefined` | Optional | Custom field 3 for api users to store custom data<br><br>**Constraints**: *Maximum Length*: `128` |
@@ -42,6 +44,7 @@ Contact Information on `expand`
 | `modifiedTs` | `number \| undefined` | Optional | Modified Time Stamp |
 | `active` | `boolean \| undefined` | Optional | Active |
 | `createdUserId` | `string \| null \| undefined` | Optional | User ID Created the register<br><br>**Constraints**: *Pattern*: `^(([0-9a-fA-F\-]{24,36})\|(([0-9a-fA-F]{8})-(([0-9a-fA-F]{4}\-){3})([0-9a-fA-F]{12})))$` |
+| `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
 ## Example (as JSON)
 
@@ -65,7 +68,6 @@ Contact Information on `expand`
   "office_phone_country_code": "+1",
   "cell_phone_country_code": "+1",
   "header_message_type": 0,
-  "update_if_exists": 1,
   "contact_c1": "any",
   "contact_c2": "anything",
   "contact_c3": "something",
@@ -76,7 +78,11 @@ Contact Information on `expand`
   "created_ts": 1422040992,
   "modified_ts": 1422040992,
   "active": true,
-  "created_user_id": "11e95f8ec39de8fbdb0a4f1a"
+  "created_user_id": "11e95f8ec39de8fbdb0a4f1a",
+  "exampleAdditionalProperty": {
+    "key1": "val1",
+    "key2": "val2"
+  }
 }
 ```
 

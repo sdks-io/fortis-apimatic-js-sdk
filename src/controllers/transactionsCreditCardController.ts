@@ -5,7 +5,7 @@
  */
 
 import { ApiResponse, RequestOptions } from '../core.js';
-import { Expand60Enum, expand60EnumSchema } from '../models/expand60Enum.js';
+import { Expand60, expand60Schema } from '../models/expand60.js';
 import {
   ResponseTransaction,
   responseTransactionSchema,
@@ -192,7 +192,7 @@ import {
 } from '../models/v1TransactionsCcSaleWalletRequest.js';
 import { array, optional } from '../schema.js';
 import { BaseController } from './baseController.js';
-import { Response401tokenError } from '../errors/response401tokenError.js';
+import { Response401TokenError } from '../errors/response401TokenError.js';
 import { Response412Error } from '../errors/response412Error.js';
 
 export class TransactionsCreditCardController extends BaseController {
@@ -209,9 +209,9 @@ export class TransactionsCreditCardController extends BaseController {
    *                                                                    in the accountvaults endpoint request.
    * @return Response from the API call
    */
-  async cCAuthOnly(
+  async ccAuthOnly(
     body: V1TransactionsCcAuthOnlyKeyedRequest,
-    expand?: Expand60Enum[],
+    expand?: Expand60[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseTransaction>> {
     const req = this.createRequest(
@@ -220,12 +220,12 @@ export class TransactionsCreditCardController extends BaseController {
     );
     const mapped = req.prepareArgs({
       body: [body, v1TransactionsCcAuthOnlyKeyedRequestSchema],
-      expand: [expand, optional(array(expand60EnumSchema))],
+      expand: [expand, optional(array(expand60Schema))],
     });
     req.header('Content-Type', 'application/json');
     req.query('expand', mapped.expand);
     req.json(mapped.body);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseTransactionSchema, requestOptions);
@@ -245,9 +245,9 @@ export class TransactionsCreditCardController extends BaseController {
    *                                                                       accountvaults endpoint request.
    * @return Response from the API call
    */
-  async cCAuthOnlyPreviousTransaction(
+  async ccAuthOnlyPreviousTransaction(
     body: V1TransactionsCcAuthOnlyPrevTrxnRequest,
-    expand?: Expand60Enum[],
+    expand?: Expand60[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseTransaction>> {
     const req = this.createRequest(
@@ -256,12 +256,12 @@ export class TransactionsCreditCardController extends BaseController {
     );
     const mapped = req.prepareArgs({
       body: [body, v1TransactionsCcAuthOnlyPrevTrxnRequestSchema],
-      expand: [expand, optional(array(expand60EnumSchema))],
+      expand: [expand, optional(array(expand60Schema))],
     });
     req.header('Content-Type', 'application/json');
     req.query('expand', mapped.expand);
     req.json(mapped.body);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseTransactionSchema, requestOptions);
@@ -280,9 +280,9 @@ export class TransactionsCreditCardController extends BaseController {
    *                                                                     returned in the accountvaults endpoint request.
    * @return Response from the API call
    */
-  async cCAuthOnlySwiped(
+  async ccAuthOnlySwiped(
     body: V1TransactionsCcAuthOnlySwipedRequest,
-    expand?: Expand60Enum[],
+    expand?: Expand60[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseTransaction>> {
     const req = this.createRequest(
@@ -291,12 +291,12 @@ export class TransactionsCreditCardController extends BaseController {
     );
     const mapped = req.prepareArgs({
       body: [body, v1TransactionsCcAuthOnlySwipedRequestSchema],
-      expand: [expand, optional(array(expand60EnumSchema))],
+      expand: [expand, optional(array(expand60Schema))],
     });
     req.header('Content-Type', 'application/json');
     req.query('expand', mapped.expand);
     req.json(mapped.body);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseTransactionSchema, requestOptions);
@@ -316,9 +316,9 @@ export class TransactionsCreditCardController extends BaseController {
    *                                                                       accountvaults endpoint request.
    * @return Response from the API call
    */
-  async cCAuthOnlyTapToPay(
+  async ccAuthOnlyTapToPay(
     body: V1TransactionsCcAuthOnlyTaptopayRequest,
-    expand?: Expand60Enum[],
+    expand?: Expand60[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseTransaction>> {
     const req = this.createRequest(
@@ -327,12 +327,12 @@ export class TransactionsCreditCardController extends BaseController {
     );
     const mapped = req.prepareArgs({
       body: [body, v1TransactionsCcAuthOnlyTaptopayRequestSchema],
-      expand: [expand, optional(array(expand60EnumSchema))],
+      expand: [expand, optional(array(expand60Schema))],
     });
     req.header('Content-Type', 'application/json');
     req.query('expand', mapped.expand);
     req.json(mapped.body);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseTransactionSchema, requestOptions);
@@ -344,7 +344,7 @@ export class TransactionsCreditCardController extends BaseController {
    * @param body
    * @return Response from the API call
    */
-  async cCAuthOnlyTerminal(
+  async ccAuthOnlyTerminal(
     body: V1TransactionsCcAuthOnlyTerminalRequest,
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseTransactionProcessing>> {
@@ -357,7 +357,7 @@ export class TransactionsCreditCardController extends BaseController {
     });
     req.header('Content-Type', 'application/json');
     req.json(mapped.body);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseTransactionProcessingSchema, requestOptions);
@@ -376,9 +376,9 @@ export class TransactionsCreditCardController extends BaseController {
    *                                                                     returned in the accountvaults endpoint request.
    * @return Response from the API call
    */
-  async cCAuthOnlyTicket(
+  async ccAuthOnlyTicket(
     body: V1TransactionsCcAuthOnlyTicketRequest,
-    expand?: Expand60Enum[],
+    expand?: Expand60[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseTransaction>> {
     const req = this.createRequest(
@@ -387,12 +387,12 @@ export class TransactionsCreditCardController extends BaseController {
     );
     const mapped = req.prepareArgs({
       body: [body, v1TransactionsCcAuthOnlyTicketRequestSchema],
-      expand: [expand, optional(array(expand60EnumSchema))],
+      expand: [expand, optional(array(expand60Schema))],
     });
     req.header('Content-Type', 'application/json');
     req.query('expand', mapped.expand);
     req.json(mapped.body);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseTransactionSchema, requestOptions);
@@ -411,9 +411,9 @@ export class TransactionsCreditCardController extends BaseController {
    *                                                                    in the accountvaults endpoint request.
    * @return Response from the API call
    */
-  async cCAuthOnlyTokenized(
+  async ccAuthOnlyTokenized(
     body: V1TransactionsCcAuthOnlyTokenRequest,
-    expand?: Expand60Enum[],
+    expand?: Expand60[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseTransaction>> {
     const req = this.createRequest(
@@ -422,12 +422,12 @@ export class TransactionsCreditCardController extends BaseController {
     );
     const mapped = req.prepareArgs({
       body: [body, v1TransactionsCcAuthOnlyTokenRequestSchema],
-      expand: [expand, optional(array(expand60EnumSchema))],
+      expand: [expand, optional(array(expand60Schema))],
     });
     req.header('Content-Type', 'application/json');
     req.query('expand', mapped.expand);
     req.json(mapped.body);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseTransactionSchema, requestOptions);
@@ -446,9 +446,9 @@ export class TransactionsCreditCardController extends BaseController {
    *                                                                     returned in the accountvaults endpoint request.
    * @return Response from the API call
    */
-  async cCAuthOnlyWallet(
+  async ccAuthOnlyWallet(
     body: V1TransactionsCcAuthOnlyWalletRequest,
-    expand?: Expand60Enum[],
+    expand?: Expand60[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseTransaction>> {
     const req = this.createRequest(
@@ -457,12 +457,12 @@ export class TransactionsCreditCardController extends BaseController {
     );
     const mapped = req.prepareArgs({
       body: [body, v1TransactionsCcAuthOnlyWalletRequestSchema],
-      expand: [expand, optional(array(expand60EnumSchema))],
+      expand: [expand, optional(array(expand60Schema))],
     });
     req.header('Content-Type', 'application/json');
     req.query('expand', mapped.expand);
     req.json(mapped.body);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseTransactionSchema, requestOptions);
@@ -481,9 +481,9 @@ export class TransactionsCreditCardController extends BaseController {
    *                                                                   in the accountvaults endpoint request.
    * @return Response from the API call
    */
-  async cCAVS(
+  async ccavs(
     body: V1TransactionsCcAvsOnlyKeyedRequest,
-    expand?: Expand60Enum[],
+    expand?: Expand60[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseTransaction>> {
     const req = this.createRequest(
@@ -492,12 +492,12 @@ export class TransactionsCreditCardController extends BaseController {
     );
     const mapped = req.prepareArgs({
       body: [body, v1TransactionsCcAvsOnlyKeyedRequestSchema],
-      expand: [expand, optional(array(expand60EnumSchema))],
+      expand: [expand, optional(array(expand60Schema))],
     });
     req.header('Content-Type', 'application/json');
     req.query('expand', mapped.expand);
     req.json(mapped.body);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseTransactionSchema, requestOptions);
@@ -517,9 +517,9 @@ export class TransactionsCreditCardController extends BaseController {
    *                                                                      request.
    * @return Response from the API call
    */
-  async cCAVSPreviousTransaction(
+  async ccavsPreviousTransaction(
     body: V1TransactionsCcAvsOnlyPrevTrxnRequest,
-    expand?: Expand60Enum[],
+    expand?: Expand60[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseTransaction>> {
     const req = this.createRequest(
@@ -528,12 +528,12 @@ export class TransactionsCreditCardController extends BaseController {
     );
     const mapped = req.prepareArgs({
       body: [body, v1TransactionsCcAvsOnlyPrevTrxnRequestSchema],
-      expand: [expand, optional(array(expand60EnumSchema))],
+      expand: [expand, optional(array(expand60Schema))],
     });
     req.header('Content-Type', 'application/json');
     req.query('expand', mapped.expand);
     req.json(mapped.body);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseTransactionSchema, requestOptions);
@@ -552,9 +552,9 @@ export class TransactionsCreditCardController extends BaseController {
    *                                                                    in the accountvaults endpoint request.
    * @return Response from the API call
    */
-  async cCAVSSwiped(
+  async ccavsSwiped(
     body: V1TransactionsCcAvsOnlySwipedRequest,
-    expand?: Expand60Enum[],
+    expand?: Expand60[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseTransaction>> {
     const req = this.createRequest(
@@ -563,12 +563,12 @@ export class TransactionsCreditCardController extends BaseController {
     );
     const mapped = req.prepareArgs({
       body: [body, v1TransactionsCcAvsOnlySwipedRequestSchema],
-      expand: [expand, optional(array(expand60EnumSchema))],
+      expand: [expand, optional(array(expand60Schema))],
     });
     req.header('Content-Type', 'application/json');
     req.query('expand', mapped.expand);
     req.json(mapped.body);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseTransactionSchema, requestOptions);
@@ -580,7 +580,7 @@ export class TransactionsCreditCardController extends BaseController {
    * @param body
    * @return Response from the API call
    */
-  async cCAVSTerminal(
+  async ccavsTerminal(
     body: V1TransactionsCcAvsOnlyTerminalRequest,
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseTransactionProcessing>> {
@@ -593,7 +593,7 @@ export class TransactionsCreditCardController extends BaseController {
     });
     req.header('Content-Type', 'application/json');
     req.json(mapped.body);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseTransactionProcessingSchema, requestOptions);
@@ -612,9 +612,9 @@ export class TransactionsCreditCardController extends BaseController {
    *                                                                    in the accountvaults endpoint request.
    * @return Response from the API call
    */
-  async cCAVSTicket(
+  async ccavsTicket(
     body: V1TransactionsCcAvsOnlyTicketRequest,
-    expand?: Expand60Enum[],
+    expand?: Expand60[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseTransaction>> {
     const req = this.createRequest(
@@ -623,12 +623,12 @@ export class TransactionsCreditCardController extends BaseController {
     );
     const mapped = req.prepareArgs({
       body: [body, v1TransactionsCcAvsOnlyTicketRequestSchema],
-      expand: [expand, optional(array(expand60EnumSchema))],
+      expand: [expand, optional(array(expand60Schema))],
     });
     req.header('Content-Type', 'application/json');
     req.query('expand', mapped.expand);
     req.json(mapped.body);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseTransactionSchema, requestOptions);
@@ -647,9 +647,9 @@ export class TransactionsCreditCardController extends BaseController {
    *                                                                   in the accountvaults endpoint request.
    * @return Response from the API call
    */
-  async cCAVSTokenized(
+  async ccavsTokenized(
     body: V1TransactionsCcAvsOnlyTokenRequest,
-    expand?: Expand60Enum[],
+    expand?: Expand60[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseTransaction>> {
     const req = this.createRequest(
@@ -658,12 +658,12 @@ export class TransactionsCreditCardController extends BaseController {
     );
     const mapped = req.prepareArgs({
       body: [body, v1TransactionsCcAvsOnlyTokenRequestSchema],
-      expand: [expand, optional(array(expand60EnumSchema))],
+      expand: [expand, optional(array(expand60Schema))],
     });
     req.header('Content-Type', 'application/json');
     req.query('expand', mapped.expand);
     req.json(mapped.body);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseTransactionSchema, requestOptions);
@@ -682,9 +682,9 @@ export class TransactionsCreditCardController extends BaseController {
    *                                                                    in the accountvaults endpoint request.
    * @return Response from the API call
    */
-  async cCAVSWallet(
+  async ccavsWallet(
     body: V1TransactionsCcAvsOnlyWalletRequest,
-    expand?: Expand60Enum[],
+    expand?: Expand60[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseTransaction>> {
     const req = this.createRequest(
@@ -693,12 +693,12 @@ export class TransactionsCreditCardController extends BaseController {
     );
     const mapped = req.prepareArgs({
       body: [body, v1TransactionsCcAvsOnlyWalletRequestSchema],
-      expand: [expand, optional(array(expand60EnumSchema))],
+      expand: [expand, optional(array(expand60Schema))],
     });
     req.header('Content-Type', 'application/json');
     req.query('expand', mapped.expand);
     req.json(mapped.body);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseTransactionSchema, requestOptions);
@@ -719,9 +719,9 @@ export class TransactionsCreditCardController extends BaseController {
    *                                                                          request.
    * @return Response from the API call
    */
-  async cCBalanceInquiry(
+  async ccBalanceInquiry(
     body: V1TransactionsCcBalanceInquiryKeyedRequest,
-    expand?: Expand60Enum[],
+    expand?: Expand60[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseTransaction>> {
     const req = this.createRequest(
@@ -730,12 +730,12 @@ export class TransactionsCreditCardController extends BaseController {
     );
     const mapped = req.prepareArgs({
       body: [body, v1TransactionsCcBalanceInquiryKeyedRequestSchema],
-      expand: [expand, optional(array(expand60EnumSchema))],
+      expand: [expand, optional(array(expand60Schema))],
     });
     req.header('Content-Type', 'application/json');
     req.query('expand', mapped.expand);
     req.json(mapped.body);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseTransactionSchema, requestOptions);
@@ -756,9 +756,9 @@ export class TransactionsCreditCardController extends BaseController {
    *                                                                             request.
    * @return Response from the API call
    */
-  async cCBalanceInquiryPreviousTransaction(
+  async ccBalanceInquiryPreviousTransaction(
     body: V1TransactionsCcBalanceInquiryPrevTrxnRequest,
-    expand?: Expand60Enum[],
+    expand?: Expand60[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseTransaction>> {
     const req = this.createRequest(
@@ -767,12 +767,12 @@ export class TransactionsCreditCardController extends BaseController {
     );
     const mapped = req.prepareArgs({
       body: [body, v1TransactionsCcBalanceInquiryPrevTrxnRequestSchema],
-      expand: [expand, optional(array(expand60EnumSchema))],
+      expand: [expand, optional(array(expand60Schema))],
     });
     req.header('Content-Type', 'application/json');
     req.query('expand', mapped.expand);
     req.json(mapped.body);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseTransactionSchema, requestOptions);
@@ -793,9 +793,9 @@ export class TransactionsCreditCardController extends BaseController {
    *                                                                           request.
    * @return Response from the API call
    */
-  async cCBalanceInquirySwiped(
+  async ccBalanceInquirySwiped(
     body: V1TransactionsCcBalanceInquirySwipedRequest,
-    expand?: Expand60Enum[],
+    expand?: Expand60[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseTransaction>> {
     const req = this.createRequest(
@@ -804,12 +804,12 @@ export class TransactionsCreditCardController extends BaseController {
     );
     const mapped = req.prepareArgs({
       body: [body, v1TransactionsCcBalanceInquirySwipedRequestSchema],
-      expand: [expand, optional(array(expand60EnumSchema))],
+      expand: [expand, optional(array(expand60Schema))],
     });
     req.header('Content-Type', 'application/json');
     req.query('expand', mapped.expand);
     req.json(mapped.body);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseTransactionSchema, requestOptions);
@@ -821,7 +821,7 @@ export class TransactionsCreditCardController extends BaseController {
    * @param body
    * @return Response from the API call
    */
-  async cCBalanceInquiryTerminal(
+  async ccBalanceInquiryTerminal(
     body: V1TransactionsCcBalanceInquiryTerminalRequest,
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseTransactionProcessing>> {
@@ -834,7 +834,7 @@ export class TransactionsCreditCardController extends BaseController {
     });
     req.header('Content-Type', 'application/json');
     req.json(mapped.body);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseTransactionProcessingSchema, requestOptions);
@@ -855,9 +855,9 @@ export class TransactionsCreditCardController extends BaseController {
    *                                                                           request.
    * @return Response from the API call
    */
-  async cCBalanceInquiryTicket(
+  async ccBalanceInquiryTicket(
     body: V1TransactionsCcBalanceInquiryTicketRequest,
-    expand?: Expand60Enum[],
+    expand?: Expand60[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseTransaction>> {
     const req = this.createRequest(
@@ -866,12 +866,12 @@ export class TransactionsCreditCardController extends BaseController {
     );
     const mapped = req.prepareArgs({
       body: [body, v1TransactionsCcBalanceInquiryTicketRequestSchema],
-      expand: [expand, optional(array(expand60EnumSchema))],
+      expand: [expand, optional(array(expand60Schema))],
     });
     req.header('Content-Type', 'application/json');
     req.query('expand', mapped.expand);
     req.json(mapped.body);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseTransactionSchema, requestOptions);
@@ -892,9 +892,9 @@ export class TransactionsCreditCardController extends BaseController {
    *                                                                          request.
    * @return Response from the API call
    */
-  async cCBalanceInquiryTokenized(
+  async ccBalanceInquiryTokenized(
     body: V1TransactionsCcBalanceInquiryTokenRequest,
-    expand?: Expand60Enum[],
+    expand?: Expand60[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseTransaction>> {
     const req = this.createRequest(
@@ -903,12 +903,12 @@ export class TransactionsCreditCardController extends BaseController {
     );
     const mapped = req.prepareArgs({
       body: [body, v1TransactionsCcBalanceInquiryTokenRequestSchema],
-      expand: [expand, optional(array(expand60EnumSchema))],
+      expand: [expand, optional(array(expand60Schema))],
     });
     req.header('Content-Type', 'application/json');
     req.query('expand', mapped.expand);
     req.json(mapped.body);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseTransactionSchema, requestOptions);
@@ -929,9 +929,9 @@ export class TransactionsCreditCardController extends BaseController {
    *                                                                           request.
    * @return Response from the API call
    */
-  async cCBalanceInquiryWallet(
+  async ccBalanceInquiryWallet(
     body: V1TransactionsCcBalanceInquiryWalletRequest,
-    expand?: Expand60Enum[],
+    expand?: Expand60[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseTransaction>> {
     const req = this.createRequest(
@@ -940,12 +940,12 @@ export class TransactionsCreditCardController extends BaseController {
     );
     const mapped = req.prepareArgs({
       body: [body, v1TransactionsCcBalanceInquiryWalletRequestSchema],
-      expand: [expand, optional(array(expand60EnumSchema))],
+      expand: [expand, optional(array(expand60Schema))],
     });
     req.header('Content-Type', 'application/json');
     req.query('expand', mapped.expand);
     req.json(mapped.body);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseTransactionSchema, requestOptions);
@@ -964,20 +964,20 @@ export class TransactionsCreditCardController extends BaseController {
    *                                                                 endpoint request.
    * @return Response from the API call
    */
-  async cCForce(
+  async ccForce(
     body: V1TransactionsCcForceKeyedRequest,
-    expand?: Expand60Enum[],
+    expand?: Expand60[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseTransaction>> {
     const req = this.createRequest('POST', '/v1/transactions/cc/force/keyed');
     const mapped = req.prepareArgs({
       body: [body, v1TransactionsCcForceKeyedRequestSchema],
-      expand: [expand, optional(array(expand60EnumSchema))],
+      expand: [expand, optional(array(expand60Schema))],
     });
     req.header('Content-Type', 'application/json');
     req.query('expand', mapped.expand);
     req.json(mapped.body);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseTransactionSchema, requestOptions);
@@ -996,9 +996,9 @@ export class TransactionsCreditCardController extends BaseController {
    *                                                                    in the accountvaults endpoint request.
    * @return Response from the API call
    */
-  async cCForcePreviousTransaction(
+  async ccForcePreviousTransaction(
     body: V1TransactionsCcForcePrevTrxnRequest,
-    expand?: Expand60Enum[],
+    expand?: Expand60[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseTransaction>> {
     const req = this.createRequest(
@@ -1007,12 +1007,12 @@ export class TransactionsCreditCardController extends BaseController {
     );
     const mapped = req.prepareArgs({
       body: [body, v1TransactionsCcForcePrevTrxnRequestSchema],
-      expand: [expand, optional(array(expand60EnumSchema))],
+      expand: [expand, optional(array(expand60Schema))],
     });
     req.header('Content-Type', 'application/json');
     req.query('expand', mapped.expand);
     req.json(mapped.body);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseTransactionSchema, requestOptions);
@@ -1031,20 +1031,20 @@ export class TransactionsCreditCardController extends BaseController {
    *                                                                  endpoint request.
    * @return Response from the API call
    */
-  async cCForceSwiped(
+  async ccForceSwiped(
     body: V1TransactionsCcForceSwipedRequest,
-    expand?: Expand60Enum[],
+    expand?: Expand60[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseTransaction>> {
     const req = this.createRequest('POST', '/v1/transactions/cc/force/swiped');
     const mapped = req.prepareArgs({
       body: [body, v1TransactionsCcForceSwipedRequestSchema],
-      expand: [expand, optional(array(expand60EnumSchema))],
+      expand: [expand, optional(array(expand60Schema))],
     });
     req.header('Content-Type', 'application/json');
     req.query('expand', mapped.expand);
     req.json(mapped.body);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseTransactionSchema, requestOptions);
@@ -1063,20 +1063,20 @@ export class TransactionsCreditCardController extends BaseController {
    *                                                                  endpoint request.
    * @return Response from the API call
    */
-  async cCForceTicket(
+  async ccForceTicket(
     body: V1TransactionsCcForceTicketRequest,
-    expand?: Expand60Enum[],
+    expand?: Expand60[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseTransaction>> {
     const req = this.createRequest('POST', '/v1/transactions/cc/force/ticket');
     const mapped = req.prepareArgs({
       body: [body, v1TransactionsCcForceTicketRequestSchema],
-      expand: [expand, optional(array(expand60EnumSchema))],
+      expand: [expand, optional(array(expand60Schema))],
     });
     req.header('Content-Type', 'application/json');
     req.query('expand', mapped.expand);
     req.json(mapped.body);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseTransactionSchema, requestOptions);
@@ -1095,20 +1095,20 @@ export class TransactionsCreditCardController extends BaseController {
    *                                                                 endpoint request.
    * @return Response from the API call
    */
-  async cCForceTokenized(
+  async ccForceTokenized(
     body: V1TransactionsCcForceTokenRequest,
-    expand?: Expand60Enum[],
+    expand?: Expand60[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseTransaction>> {
     const req = this.createRequest('POST', '/v1/transactions/cc/force/token');
     const mapped = req.prepareArgs({
       body: [body, v1TransactionsCcForceTokenRequestSchema],
-      expand: [expand, optional(array(expand60EnumSchema))],
+      expand: [expand, optional(array(expand60Schema))],
     });
     req.header('Content-Type', 'application/json');
     req.query('expand', mapped.expand);
     req.json(mapped.body);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseTransactionSchema, requestOptions);
@@ -1127,20 +1127,20 @@ export class TransactionsCreditCardController extends BaseController {
    *                                                                  endpoint request.
    * @return Response from the API call
    */
-  async cCForceWallet(
+  async ccForceWallet(
     body: V1TransactionsCcForceWalletRequest,
-    expand?: Expand60Enum[],
+    expand?: Expand60[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseTransaction>> {
     const req = this.createRequest('POST', '/v1/transactions/cc/force/wallet');
     const mapped = req.prepareArgs({
       body: [body, v1TransactionsCcForceWalletRequestSchema],
-      expand: [expand, optional(array(expand60EnumSchema))],
+      expand: [expand, optional(array(expand60Schema))],
     });
     req.header('Content-Type', 'application/json');
     req.query('expand', mapped.expand);
     req.json(mapped.body);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseTransactionSchema, requestOptions);
@@ -1159,20 +1159,20 @@ export class TransactionsCreditCardController extends BaseController {
    *                                                                  endpoint request.
    * @return Response from the API call
    */
-  async cCRefund(
+  async ccRefund(
     body: V1TransactionsCcRefundKeyedRequest,
-    expand?: Expand60Enum[],
+    expand?: Expand60[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseTransaction>> {
     const req = this.createRequest('POST', '/v1/transactions/cc/refund/keyed');
     const mapped = req.prepareArgs({
       body: [body, v1TransactionsCcRefundKeyedRequestSchema],
-      expand: [expand, optional(array(expand60EnumSchema))],
+      expand: [expand, optional(array(expand60Schema))],
     });
     req.header('Content-Type', 'application/json');
     req.query('expand', mapped.expand);
     req.json(mapped.body);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseTransactionSchema, requestOptions);
@@ -1191,9 +1191,9 @@ export class TransactionsCreditCardController extends BaseController {
    *                                                                     returned in the accountvaults endpoint request.
    * @return Response from the API call
    */
-  async cCRefundPreviousTransaction(
+  async ccRefundPreviousTransaction(
     body: V1TransactionsCcRefundPrevTrxnRequest,
-    expand?: Expand60Enum[],
+    expand?: Expand60[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseTransaction>> {
     const req = this.createRequest(
@@ -1202,12 +1202,12 @@ export class TransactionsCreditCardController extends BaseController {
     );
     const mapped = req.prepareArgs({
       body: [body, v1TransactionsCcRefundPrevTrxnRequestSchema],
-      expand: [expand, optional(array(expand60EnumSchema))],
+      expand: [expand, optional(array(expand60Schema))],
     });
     req.header('Content-Type', 'application/json');
     req.query('expand', mapped.expand);
     req.json(mapped.body);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseTransactionSchema, requestOptions);
@@ -1226,20 +1226,20 @@ export class TransactionsCreditCardController extends BaseController {
    *                                                                   in the accountvaults endpoint request.
    * @return Response from the API call
    */
-  async cCRefundSwiped(
+  async ccRefundSwiped(
     body: V1TransactionsCcRefundSwipedRequest,
-    expand?: Expand60Enum[],
+    expand?: Expand60[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseTransaction>> {
     const req = this.createRequest('POST', '/v1/transactions/cc/refund/swiped');
     const mapped = req.prepareArgs({
       body: [body, v1TransactionsCcRefundSwipedRequestSchema],
-      expand: [expand, optional(array(expand60EnumSchema))],
+      expand: [expand, optional(array(expand60Schema))],
     });
     req.header('Content-Type', 'application/json');
     req.query('expand', mapped.expand);
     req.json(mapped.body);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseTransactionSchema, requestOptions);
@@ -1258,9 +1258,9 @@ export class TransactionsCreditCardController extends BaseController {
    *                                                                     returned in the accountvaults endpoint request.
    * @return Response from the API call
    */
-  async cCRefundTapToPay(
+  async ccRefundTapToPay(
     body: V1TransactionsCcRefundTaptopayRequest,
-    expand?: Expand60Enum[],
+    expand?: Expand60[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseTransaction>> {
     const req = this.createRequest(
@@ -1269,12 +1269,12 @@ export class TransactionsCreditCardController extends BaseController {
     );
     const mapped = req.prepareArgs({
       body: [body, v1TransactionsCcRefundTaptopayRequestSchema],
-      expand: [expand, optional(array(expand60EnumSchema))],
+      expand: [expand, optional(array(expand60Schema))],
     });
     req.header('Content-Type', 'application/json');
     req.query('expand', mapped.expand);
     req.json(mapped.body);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseTransactionSchema, requestOptions);
@@ -1286,7 +1286,7 @@ export class TransactionsCreditCardController extends BaseController {
    * @param body
    * @return Response from the API call
    */
-  async cCRefundTerminal(
+  async ccRefundTerminal(
     body: V1TransactionsCcRefundTerminalRequest,
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseTransactionProcessing>> {
@@ -1299,7 +1299,7 @@ export class TransactionsCreditCardController extends BaseController {
     });
     req.header('Content-Type', 'application/json');
     req.json(mapped.body);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseTransactionProcessingSchema, requestOptions);
@@ -1318,20 +1318,20 @@ export class TransactionsCreditCardController extends BaseController {
    *                                                                   in the accountvaults endpoint request.
    * @return Response from the API call
    */
-  async cCRefundTicket(
+  async ccRefundTicket(
     body: V1TransactionsCcRefundTicketRequest,
-    expand?: Expand60Enum[],
+    expand?: Expand60[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseTransaction>> {
     const req = this.createRequest('POST', '/v1/transactions/cc/refund/ticket');
     const mapped = req.prepareArgs({
       body: [body, v1TransactionsCcRefundTicketRequestSchema],
-      expand: [expand, optional(array(expand60EnumSchema))],
+      expand: [expand, optional(array(expand60Schema))],
     });
     req.header('Content-Type', 'application/json');
     req.query('expand', mapped.expand);
     req.json(mapped.body);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseTransactionSchema, requestOptions);
@@ -1350,20 +1350,20 @@ export class TransactionsCreditCardController extends BaseController {
    *                                                                  endpoint request.
    * @return Response from the API call
    */
-  async cCRefundTokenized(
+  async ccRefundTokenized(
     body: V1TransactionsCcRefundTokenRequest,
-    expand?: Expand60Enum[],
+    expand?: Expand60[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseTransaction>> {
     const req = this.createRequest('POST', '/v1/transactions/cc/refund/token');
     const mapped = req.prepareArgs({
       body: [body, v1TransactionsCcRefundTokenRequestSchema],
-      expand: [expand, optional(array(expand60EnumSchema))],
+      expand: [expand, optional(array(expand60Schema))],
     });
     req.header('Content-Type', 'application/json');
     req.query('expand', mapped.expand);
     req.json(mapped.body);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseTransactionSchema, requestOptions);
@@ -1382,20 +1382,20 @@ export class TransactionsCreditCardController extends BaseController {
    *                                                                   in the accountvaults endpoint request.
    * @return Response from the API call
    */
-  async cCRefundWallet(
+  async ccRefundWallet(
     body: V1TransactionsCcRefundWalletRequest,
-    expand?: Expand60Enum[],
+    expand?: Expand60[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseTransaction>> {
     const req = this.createRequest('POST', '/v1/transactions/cc/refund/wallet');
     const mapped = req.prepareArgs({
       body: [body, v1TransactionsCcRefundWalletRequestSchema],
-      expand: [expand, optional(array(expand60EnumSchema))],
+      expand: [expand, optional(array(expand60Schema))],
     });
     req.header('Content-Type', 'application/json');
     req.query('expand', mapped.expand);
     req.json(mapped.body);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseTransactionSchema, requestOptions);
@@ -1415,20 +1415,20 @@ export class TransactionsCreditCardController extends BaseController {
    *                                                                endpoint request.
    * @return Response from the API call
    */
-  async cCSale(
+  async ccSale(
     body: V1TransactionsCcSaleKeyedRequest,
-    expand?: Expand60Enum[],
+    expand?: Expand60[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseTransaction>> {
     const req = this.createRequest('POST', '/v1/transactions/cc/sale/keyed');
     const mapped = req.prepareArgs({
       body: [body, v1TransactionsCcSaleKeyedRequestSchema],
-      expand: [expand, optional(array(expand60EnumSchema))],
+      expand: [expand, optional(array(expand60Schema))],
     });
     req.header('Content-Type', 'application/json');
     req.query('expand', mapped.expand);
     req.json(mapped.body);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseTransactionSchema, requestOptions);
@@ -1447,9 +1447,9 @@ export class TransactionsCreditCardController extends BaseController {
    *                                                                   in the accountvaults endpoint request.
    * @return Response from the API call
    */
-  async cCSalePreviousTransaction(
+  async ccSalePreviousTransaction(
     body: V1TransactionsCcSalePrevTrxnRequest,
-    expand?: Expand60Enum[],
+    expand?: Expand60[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseTransaction>> {
     const req = this.createRequest(
@@ -1458,12 +1458,12 @@ export class TransactionsCreditCardController extends BaseController {
     );
     const mapped = req.prepareArgs({
       body: [body, v1TransactionsCcSalePrevTrxnRequestSchema],
-      expand: [expand, optional(array(expand60EnumSchema))],
+      expand: [expand, optional(array(expand60Schema))],
     });
     req.header('Content-Type', 'application/json');
     req.query('expand', mapped.expand);
     req.json(mapped.body);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseTransactionSchema, requestOptions);
@@ -1482,20 +1482,20 @@ export class TransactionsCreditCardController extends BaseController {
    *                                                                 endpoint request.
    * @return Response from the API call
    */
-  async cCSaleSwiped(
+  async ccSaleSwiped(
     body: V1TransactionsCcSaleSwipedRequest,
-    expand?: Expand60Enum[],
+    expand?: Expand60[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseTransaction>> {
     const req = this.createRequest('POST', '/v1/transactions/cc/sale/swiped');
     const mapped = req.prepareArgs({
       body: [body, v1TransactionsCcSaleSwipedRequestSchema],
-      expand: [expand, optional(array(expand60EnumSchema))],
+      expand: [expand, optional(array(expand60Schema))],
     });
     req.header('Content-Type', 'application/json');
     req.query('expand', mapped.expand);
     req.json(mapped.body);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseTransactionSchema, requestOptions);
@@ -1514,20 +1514,20 @@ export class TransactionsCreditCardController extends BaseController {
    *                                                                   in the accountvaults endpoint request.
    * @return Response from the API call
    */
-  async cCSaleTapToPay(
+  async ccSaleTapToPay(
     body: V1TransactionsCcSaleTaptopayRequest,
-    expand?: Expand60Enum[],
+    expand?: Expand60[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseTransaction>> {
     const req = this.createRequest('POST', '/v1/transactions/cc/sale/taptopay');
     const mapped = req.prepareArgs({
       body: [body, v1TransactionsCcSaleTaptopayRequestSchema],
-      expand: [expand, optional(array(expand60EnumSchema))],
+      expand: [expand, optional(array(expand60Schema))],
     });
     req.header('Content-Type', 'application/json');
     req.query('expand', mapped.expand);
     req.json(mapped.body);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseTransactionSchema, requestOptions);
@@ -1539,7 +1539,7 @@ export class TransactionsCreditCardController extends BaseController {
    * @param body
    * @return Response from the API call
    */
-  async cCSaleTerminal(
+  async ccSaleTerminal(
     body: V1TransactionsCcSaleTerminalRequest,
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseTransactionProcessing>> {
@@ -1549,7 +1549,7 @@ export class TransactionsCreditCardController extends BaseController {
     });
     req.header('Content-Type', 'application/json');
     req.json(mapped.body);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseTransactionProcessingSchema, requestOptions);
@@ -1569,20 +1569,20 @@ export class TransactionsCreditCardController extends BaseController {
    *                                                                 endpoint request.
    * @return Response from the API call
    */
-  async cCSaleTicket(
+  async ccSaleTicket(
     body: V1TransactionsCcSaleTicketRequest,
-    expand?: Expand60Enum[],
+    expand?: Expand60[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseTransaction>> {
     const req = this.createRequest('POST', '/v1/transactions/cc/sale/ticket');
     const mapped = req.prepareArgs({
       body: [body, v1TransactionsCcSaleTicketRequestSchema],
-      expand: [expand, optional(array(expand60EnumSchema))],
+      expand: [expand, optional(array(expand60Schema))],
     });
     req.header('Content-Type', 'application/json');
     req.query('expand', mapped.expand);
     req.json(mapped.body);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseTransactionSchema, requestOptions);
@@ -1601,20 +1601,20 @@ export class TransactionsCreditCardController extends BaseController {
    *                                                                endpoint request.
    * @return Response from the API call
    */
-  async cCSaleTokenized(
+  async ccSaleTokenized(
     body: V1TransactionsCcSaleTokenRequest,
-    expand?: Expand60Enum[],
+    expand?: Expand60[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseTransaction>> {
     const req = this.createRequest('POST', '/v1/transactions/cc/sale/token');
     const mapped = req.prepareArgs({
       body: [body, v1TransactionsCcSaleTokenRequestSchema],
-      expand: [expand, optional(array(expand60EnumSchema))],
+      expand: [expand, optional(array(expand60Schema))],
     });
     req.header('Content-Type', 'application/json');
     req.query('expand', mapped.expand);
     req.json(mapped.body);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseTransactionSchema, requestOptions);
@@ -1633,20 +1633,20 @@ export class TransactionsCreditCardController extends BaseController {
    *                                                                 endpoint request.
    * @return Response from the API call
    */
-  async cCSaleWallet(
+  async ccSaleWallet(
     body: V1TransactionsCcSaleWalletRequest,
-    expand?: Expand60Enum[],
+    expand?: Expand60[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseTransaction>> {
     const req = this.createRequest('POST', '/v1/transactions/cc/sale/wallet');
     const mapped = req.prepareArgs({
       body: [body, v1TransactionsCcSaleWalletRequestSchema],
-      expand: [expand, optional(array(expand60EnumSchema))],
+      expand: [expand, optional(array(expand60Schema))],
     });
     req.header('Content-Type', 'application/json');
     req.query('expand', mapped.expand);
     req.json(mapped.body);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseTransactionSchema, requestOptions);

@@ -5,11 +5,12 @@
  */
 
 import {
-  expandoObject,
   nullable,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 
 export interface Data7 {
@@ -29,17 +30,21 @@ export interface Data7 {
    * > Do not store for long term use.
    */
   clientToken?: string;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const data7Schema: Schema<Data7> = expandoObject({
-  contactId: ['contact_id', optional(nullable(string()))],
-  contactApiId: ['contact_api_id', optional(nullable(string()))],
-  locationId: ['location_id', optional(string())],
-  productTransactionId: [
-    'product_transaction_id',
-    optional(nullable(string())),
-  ],
-  message: ['message', optional(nullable(string()))],
-  clientToken: ['client_token', optional(string())],
-});
+export const data7Schema: Schema<Data7> = typedExpandoObject(
+  {
+    contactId: ['contact_id', optional(nullable(string()))],
+    contactApiId: ['contact_api_id', optional(nullable(string()))],
+    locationId: ['location_id', optional(string())],
+    productTransactionId: [
+      'product_transaction_id',
+      optional(nullable(string())),
+    ],
+    message: ['message', optional(nullable(string()))],
+    clientToken: ['client_token', optional(string())],
+  },
+  'additionalProperties',
+  optional(unknown())
+);

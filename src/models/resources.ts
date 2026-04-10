@@ -5,12 +5,13 @@
  */
 
 import {
-  expandoObject,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 
 /** Resource Information on `expand` */
@@ -29,15 +30,19 @@ export interface Resources {
   createdTs?: number | null;
   /** Modified Time Stamp */
   modifiedTs?: number | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const resourcesSchema: Schema<Resources> = expandoObject({
-  title: ['title', optional(string())],
-  priv: ['priv', optional(nullable(string()))],
-  resourceName: ['resource_name', optional(string())],
-  id: ['id', optional(number())],
-  lastUsedDate: ['last_used_date', optional(nullable(number()))],
-  createdTs: ['created_ts', optional(nullable(number()))],
-  modifiedTs: ['modified_ts', optional(nullable(number()))],
-});
+export const resourcesSchema: Schema<Resources> = typedExpandoObject(
+  {
+    title: ['title', optional(string())],
+    priv: ['priv', optional(nullable(string()))],
+    resourceName: ['resource_name', optional(string())],
+    id: ['id', optional(number())],
+    lastUsedDate: ['last_used_date', optional(nullable(number()))],
+    createdTs: ['created_ts', optional(nullable(number()))],
+    modifiedTs: ['modified_ts', optional(nullable(number()))],
+  },
+  'additionalProperties',
+  optional(unknown())
+);

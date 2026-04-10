@@ -7,17 +7,17 @@
 import {
   array,
   boolean,
-  expandoObject,
   lazy,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
-import { FormatEnum, formatEnumSchema } from './formatEnum.js';
 import { PostbackLog, postbackLogSchema } from './postbackLog.js';
-import { Resource12Enum, resource12EnumSchema } from './resource12Enum.js';
+import { Resource12, resource12Schema } from './resource12.js';
 
 export interface Data39 {
   /** Number of seconds before another retry is submitted */
@@ -28,8 +28,7 @@ export interface Data39 {
   basicAuthPassword?: string | null;
   /** An option list of expanded data to send with base data. (i.e. set this field to “contact,account_vault” to get the contact an accountvault used to run a transaction.) */
   expands?: string | null;
-  /** Options include: api-default */
-  format?: FormatEnum | null;
+  format?: unknown;
   /** Flag to indicate whether configuration is active (in effect). */
   isActive?: boolean;
   /** The location identifier of the resource you want to recieve postbacks from. */
@@ -48,12 +47,7 @@ export interface Data39 {
   postbackConfigId?: string | null;
   /** Required when using 'transaction' or 'transactionbatch' resource */
   productTransactionId?: string | null;
-  /**
-   * The resource you want to subscribe the postbacks to.
-   * >Possible values include: 'contact', 'transaction', 'transactionbatch'
-   * >
-   */
-  resource?: Resource12Enum;
+  resource?: Resource12;
   /** Maximum number of attempts on failure */
   numberOfAttempts?: number;
   /** The URL where the postback will be submitted */
@@ -62,32 +56,36 @@ export interface Data39 {
   id?: string;
   /** Postback Log Information on `expand` */
   postbackLogs?: PostbackLog[];
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
 export const data39Schema: Schema<Data39> = lazy(() =>
-  expandoObject({
-    attemptInterval: ['attempt_interval', optional(nullable(number()))],
-    basicAuthUsername: ['basic_auth_username', optional(nullable(string()))],
-    basicAuthPassword: ['basic_auth_password', optional(nullable(string()))],
-    expands: ['expands', optional(nullable(string()))],
-    format: ['format', optional(nullable(formatEnumSchema))],
-    isActive: ['is_active', optional(boolean())],
-    locationId: ['location_id', optional(string())],
-    locationApiId: ['location_api_id', optional(nullable(string()))],
-    onCreate: ['on_create', optional(boolean())],
-    onUpdate: ['on_update', optional(boolean())],
-    onDelete: ['on_delete', optional(boolean())],
-    legacy: ['legacy', optional(boolean())],
-    postbackConfigId: ['postback_config_id', optional(nullable(string()))],
-    productTransactionId: [
-      'product_transaction_id',
-      optional(nullable(string())),
-    ],
-    resource: ['resource', optional(resource12EnumSchema)],
-    numberOfAttempts: ['number_of_attempts', optional(number())],
-    url: ['url', optional(string())],
-    id: ['id', optional(string())],
-    postbackLogs: ['postback_logs', optional(array(postbackLogSchema))],
-  })
+  typedExpandoObject(
+    {
+      attemptInterval: ['attempt_interval', optional(nullable(number()))],
+      basicAuthUsername: ['basic_auth_username', optional(nullable(string()))],
+      basicAuthPassword: ['basic_auth_password', optional(nullable(string()))],
+      expands: ['expands', optional(nullable(string()))],
+      format: ['format', optional(unknown())],
+      isActive: ['is_active', optional(boolean())],
+      locationId: ['location_id', optional(string())],
+      locationApiId: ['location_api_id', optional(nullable(string()))],
+      onCreate: ['on_create', optional(boolean())],
+      onUpdate: ['on_update', optional(boolean())],
+      onDelete: ['on_delete', optional(boolean())],
+      legacy: ['legacy', optional(boolean())],
+      postbackConfigId: ['postback_config_id', optional(nullable(string()))],
+      productTransactionId: [
+        'product_transaction_id',
+        optional(nullable(string())),
+      ],
+      resource: ['resource', optional(resource12Schema)],
+      numberOfAttempts: ['number_of_attempts', optional(number())],
+      url: ['url', optional(string())],
+      id: ['id', optional(string())],
+      postbackLogs: ['postback_logs', optional(array(postbackLogSchema))],
+    },
+    'additionalProperties',
+    optional(unknown())
+  )
 );

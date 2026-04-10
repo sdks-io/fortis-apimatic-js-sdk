@@ -62,18 +62,16 @@ const body: V1OnboardingRequest = {
     stateProvince: 'DE',
     postalCode: '55022',
   },
-  appDelivery: null,
+  appDelivery: AppDelivery.Direct,
   contact: {
     phoneNumber: '555-555-3456',
     firstName: 'Jeffery',
     lastName: 'Todd',
     email: 'jtodd@example.com',
   },
-  businessCategory: BusinessCategoryEnum.Education,
   swipedPercent: 0,
   keyedPercent: 0,
   ecommercePercent: 100,
-  ownershipType: OwnershipTypeEnum.Llp,
   fedTaxId: '0000000000',
   ccAverageTicketRange: 5,
   ccMonthlyVolumeRange: 1,
@@ -106,7 +104,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -191,6 +189,6 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 

@@ -5,12 +5,13 @@
  */
 
 import {
-  expandoObject,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 
 export interface TagTransaction {
@@ -34,18 +35,22 @@ export interface TagTransaction {
   createdUserId?: string | null;
   /** Last User ID that updated the register */
   modifiedUserId?: string | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const tagTransactionSchema: Schema<TagTransaction> = expandoObject({
-  id: ['id', optional(string())],
-  tagId: ['tag_id', optional(string())],
-  transactionId: ['transaction_id', optional(string())],
-  paymentMethod: ['payment_method', optional(nullable(string()))],
-  created: ['created', optional(nullable(string()))],
-  modified: ['modified', optional(nullable(string()))],
-  createdTs: ['created_ts', optional(nullable(number()))],
-  modifiedTs: ['modified_ts', optional(nullable(number()))],
-  createdUserId: ['created_user_id', optional(nullable(string()))],
-  modifiedUserId: ['modified_user_id', optional(nullable(string()))],
-});
+export const tagTransactionSchema: Schema<TagTransaction> = typedExpandoObject(
+  {
+    id: ['id', optional(string())],
+    tagId: ['tag_id', optional(string())],
+    transactionId: ['transaction_id', optional(string())],
+    paymentMethod: ['payment_method', optional(nullable(string()))],
+    created: ['created', optional(nullable(string()))],
+    modified: ['modified', optional(nullable(string()))],
+    createdTs: ['created_ts', optional(nullable(number()))],
+    modifiedTs: ['modified_ts', optional(nullable(number()))],
+    createdUserId: ['created_user_id', optional(nullable(string()))],
+    modifiedUserId: ['modified_user_id', optional(nullable(string()))],
+  },
+  'additionalProperties',
+  optional(unknown())
+);

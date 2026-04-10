@@ -7,10 +7,10 @@
 import {
   array,
   boolean,
-  expandoObject,
   optional,
   Schema,
   string,
+  typedExpandoObject,
   unknown,
 } from '../schema.js';
 
@@ -18,7 +18,7 @@ export interface Data38 {
   /** 0 for success, 1 for error. More details on Message field. */
   resultCode?: boolean;
   /** string needed to set up a Google or Apple Pay button. */
-  merchantID?: string;
+  merchantId?: string;
   /** Boolean indicating if Apple Pay is enabled for this merchant. */
   applePay?: boolean;
   /** Boolean indicating if Google Pay is enabled for this merchant. */
@@ -28,16 +28,20 @@ export interface Data38 {
   /** Message with information about the results. */
   message?: string;
   /** String needed in the Google Pay request. */
-  googleJWT?: string;
-  [key: string]: unknown;
+  googleJwt?: string;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const data38Schema: Schema<Data38> = expandoObject({
-  resultCode: ['resultCode', optional(boolean())],
-  merchantID: ['merchantID', optional(string())],
-  applePay: ['applePay', optional(boolean())],
-  googlePay: ['googlePay', optional(boolean())],
-  applePayDomains: ['applePayDomains', optional(array(unknown()))],
-  message: ['message', optional(string())],
-  googleJWT: ['googleJWT', optional(string())],
-});
+export const data38Schema: Schema<Data38> = typedExpandoObject(
+  {
+    resultCode: ['resultCode', optional(boolean())],
+    merchantId: ['merchantID', optional(string())],
+    applePay: ['applePay', optional(boolean())],
+    googlePay: ['googlePay', optional(boolean())],
+    applePayDomains: ['applePayDomains', optional(array(unknown()))],
+    message: ['message', optional(string())],
+    googleJwt: ['googleJWT', optional(string())],
+  },
+  'additionalProperties',
+  optional(unknown())
+);

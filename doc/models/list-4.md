@@ -1,6 +1,8 @@
 
 # List 4
 
+*This model accepts additional fields of type unknown.*
+
 ## Structure
 
 `List4`
@@ -16,15 +18,16 @@
 | `termsConditions` | `string \| undefined` | Optional | This is the message that is displayed on the screen when prompting for a signature.<br><br>**Constraints**: *Maximum Length*: `4096` |
 | `id` | `string \| undefined` | Optional | Device term ID<br><br>**Constraints**: *Pattern*: `^(([0-9a-fA-F\-]{24,36})\|(([0-9a-fA-F]{8})-(([0-9a-fA-F]{4}\-){3})([0-9a-fA-F]{12})))$` |
 | `reasonCodeId` | `number \| undefined` | Optional | Reason code ID |
-| `signature` | [`Signature \| undefined`](../../doc/models/signature.md) | Optional | Signature Information on `expand` |
+| `signature` | [`Signature1 \| undefined`](../../doc/models/signature-1.md) | Optional | - |
 | `createdTs` | `number \| undefined` | Optional | Created Time Stamp |
 | `modifiedTs` | `number \| undefined` | Optional | Modified Time Stamp |
 | `createdUserId` | `string \| undefined` | Optional | System generated id for user who created record<br><br>**Constraints**: *Pattern*: `^(([0-9a-fA-F\-]{24,36})\|(([0-9a-fA-F]{8})-(([0-9a-fA-F]{4}\-){3})([0-9a-fA-F]{12})))$` |
-| `createdUser` | [`CreatedUser \| undefined`](../../doc/models/created-user.md) | Optional | User Information on `expand` |
-| `location` | [`Location \| undefined`](../../doc/models/location.md) | Optional | Location Information on `expand` |
-| `terminal` | [`Terminal \| undefined`](../../doc/models/terminal.md) | Optional | Terminal Information on `expand` |
+| `createdUser` | [`User9 \| undefined`](../../doc/models/user-9.md) | Optional | - |
+| `location` | [`Location18 \| undefined`](../../doc/models/location-18.md) | Optional | - |
+| `terminal` | [`Terminal2 \| undefined`](../../doc/models/terminal-2.md) | Optional | - |
 | `changelogs` | [`Changelog[] \| undefined`](../../doc/models/changelog.md) | Optional | Changelog Information on `expand` |
-| `reasonCode` | [`ReasonCode \| undefined`](../../doc/models/reason-code.md) | Optional | Reason Code Information on `expand` |
+| `reasonCode` | [`ReasonCode1 \| undefined`](../../doc/models/reason-code-1.md) | Optional | - |
+| `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
 ## Example (as JSON)
 
@@ -39,7 +42,11 @@
   "reason_code_id": 1000,
   "created_ts": 1422040992,
   "modified_ts": 1422040992,
-  "created_user_id": "11e95f8ec39de8fbdb0a4f1a"
+  "created_user_id": "11e95f8ec39de8fbdb0a4f1a",
+  "exampleAdditionalProperty": {
+    "key1": "val1",
+    "key2": "val2"
+  }
 }
 ```
 

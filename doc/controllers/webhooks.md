@@ -10,21 +10,21 @@ const webhooksController = new WebhooksController(client);
 
 ## Methods
 
-* [Create a New Transaction Batch Postback Config](../../doc/controllers/webhooks.md#create-a-new-transaction-batch-postback-config)
-* [Create a New Contact Postback Config](../../doc/controllers/webhooks.md#create-a-new-contact-postback-config)
-* [Create a New Transaction Postback Config](../../doc/controllers/webhooks.md#create-a-new-transaction-postback-config)
-* [Delete a Postback Config](../../doc/controllers/webhooks.md#delete-a-postback-config)
-* [Update Transaction Batch Postback Config](../../doc/controllers/webhooks.md#update-transaction-batch-postback-config)
-* [Update Contact Postback Config](../../doc/controllers/webhooks.md#update-contact-postback-config)
-* [Update Transaction Postback Config](../../doc/controllers/webhooks.md#update-transaction-postback-config)
+* [Createanewtransactionbatchpostbackconfig](../../doc/controllers/webhooks.md#createanewtransactionbatchpostbackconfig)
+* [Createanewcontactpostbackconfig](../../doc/controllers/webhooks.md#createanewcontactpostbackconfig)
+* [Createanewtransactionpostbackconfig](../../doc/controllers/webhooks.md#createanewtransactionpostbackconfig)
+* [Deleteapostbackconfig](../../doc/controllers/webhooks.md#deleteapostbackconfig)
+* [Updatetransactionbatchpostbackconfig](../../doc/controllers/webhooks.md#updatetransactionbatchpostbackconfig)
+* [Updatecontactpostbackconfig](../../doc/controllers/webhooks.md#updatecontactpostbackconfig)
+* [Updatetransactionpostbackconfig](../../doc/controllers/webhooks.md#updatetransactionpostbackconfig)
 
 
-# Create a New Transaction Batch Postback Config
+# Createanewtransactionbatchpostbackconfig
 
 ```ts
-async createANewTransactionBatchPostbackConfig(
+async createanewtransactionbatchpostbackconfig(
   body: V1WebhooksBatchRequest,
-  expand?: Expand123Enum[],
+  expand?: Expand123[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseWebhook>>
 ```
@@ -34,7 +34,7 @@ async createANewTransactionBatchPostbackConfig(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `body` | [`V1WebhooksBatchRequest`](../../doc/models/v1-webhooks-batch-request.md) | Body, Required | - |
-| `expand` | [`Expand123Enum[] \| undefined`](../../doc/models/expand-123-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand123[] \| undefined`](../../doc/models/expand-123.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -57,14 +57,12 @@ const body: V1WebhooksBatchRequest = {
   basicAuthUsername: 'tester',
   basicAuthPassword: 'Test@522',
   expands: 'changelogs,tags',
-  format: FormatEnum.Apidefault,
   legacy: true,
   postbackConfigId: '11e95f8ec39de8fbdb0a4f1a',
-  resource: Resource12Enum.Contact,
 };
 
 try {
-  const response = await webhooksController.createANewTransactionBatchPostbackConfig(body);
+  const response = await webhooksController.createanewtransactionbatchpostbackconfig(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -83,7 +81,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -133,16 +131,16 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# Create a New Contact Postback Config
+# Createanewcontactpostbackconfig
 
 ```ts
-async createANewContactPostbackConfig(
+async createanewcontactpostbackconfig(
   body: V1WebhooksContactRequest,
-  expand?: Expand123Enum[],
+  expand?: Expand123[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseWebhook>>
 ```
@@ -152,7 +150,7 @@ async createANewContactPostbackConfig(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `body` | [`V1WebhooksContactRequest`](../../doc/models/v1-webhooks-contact-request.md) | Body, Required | - |
-| `expand` | [`Expand123Enum[] \| undefined`](../../doc/models/expand-123-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand123[] \| undefined`](../../doc/models/expand-123.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -174,15 +172,13 @@ const body: V1WebhooksContactRequest = {
   basicAuthUsername: 'tester',
   basicAuthPassword: 'Test@522',
   expands: 'changelogs,tags',
-  format: FormatEnum.Apidefault,
   legacy: true,
   postbackConfigId: '11e95f8ec39de8fbdb0a4f1a',
   productTransactionId: '11e95f8ec39de8fbdb0a4f1a',
-  resource: Resource12Enum.Contact,
 };
 
 try {
-  const response = await webhooksController.createANewContactPostbackConfig(body);
+  const response = await webhooksController.createanewcontactpostbackconfig(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -201,7 +197,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -251,16 +247,16 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# Create a New Transaction Postback Config
+# Createanewtransactionpostbackconfig
 
 ```ts
-async createANewTransactionPostbackConfig(
+async createanewtransactionpostbackconfig(
   body: V1WebhooksTransactionRequest,
-  expand?: Expand123Enum[],
+  expand?: Expand123[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseWebhook>>
 ```
@@ -270,7 +266,7 @@ async createANewTransactionPostbackConfig(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `body` | [`V1WebhooksTransactionRequest`](../../doc/models/v1-webhooks-transaction-request.md) | Body, Required | - |
-| `expand` | [`Expand123Enum[] \| undefined`](../../doc/models/expand-123-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand123[] \| undefined`](../../doc/models/expand-123.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -293,14 +289,12 @@ const body: V1WebhooksTransactionRequest = {
   basicAuthUsername: 'tester',
   basicAuthPassword: 'Test@522',
   expands: 'changelogs,tags',
-  format: FormatEnum.Apidefault,
   legacy: true,
   postbackConfigId: '11e95f8ec39de8fbdb0a4f1a',
-  resource: Resource12Enum.Contact,
 };
 
 try {
-  const response = await webhooksController.createANewTransactionPostbackConfig(body);
+  const response = await webhooksController.createanewtransactionpostbackconfig(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -319,7 +313,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -369,14 +363,14 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# Delete a Postback Config
+# Deleteapostbackconfig
 
 ```ts
-async deleteAPostbackConfig(
+async deleteapostbackconfig(
   webhookId: string,
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseWebhook>>
@@ -399,7 +393,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 const webhookId = '11e95f8ec39de8fbdb0a4f1a';
 
 try {
-  const response = await webhooksController.deleteAPostbackConfig(webhookId);
+  const response = await webhooksController.deleteapostbackconfig(webhookId);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -418,7 +412,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     }
   }
@@ -466,16 +460,16 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 
 
-# Update Transaction Batch Postback Config
+# Updatetransactionbatchpostbackconfig
 
 ```ts
-async updateTransactionBatchPostbackConfig(
+async updatetransactionbatchpostbackconfig(
   webhookId: string,
   body: V1WebhooksBatchRequest1,
-  expand?: Expand123Enum[],
+  expand?: Expand123[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseWebhook>>
 ```
@@ -486,7 +480,7 @@ async updateTransactionBatchPostbackConfig(
 |  --- | --- | --- | --- |
 | `webhookId` | `string` | Template, Required | Postback Config ID<br><br>**Constraints**: *Pattern*: `^(([0-9a-fA-F\-]{24,36})\|(([0-9a-fA-F]{8})-(([0-9a-fA-F]{4}\-){3})([0-9a-fA-F]{12})))$` |
 | `body` | [`V1WebhooksBatchRequest1`](../../doc/models/v1-webhooks-batch-request-1.md) | Body, Required | - |
-| `expand` | [`Expand123Enum[] \| undefined`](../../doc/models/expand-123-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand123[] \| undefined`](../../doc/models/expand-123.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -503,7 +497,6 @@ const body: V1WebhooksBatchRequest1 = {
   basicAuthUsername: 'tester',
   basicAuthPassword: 'Test@522',
   expands: 'changelogs,tags',
-  format: FormatEnum.Apidefault,
   isActive: true,
   locationId: '11e95f8ec39de8fbdb0a4f1a',
   onCreate: true,
@@ -512,13 +505,12 @@ const body: V1WebhooksBatchRequest1 = {
   legacy: true,
   postbackConfigId: '11e95f8ec39de8fbdb0a4f1a',
   productTransactionId: '11e95f8ec39de8fbdb0a4f1a',
-  resource: Resource12Enum.Contact,
   numberOfAttempts: 1,
   url: 'https://127.0.0.1/receiver',
 };
 
 try {
-  const response = await webhooksController.updateTransactionBatchPostbackConfig(
+  const response = await webhooksController.updatetransactionbatchpostbackconfig(
     webhookId,
     body
   );
@@ -540,7 +532,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -590,17 +582,17 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# Update Contact Postback Config
+# Updatecontactpostbackconfig
 
 ```ts
-async updateContactPostbackConfig(
+async updatecontactpostbackconfig(
   webhookId: string,
   body: V1WebhooksContactRequest1,
-  expand?: Expand123Enum[],
+  expand?: Expand123[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseWebhook>>
 ```
@@ -611,7 +603,7 @@ async updateContactPostbackConfig(
 |  --- | --- | --- | --- |
 | `webhookId` | `string` | Template, Required | Postback Config ID<br><br>**Constraints**: *Pattern*: `^(([0-9a-fA-F\-]{24,36})\|(([0-9a-fA-F]{8})-(([0-9a-fA-F]{4}\-){3})([0-9a-fA-F]{12})))$` |
 | `body` | [`V1WebhooksContactRequest1`](../../doc/models/v1-webhooks-contact-request-1.md) | Body, Required | - |
-| `expand` | [`Expand123Enum[] \| undefined`](../../doc/models/expand-123-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand123[] \| undefined`](../../doc/models/expand-123.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -628,7 +620,6 @@ const body: V1WebhooksContactRequest1 = {
   basicAuthUsername: 'tester',
   basicAuthPassword: 'Test@522',
   expands: 'changelogs,tags',
-  format: FormatEnum.Apidefault,
   isActive: true,
   locationId: '11e95f8ec39de8fbdb0a4f1a',
   onCreate: true,
@@ -637,13 +628,12 @@ const body: V1WebhooksContactRequest1 = {
   legacy: true,
   postbackConfigId: '11e95f8ec39de8fbdb0a4f1a',
   productTransactionId: '11e95f8ec39de8fbdb0a4f1a',
-  resource: Resource12Enum.Contact,
   numberOfAttempts: 1,
   url: 'https://127.0.0.1/receiver',
 };
 
 try {
-  const response = await webhooksController.updateContactPostbackConfig(
+  const response = await webhooksController.updatecontactpostbackconfig(
     webhookId,
     body
   );
@@ -665,7 +655,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -715,17 +705,17 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# Update Transaction Postback Config
+# Updatetransactionpostbackconfig
 
 ```ts
-async updateTransactionPostbackConfig(
+async updatetransactionpostbackconfig(
   webhookId: string,
   body: V1WebhooksTransactionRequest1,
-  expand?: Expand123Enum[],
+  expand?: Expand123[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseWebhook>>
 ```
@@ -736,7 +726,7 @@ async updateTransactionPostbackConfig(
 |  --- | --- | --- | --- |
 | `webhookId` | `string` | Template, Required | Postback Config ID<br><br>**Constraints**: *Pattern*: `^(([0-9a-fA-F\-]{24,36})\|(([0-9a-fA-F]{8})-(([0-9a-fA-F]{4}\-){3})([0-9a-fA-F]{12})))$` |
 | `body` | [`V1WebhooksTransactionRequest1`](../../doc/models/v1-webhooks-transaction-request-1.md) | Body, Required | - |
-| `expand` | [`Expand123Enum[] \| undefined`](../../doc/models/expand-123-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand123[] \| undefined`](../../doc/models/expand-123.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -753,7 +743,6 @@ const body: V1WebhooksTransactionRequest1 = {
   basicAuthUsername: 'tester',
   basicAuthPassword: 'Test@522',
   expands: 'changelogs,tags',
-  format: FormatEnum.Apidefault,
   isActive: true,
   locationId: '11e95f8ec39de8fbdb0a4f1a',
   onCreate: true,
@@ -762,13 +751,12 @@ const body: V1WebhooksTransactionRequest1 = {
   legacy: true,
   postbackConfigId: '11e95f8ec39de8fbdb0a4f1a',
   productTransactionId: '11e95f8ec39de8fbdb0a4f1a',
-  resource: Resource12Enum.Contact,
   numberOfAttempts: 1,
   url: 'https://127.0.0.1/receiver',
 };
 
 try {
-  const response = await webhooksController.updateTransactionPostbackConfig(
+  const response = await webhooksController.updatetransactionpostbackconfig(
     webhookId,
     body
   );
@@ -790,7 +778,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -840,6 +828,6 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 

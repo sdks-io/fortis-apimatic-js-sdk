@@ -1,22 +1,22 @@
 # Transactions-ACH
 
 ```ts
-const transactionsACHController = new TransactionsACHController(client);
+const transactionsAchController = new TransactionsAchController(client);
 ```
 
 ## Class Name
 
-`TransactionsACHController`
+`TransactionsAchController`
 
 ## Methods
 
 * [ACH Credit](../../doc/controllers/transactions-ach.md#ach-credit)
-* [ACH Credit - Previous Transaction](../../doc/controllers/transactions-ach.md#ach-credit---previous-transaction)
-* [ACH Credit - Tokenized](../../doc/controllers/transactions-ach.md#ach-credit---tokenized)
+* [ACH Credit-Previous Transaction](../../doc/controllers/transactions-ach.md#ach-credit-previous-transaction)
+* [ACH Credit-Tokenized](../../doc/controllers/transactions-ach.md#ach-credit-tokenized)
 * [ACH Debit](../../doc/controllers/transactions-ach.md#ach-debit)
-* [ACH Debit - Previous Transaction](../../doc/controllers/transactions-ach.md#ach-debit---previous-transaction)
-* [ACH Debit - Tokenized](../../doc/controllers/transactions-ach.md#ach-debit---tokenized)
-* [ACH Refund - Previous Transaction](../../doc/controllers/transactions-ach.md#ach-refund---previous-transaction)
+* [ACH Debit-Previous Transaction](../../doc/controllers/transactions-ach.md#ach-debit-previous-transaction)
+* [ACH Debit-Tokenized](../../doc/controllers/transactions-ach.md#ach-debit-tokenized)
+* [ACH Refund-Previous Transaction](../../doc/controllers/transactions-ach.md#ach-refund-previous-transaction)
 
 
 # ACH Credit
@@ -24,9 +24,9 @@ const transactionsACHController = new TransactionsACHController(client);
 ACH Transaction that is intended for a Blind Refund, where a previous transaction id is not known. Must have Fortis approval prior to use.
 
 ```ts
-async aCHCredit(
+async achCredit(
   body: V1TransactionsAchCreditKeyedRequest,
-  expand?: Expand60Enum[],
+  expand?: Expand60[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseTransaction>>
 ```
@@ -36,7 +36,7 @@ async aCHCredit(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `body` | [`V1TransactionsAchCreditKeyedRequest`](../../doc/models/v1-transactions-ach-credit-keyed-request.md) | Body, Required | - |
-| `expand` | [`Expand60Enum[] \| undefined`](../../doc/models/expand-60-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand60[] \| undefined`](../../doc/models/expand-60.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -50,7 +50,7 @@ const body: V1TransactionsAchCreditKeyedRequest = {
   transactionAmount: 1,
   accountHolderName: 'smith',
   accountNumber: '24345',
-  accountType: AccountType16Enum.Checking,
+  accountType: AccountType16.Checking,
   routingNumber: '051904524',
   checkinDate: '2021-12-01',
   checkoutDate: '2021-12-01',
@@ -59,13 +59,11 @@ const body: V1TransactionsAchCreditKeyedRequest = {
   customData: { 'data1': 'custom1', 'data2': 'custom2' },
   customerId: 'customerid',
   description: 'some description',
-  iiasInd: IiasIndEnum.Enum1,
   imageFront: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   imageBack: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   installment: true,
   installmentNumber: 1,
   installmentCount: 1,
-  recurringFlag: RecurringFlagEnum.Yes,
   installmentCounter: 1,
   installmentTotal: 1,
   subscription: false,
@@ -99,15 +97,13 @@ const body: V1TransactionsAchCreditKeyedRequest = {
   autoDeclineCvvOverride: false,
   autoDeclineStreetOverride: false,
   autoDeclineZipOverride: false,
-  ebtType: EbtTypeEnum.FoodStamp,
   achIdentifier: 'P',
-  achSecCode: AchSecCode31Enum.C21,
   effectiveDate: '2021-12-01',
   checkNumber: '8520748520963',
 };
 
 try {
-  const response = await transactionsACHController.aCHCredit(body);
+  const response = await transactionsAchController.achCredit(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -126,7 +122,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -1186,18 +1182,18 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# ACH Credit - Previous Transaction
+# ACH Credit-Previous Transaction
 
 ACH Transaction that is intended for a Blind Refund, where using a previous transaction id to re process. Must have Fortis approval prior to use.
 
 ```ts
-async aCHCreditPreviousTransaction(
+async achCreditPreviousTransaction(
   body: V1TransactionsAchCreditPrevTrxnRequest,
-  expand?: Expand60Enum[],
+  expand?: Expand60[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseTransaction>>
 ```
@@ -1207,7 +1203,7 @@ async aCHCreditPreviousTransaction(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `body` | [`V1TransactionsAchCreditPrevTrxnRequest`](../../doc/models/v1-transactions-ach-credit-prev-trxn-request.md) | Body, Required | - |
-| `expand` | [`Expand60Enum[] \| undefined`](../../doc/models/expand-60-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand60[] \| undefined`](../../doc/models/expand-60.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -1226,13 +1222,11 @@ const body: V1TransactionsAchCreditPrevTrxnRequest = {
   customData: { 'data1': 'custom1', 'data2': 'custom2' },
   customerId: 'customerid',
   description: 'some description',
-  iiasInd: IiasIndEnum.Enum1,
   imageFront: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   imageBack: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   installment: true,
   installmentNumber: 1,
   installmentCount: 1,
-  recurringFlag: RecurringFlagEnum.Yes,
   installmentCounter: 1,
   installmentTotal: 1,
   subscription: false,
@@ -1266,16 +1260,14 @@ const body: V1TransactionsAchCreditPrevTrxnRequest = {
   autoDeclineCvvOverride: false,
   autoDeclineStreetOverride: false,
   autoDeclineZipOverride: false,
-  ebtType: EbtTypeEnum.FoodStamp,
   achIdentifier: 'P',
-  achSecCode: AchSecCode31Enum.C21,
   effectiveDate: '2021-12-01',
   accountHolderName: 'smith',
   previousTransactionId: '11e95f8ec39de8fbdb0a4f1a',
 };
 
 try {
-  const response = await transactionsACHController.aCHCreditPreviousTransaction(body);
+  const response = await transactionsAchController.achCreditPreviousTransaction(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -1294,7 +1286,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -2354,18 +2346,18 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# ACH Credit - Tokenized
+# ACH Credit-Tokenized
 
 ACH Transaction using an ACH Token_id that is intended for a Blind Refund, where a previous transaction id is not known. Must have approval prior to use.
 
 ```ts
-async aCHCreditTokenized(
+async achCreditTokenized(
   body: V1TransactionsAchCreditTokenRequest,
-  expand?: Expand60Enum[],
+  expand?: Expand60[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseTransaction>>
 ```
@@ -2375,7 +2367,7 @@ async aCHCreditTokenized(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `body` | [`V1TransactionsAchCreditTokenRequest`](../../doc/models/v1-transactions-ach-credit-token-request.md) | Body, Required | - |
-| `expand` | [`Expand60Enum[] \| undefined`](../../doc/models/expand-60-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand60[] \| undefined`](../../doc/models/expand-60.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -2394,13 +2386,11 @@ const body: V1TransactionsAchCreditTokenRequest = {
   customData: { 'data1': 'custom1', 'data2': 'custom2' },
   customerId: 'customerid',
   description: 'some description',
-  iiasInd: IiasIndEnum.Enum1,
   imageFront: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   imageBack: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   installment: true,
   installmentNumber: 1,
   installmentCount: 1,
-  recurringFlag: RecurringFlagEnum.Yes,
   installmentCounter: 1,
   installmentTotal: 1,
   subscription: false,
@@ -2434,9 +2424,7 @@ const body: V1TransactionsAchCreditTokenRequest = {
   autoDeclineCvvOverride: false,
   autoDeclineStreetOverride: false,
   autoDeclineZipOverride: false,
-  ebtType: EbtTypeEnum.FoodStamp,
   achIdentifier: 'P',
-  achSecCode: AchSecCode31Enum.C21,
   effectiveDate: '2021-12-01',
   accountHolderName: 'smith',
   accountVaultId: '11e95f8ec39de8fbdb0a4f1a',
@@ -2444,7 +2432,7 @@ const body: V1TransactionsAchCreditTokenRequest = {
 };
 
 try {
-  const response = await transactionsACHController.aCHCreditTokenized(body);
+  const response = await transactionsAchController.achCreditTokenized(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -2463,7 +2451,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -3523,7 +3511,7 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
@@ -3532,9 +3520,9 @@ try {
 Creates an ACH Sale transaction to debit the customers bank account.
 
 ```ts
-async aCHDebit(
+async achDebit(
   body: V1TransactionsAchDebitKeyedRequest,
-  expand?: Expand60Enum[],
+  expand?: Expand60[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseTransaction>>
 ```
@@ -3544,7 +3532,7 @@ async aCHDebit(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `body` | [`V1TransactionsAchDebitKeyedRequest`](../../doc/models/v1-transactions-ach-debit-keyed-request.md) | Body, Required | - |
-| `expand` | [`Expand60Enum[] \| undefined`](../../doc/models/expand-60-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand60[] \| undefined`](../../doc/models/expand-60.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -3558,7 +3546,7 @@ const body: V1TransactionsAchDebitKeyedRequest = {
   transactionAmount: 1,
   accountHolderName: 'smith',
   accountNumber: '24345',
-  accountType: AccountType16Enum.Checking,
+  accountType: AccountType16.Checking,
   routingNumber: '051904524',
   checkinDate: '2021-12-01',
   checkoutDate: '2021-12-01',
@@ -3567,13 +3555,11 @@ const body: V1TransactionsAchDebitKeyedRequest = {
   customData: { 'data1': 'custom1', 'data2': 'custom2' },
   customerId: 'customerid',
   description: 'some description',
-  iiasInd: IiasIndEnum.Enum1,
   imageFront: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   imageBack: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   installment: true,
   installmentNumber: 1,
   installmentCount: 1,
-  recurringFlag: RecurringFlagEnum.Yes,
   installmentCounter: 1,
   installmentTotal: 1,
   subscription: false,
@@ -3607,15 +3593,13 @@ const body: V1TransactionsAchDebitKeyedRequest = {
   autoDeclineCvvOverride: false,
   autoDeclineStreetOverride: false,
   autoDeclineZipOverride: false,
-  ebtType: EbtTypeEnum.FoodStamp,
   achIdentifier: 'P',
-  achSecCode: AchSecCode31Enum.C21,
   effectiveDate: '2021-12-01',
   checkNumber: '8520748520963',
 };
 
 try {
-  const response = await transactionsACHController.aCHDebit(body);
+  const response = await transactionsAchController.achDebit(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -3634,7 +3618,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -4694,18 +4678,18 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# ACH Debit - Previous Transaction
+# ACH Debit-Previous Transaction
 
 Create an ACH Sale transaction with a previous ACH transaction_id.
 
 ```ts
-async aCHDebitPreviousTransaction(
+async achDebitPreviousTransaction(
   body: V1TransactionsAchDebitPrevTrxnRequest,
-  expand?: Expand60Enum[],
+  expand?: Expand60[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseTransaction>>
 ```
@@ -4715,7 +4699,7 @@ async aCHDebitPreviousTransaction(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `body` | [`V1TransactionsAchDebitPrevTrxnRequest`](../../doc/models/v1-transactions-ach-debit-prev-trxn-request.md) | Body, Required | - |
-| `expand` | [`Expand60Enum[] \| undefined`](../../doc/models/expand-60-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand60[] \| undefined`](../../doc/models/expand-60.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -4734,13 +4718,11 @@ const body: V1TransactionsAchDebitPrevTrxnRequest = {
   customData: { 'data1': 'custom1', 'data2': 'custom2' },
   customerId: 'customerid',
   description: 'some description',
-  iiasInd: IiasIndEnum.Enum1,
   imageFront: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   imageBack: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   installment: true,
   installmentNumber: 1,
   installmentCount: 1,
-  recurringFlag: RecurringFlagEnum.Yes,
   installmentCounter: 1,
   installmentTotal: 1,
   subscription: false,
@@ -4774,16 +4756,14 @@ const body: V1TransactionsAchDebitPrevTrxnRequest = {
   autoDeclineCvvOverride: false,
   autoDeclineStreetOverride: false,
   autoDeclineZipOverride: false,
-  ebtType: EbtTypeEnum.FoodStamp,
   achIdentifier: 'P',
-  achSecCode: AchSecCode31Enum.C21,
   effectiveDate: '2021-12-01',
   accountHolderName: 'smith',
   previousTransactionId: '11e95f8ec39de8fbdb0a4f1a',
 };
 
 try {
-  const response = await transactionsACHController.aCHDebitPreviousTransaction(body);
+  const response = await transactionsAchController.achDebitPreviousTransaction(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -4802,7 +4782,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -5862,18 +5842,18 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# ACH Debit - Tokenized
+# ACH Debit-Tokenized
 
 Utilize an ACH Token_id previously created to process an ACH Sale transaction.
 
 ```ts
-async aCHDebitTokenized(
+async achDebitTokenized(
   body: V1TransactionsAchDebitTokenRequest,
-  expand?: Expand60Enum[],
+  expand?: Expand60[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseTransaction>>
 ```
@@ -5883,7 +5863,7 @@ async aCHDebitTokenized(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `body` | [`V1TransactionsAchDebitTokenRequest`](../../doc/models/v1-transactions-ach-debit-token-request.md) | Body, Required | - |
-| `expand` | [`Expand60Enum[] \| undefined`](../../doc/models/expand-60-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand60[] \| undefined`](../../doc/models/expand-60.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -5902,13 +5882,11 @@ const body: V1TransactionsAchDebitTokenRequest = {
   customData: { 'data1': 'custom1', 'data2': 'custom2' },
   customerId: 'customerid',
   description: 'some description',
-  iiasInd: IiasIndEnum.Enum1,
   imageFront: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   imageBack: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   installment: true,
   installmentNumber: 1,
   installmentCount: 1,
-  recurringFlag: RecurringFlagEnum.Yes,
   installmentCounter: 1,
   installmentTotal: 1,
   subscription: false,
@@ -5942,9 +5920,7 @@ const body: V1TransactionsAchDebitTokenRequest = {
   autoDeclineCvvOverride: false,
   autoDeclineStreetOverride: false,
   autoDeclineZipOverride: false,
-  ebtType: EbtTypeEnum.FoodStamp,
   achIdentifier: 'P',
-  achSecCode: AchSecCode31Enum.C21,
   effectiveDate: '2021-12-01',
   accountHolderName: 'smith',
   accountVaultId: '11e95f8ec39de8fbdb0a4f1a',
@@ -5952,7 +5928,7 @@ const body: V1TransactionsAchDebitTokenRequest = {
 };
 
 try {
-  const response = await transactionsACHController.aCHDebitTokenized(body);
+  const response = await transactionsAchController.achDebitTokenized(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -5971,7 +5947,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -7031,18 +7007,18 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# ACH Refund - Previous Transaction
+# ACH Refund-Previous Transaction
 
 Create a new ACH refund transaction using previous transaction id
 
 ```ts
-async aCHRefundPreviousTransaction(
+async achRefundPreviousTransaction(
   body: V1TransactionsAchRefundPrevTrxnRequest,
-  expand?: Expand60Enum[],
+  expand?: Expand60[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseTransaction>>
 ```
@@ -7052,7 +7028,7 @@ async aCHRefundPreviousTransaction(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `body` | [`V1TransactionsAchRefundPrevTrxnRequest`](../../doc/models/v1-transactions-ach-refund-prev-trxn-request.md) | Body, Required | - |
-| `expand` | [`Expand60Enum[] \| undefined`](../../doc/models/expand-60-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand60[] \| undefined`](../../doc/models/expand-60.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -7071,13 +7047,11 @@ const body: V1TransactionsAchRefundPrevTrxnRequest = {
   customData: { 'data1': 'custom1', 'data2': 'custom2' },
   customerId: 'customerid',
   description: 'some description',
-  iiasInd: IiasIndEnum.Enum1,
   imageFront: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   imageBack: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   installment: true,
   installmentNumber: 1,
   installmentCount: 1,
-  recurringFlag: RecurringFlagEnum.Yes,
   installmentCounter: 1,
   installmentTotal: 1,
   subscription: false,
@@ -7111,16 +7085,14 @@ const body: V1TransactionsAchRefundPrevTrxnRequest = {
   autoDeclineCvvOverride: false,
   autoDeclineStreetOverride: false,
   autoDeclineZipOverride: false,
-  ebtType: EbtTypeEnum.FoodStamp,
   achIdentifier: 'P',
-  achSecCode: AchSecCode31Enum.C21,
   effectiveDate: '2021-12-01',
   accountHolderName: 'smith',
   previousTransactionId: '11e95f8ec39de8fbdb0a4f1a',
 };
 
 try {
-  const response = await transactionsACHController.aCHRefundPreviousTransaction(body);
+  const response = await transactionsAchController.achRefundPreviousTransaction(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -7139,7 +7111,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -8199,6 +8171,6 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 

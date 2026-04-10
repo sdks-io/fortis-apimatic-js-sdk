@@ -7,13 +7,13 @@
 import {
   array,
   boolean,
-  expandoObject,
   lazy,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
   unknown,
 } from '../schema.js';
 import { Address81, address81Schema } from './address81.js';
@@ -24,16 +24,9 @@ import {
   kycResponseObjectSchema,
 } from './kycResponseObject.js';
 import { Owner, ownerSchema } from './owner.js';
-import {
-  OwnershipTypeEnum,
-  ownershipTypeEnumSchema,
-} from './ownershipTypeEnum.js';
-import {
-  PreferredLanguageEnum,
-  preferredLanguageEnumSchema,
-} from './preferredLanguageEnum.js';
+import { OwnershipType, ownershipTypeSchema } from './ownershipType.js';
 import { PricingElement, pricingElementSchema } from './pricingElement.js';
-import { SecCodeEnum, secCodeEnumSchema } from './secCodeEnum.js';
+import { SecCode, secCodeSchema } from './secCode.js';
 
 export interface V1FullboardingRequest {
   /** Location ID */
@@ -60,8 +53,7 @@ export interface V1FullboardingRequest {
   website?: string | null;
   /** Merchant's phone number. */
   phoneNumber: string;
-  /** The Ownership Type of the merchant's business. */
-  ownershipType: OwnershipTypeEnum;
+  ownershipType: OwnershipType;
   /** Federal Tax ID (EIN). */
   fedTaxId: string;
   /**
@@ -114,12 +106,7 @@ export interface V1FullboardingRequest {
   isForeignEntity: boolean;
   /** Indicates whether or not the merchant is personally guaranteed. */
   personallyGuaranteed: boolean;
-  /**
-   * Merchant preferred language. English(“en-US”) will be used if no value is supplied.
-   * >Merchant preferred language. English(“en-US”) will be used if no value is supplied.
-   * >
-   */
-  preferredLanguage?: PreferredLanguageEnum | null;
+  preferredLanguage?: unknown;
   addresses: Address81[];
   owners: Owner[];
   bankAccounts: BankAccount1[];
@@ -131,52 +118,53 @@ export interface V1FullboardingRequest {
   /** Signer IP address. */
   signerIp?: string | null;
   /** Array of SEC codes that will be allowed, Only applicable for ACH. Valid values are 'PPD', 'WEB', 'TEL', 'CCD'. */
-  secCodes?: SecCodeEnum[];
-  [key: string]: unknown;
+  secCodes?: SecCode[];
+  additionalProperties?: Record<string, unknown>;
 }
 
 export const v1FullboardingRequestSchema: Schema<V1FullboardingRequest> = lazy(
   () =>
-    expandoObject({
-      parentId: ['parent_id', optional(nullable(string()))],
-      templateId: ['template_id', optional(string())],
-      clientAppId: ['client_app_id', optional(nullable(string()))],
-      email: ['email', string()],
-      dbaName: ['dba_name', string()],
-      legalName: ['legal_name', optional(nullable(string()))],
-      website: ['website', optional(nullable(string()))],
-      phoneNumber: ['phone_number', string()],
-      ownershipType: ['ownership_type', ownershipTypeEnumSchema],
-      fedTaxId: ['fed_tax_id', string()],
-      averageTicket: ['average_ticket', number()],
-      highTicket: ['high_ticket', number()],
-      ccMonthlyVolume: ['cc_monthly_volume', number()],
-      ecMonthlyVolume: ['ec_monthly_volume', optional(nullable(number()))],
-      mccCode: ['mcc_code', string()],
-      businessDescription: ['business_description', string()],
-      swipedPercent: ['swiped_percent', number()],
-      keyedPercent: ['keyed_percent', number()],
-      ecommercePercent: ['ecommerce_percent', number()],
-      isForeignEntity: ['is_foreign_entity', boolean()],
-      personallyGuaranteed: ['personally_guaranteed', boolean()],
-      preferredLanguage: [
-        'preferred_language',
-        optional(nullable(preferredLanguageEnumSchema)),
-      ],
-      addresses: ['addresses', array(address81Schema)],
-      owners: ['owners', array(ownerSchema)],
-      bankAccounts: ['bank_accounts', array(bankAccount1Schema)],
-      documents: ['documents', optional(array(documentSchema))],
-      pricingElements: [
-        'pricing_elements',
-        optional(array(pricingElementSchema)),
-      ],
-      kycResponseObjects: [
-        'kyc_response_objects',
-        optional(array(kycResponseObjectSchema)),
-      ],
-      metadata: ['metadata', optional(unknown())],
-      signerIp: ['signer_ip', optional(nullable(string()))],
-      secCodes: ['sec_codes', optional(array(secCodeEnumSchema))],
-    })
+    typedExpandoObject(
+      {
+        parentId: ['parent_id', optional(nullable(string()))],
+        templateId: ['template_id', optional(string())],
+        clientAppId: ['client_app_id', optional(nullable(string()))],
+        email: ['email', string()],
+        dbaName: ['dba_name', string()],
+        legalName: ['legal_name', optional(nullable(string()))],
+        website: ['website', optional(nullable(string()))],
+        phoneNumber: ['phone_number', string()],
+        ownershipType: ['ownership_type', ownershipTypeSchema],
+        fedTaxId: ['fed_tax_id', string()],
+        averageTicket: ['average_ticket', number()],
+        highTicket: ['high_ticket', number()],
+        ccMonthlyVolume: ['cc_monthly_volume', number()],
+        ecMonthlyVolume: ['ec_monthly_volume', optional(nullable(number()))],
+        mccCode: ['mcc_code', string()],
+        businessDescription: ['business_description', string()],
+        swipedPercent: ['swiped_percent', number()],
+        keyedPercent: ['keyed_percent', number()],
+        ecommercePercent: ['ecommerce_percent', number()],
+        isForeignEntity: ['is_foreign_entity', boolean()],
+        personallyGuaranteed: ['personally_guaranteed', boolean()],
+        preferredLanguage: ['preferred_language', optional(unknown())],
+        addresses: ['addresses', array(address81Schema)],
+        owners: ['owners', array(ownerSchema)],
+        bankAccounts: ['bank_accounts', array(bankAccount1Schema)],
+        documents: ['documents', optional(array(documentSchema))],
+        pricingElements: [
+          'pricing_elements',
+          optional(array(pricingElementSchema)),
+        ],
+        kycResponseObjects: [
+          'kyc_response_objects',
+          optional(array(kycResponseObjectSchema)),
+        ],
+        metadata: ['metadata', optional(unknown())],
+        signerIp: ['signer_ip', optional(nullable(string()))],
+        secCodes: ['sec_codes', optional(array(secCodeSchema))],
+      },
+      'additionalProperties',
+      optional(unknown())
+    )
 );

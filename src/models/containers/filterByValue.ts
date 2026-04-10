@@ -7,35 +7,30 @@
 import {
   isMappedValueValidForSchema,
   lazy,
+  number,
   oneOf,
   Schema,
 } from '../../schema.js';
-import {
-  FilterByValueCase0,
-  filterByValueCase0Schema,
-} from './filterByValueCase0.js';
 import {
   FilterByValueCase1,
   filterByValueCase1Schema,
 } from './filterByValueCase1.js';
 
 /** This is a container type for one-of types. */
-export type FilterByValue = FilterByValueCase0 | FilterByValueCase1;
+export type FilterByValue = number | FilterByValueCase1;
 
 export const filterByValueSchema: Schema<FilterByValue> = lazy(() =>
-  oneOf([filterByValueCase0Schema, filterByValueCase1Schema])
+  oneOf([number(), filterByValueCase1Schema])
 );
 
 export namespace FilterByValue {
   /**
-   * Validation method to narrow down union type to FilterByValueCase0 type case.
+   * Validation method to narrow down union type to number type case.
    *
-   * This is FilterByValueCase0 case.
+   * This is Precision case.
    */
-  export function isFilterByValueCase0(
-    value: unknown
-  ): value is FilterByValueCase0 {
-    return isMappedValueValidForSchema(value, filterByValueCase0Schema);
+  export function isNumber(value: unknown): value is number {
+    return typeof value === 'number';
   }
 
   /**

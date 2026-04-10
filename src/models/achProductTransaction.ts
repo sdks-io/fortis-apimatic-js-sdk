@@ -6,64 +6,37 @@
 
 import {
   boolean,
-  expandoObject,
   lazy,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
   unknown,
 } from '../schema.js';
-import { BatchRiskConfig, batchRiskConfigSchema } from './batchRiskConfig.js';
 import {
-  CauSubscribeTypeCodeEnum,
-  cauSubscribeTypeCodeEnumSchema,
-} from './cauSubscribeTypeCodeEnum.js';
-import {
-  CauSubscribeTypeIdEnum,
-  cauSubscribeTypeIdEnumSchema,
-} from './cauSubscribeTypeIdEnum.js';
-import {
-  DefaultTransactionTypeEnum,
-  defaultTransactionTypeEnumSchema,
-} from './defaultTransactionTypeEnum.js';
-import {
-  IndustryTypeEnum,
-  industryTypeEnumSchema,
-} from './industryTypeEnum.js';
-import { Level3Default, level3DefaultSchema } from './level3Default.js';
-import { PartnerEnum, partnerEnumSchema } from './partnerEnum.js';
-import {
-  PaymentMethodEnum,
-  paymentMethodEnumSchema,
-} from './paymentMethodEnum.js';
-import { ProcessorEnum, processorEnumSchema } from './processorEnum.js';
-import {
-  TaxSurchargeConfigEnum,
-  taxSurchargeConfigEnumSchema,
-} from './taxSurchargeConfigEnum.js';
+  BatchRiskConfig1,
+  batchRiskConfig1Schema,
+} from './batchRiskConfig1.js';
+import { Level3Default1, level3Default1Schema } from './level3Default1.js';
+import { PaymentMethod, paymentMethodSchema } from './paymentMethod.js';
 
 /** Ach Product Transaction Information on `expand` */
 export interface AchProductTransaction {
   /** Processor Version */
   processorVersion?: string | null;
-  /** Industry Type */
-  industryType?: IndustryTypeEnum | null;
+  industryType?: unknown;
   /** Title */
   title?: string;
-  /** Payment method */
-  paymentMethod?: PaymentMethodEnum;
-  /** Processor */
-  processor?: ProcessorEnum | null;
+  paymentMethod?: PaymentMethod;
+  processor?: unknown;
   /** MCC */
   mcc?: string | null;
-  /** Tax Surcharge Config */
-  taxSurchargeConfig?: TaxSurchargeConfigEnum | null;
+  taxSurchargeConfig?: unknown;
   /** Terminal ID */
   terminalId?: string | null;
-  /** Partner */
-  partner?: PartnerEnum | null;
+  partner?: unknown;
   /** Product Ach Pv Store ID */
   productAchPvStoreId?: string | null;
   /** Invoice Adjustment Title */
@@ -166,8 +139,7 @@ export interface AchProductTransaction {
   receiptAddRecurringAboveSignature?: string | null;
   /** Receipt VT Above Signature */
   receiptVtAboveSignature?: string | null;
-  /** Default Transaction Type */
-  defaultTransactionType?: DefaultTransactionTypeEnum | null;
+  defaultTransactionType?: unknown;
   /** Username */
   username?: string | null;
   /** Passowrd */
@@ -187,7 +159,7 @@ export interface AchProductTransaction {
   /** Payfac Enable */
   payfacEnable?: boolean;
   /** Enable 3DS */
-  enable3ds?: boolean;
+  enable3Ds?: boolean;
   /** Sales Office ID */
   salesOfficeId?: string | null;
   /** Hosted Payment Page Max Allowed */
@@ -198,10 +170,8 @@ export interface AchProductTransaction {
   surchargeId?: string | null;
   /** Allow Big Commerce */
   allowBigCommerce?: boolean;
-  /** Level3 Default */
-  level3Default?: Level3Default;
-  /** Cau Subscribe Type ID */
-  cauSubscribeTypeId?: CauSubscribeTypeIdEnum | null;
+  level3Default?: Level3Default1;
+  cauSubscribeTypeId?: unknown;
   /** Cau Account Number */
   cauAccountNumber?: string | null;
   /** Location Billing Account ID */
@@ -246,8 +216,7 @@ export interface AchProductTransaction {
   showGooglePay?: boolean;
   /** Vt Require Street */
   showApplePay?: boolean;
-  /** Batch Risk Config */
-  batchRiskConfig?: BatchRiskConfig;
+  batchRiskConfig?: BatchRiskConfig1;
   /** Currency Code */
   currencyCode?: number | null;
   /** Enable ACH Validation */
@@ -283,224 +252,224 @@ export interface AchProductTransaction {
   fortisId?: string | null;
   /** Product Billing Group Code */
   productBillingGroupCode?: string | null;
-  /** Cau Subscribe Type Code */
-  cauSubscribeTypeCode?: CauSubscribeTypeCodeEnum | null;
+  cauSubscribeTypeCode?: unknown;
   /** Merchant Code */
   merchantCode?: string | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
 export const achProductTransactionSchema: Schema<AchProductTransaction> = lazy(
   () =>
-    expandoObject({
-      processorVersion: ['processor_version', optional(nullable(string()))],
-      industryType: [
-        'industry_type',
-        optional(nullable(industryTypeEnumSchema)),
-      ],
-      title: ['title', optional(string())],
-      paymentMethod: ['payment_method', optional(paymentMethodEnumSchema)],
-      processor: ['processor', optional(nullable(processorEnumSchema))],
-      mcc: ['mcc', optional(nullable(string()))],
-      taxSurchargeConfig: [
-        'tax_surcharge_config',
-        optional(nullable(taxSurchargeConfigEnumSchema)),
-      ],
-      terminalId: ['terminal_id', optional(nullable(string()))],
-      partner: ['partner', optional(nullable(partnerEnumSchema))],
-      productAchPvStoreId: [
-        'product_ach_pv_store_id',
-        optional(nullable(string())),
-      ],
-      invoiceAdjustmentTitle: [
-        'invoice_adjustment_title',
-        optional(nullable(string())),
-      ],
-      locationId: ['location_id', optional(string())],
-      locationApiId: ['location_api_id', optional(nullable(string()))],
-      billingLocationApiId: [
-        'billing_location_api_id',
-        optional(nullable(string())),
-      ],
-      portfolioId: ['portfolio_id', optional(nullable(string()))],
-      portfolioValidationRule: [
-        'portfolioValidationRule',
-        optional(nullable(string())),
-      ],
-      subProcessor: ['sub_processor', optional(nullable(string()))],
-      surcharge: ['surcharge', optional(unknown())],
-      processorData: ['processor_data', optional(unknown())],
-      vtClerkNumber: ['vt_clerk_number', optional(boolean())],
-      vtBillingPhone: ['vt_billing_phone', optional(boolean())],
-      vtEnableTip: ['vt_enable_tip', optional(boolean())],
-      achAllowDebit: ['ach_allow_debit', optional(boolean())],
-      achAllowCredit: ['ach_allow_credit', optional(boolean())],
-      achAllowRefund: ['ach_allow_refund', optional(boolean())],
-      vtCvv: ['vt_cvv', optional(boolean())],
-      vtStreet: ['vt_street', optional(boolean())],
-      vtZip: ['vt_zip', optional(boolean())],
-      vtOrderNum: ['vt_order_num', optional(boolean())],
-      vtEnable: ['vt_enable', optional(boolean())],
-      receiptShowContactName: [
-        'receipt_show_contact_name',
-        optional(boolean()),
-      ],
-      displayAvs: ['display_avs', optional(boolean())],
-      cardTypeVisa: ['card_type_visa', optional(boolean())],
-      cardTypeMc: ['card_type_mc', optional(boolean())],
-      cardTypeDisc: ['card_type_disc', optional(boolean())],
-      cardTypeAmex: ['card_type_amex', optional(boolean())],
-      cardTypeDiners: ['card_type_diners', optional(boolean())],
-      cardTypeJcb: ['card_type_jcb', optional(boolean())],
-      cardTypeEbt: ['card_type_ebt', optional(boolean())],
-      allowEbtCashBenefit: ['allow_ebt_cash_benefit', optional(boolean())],
-      allowEbtFoodStamp: ['allow_ebt_food_stamp', optional(boolean())],
-      invoiceLocation: ['invoice_location', optional(boolean())],
-      allowPartialAuthorization: [
-        'allow_partial_authorization',
-        optional(boolean()),
-      ],
-      allowRecurringPartialAuthorization: [
-        'allow_recurring_partial_authorization',
-        optional(boolean()),
-      ],
-      autoDeclineCvv: ['auto_decline_cvv', optional(boolean())],
-      autoDeclineStreet: ['auto_decline_street', optional(boolean())],
-      autoDeclineZip: ['auto_decline_zip', optional(boolean())],
-      splitPaymentsAllow: ['split_payments_allow', optional(boolean())],
-      vtShowCustomFields: ['vt_show_custom_fields', optional(boolean())],
-      receiptShowCustomFields: [
-        'receipt_show_custom_fields',
-        optional(boolean()),
-      ],
-      vtOverrideSalesTaxAllowed: [
-        'vt_override_sales_tax_allowed',
-        optional(boolean()),
-      ],
-      vtEnableSalesTax: ['vt_enable_sales_tax', optional(boolean())],
-      vtRequireZip: ['vt_require_zip', optional(boolean())],
-      vtRequireStreet: ['vt_require_street', optional(boolean())],
-      autoDeclineCavv: ['auto_decline_cavv', optional(boolean())],
-      merchantId: ['merchant_id', optional(nullable(string()))],
-      receiptHeader: ['receipt_header', optional(nullable(string()))],
-      receiptFooter: ['receipt_footer', optional(nullable(string()))],
-      receiptAddAccountAboveSignature: [
-        'receipt_add_account_above_signature',
-        optional(nullable(string())),
-      ],
-      receiptAddRecurringAboveSignature: [
-        'receipt_add_recurring_above_signature',
-        optional(nullable(string())),
-      ],
-      receiptVtAboveSignature: [
-        'receipt_vt_above_signature',
-        optional(nullable(string())),
-      ],
-      defaultTransactionType: [
-        'default_transaction_type',
-        optional(nullable(defaultTransactionTypeEnumSchema)),
-      ],
-      username: ['username', optional(nullable(string()))],
-      password: ['password', optional(nullable(string()))],
-      currentBatch: ['current_batch', optional(nullable(number()))],
-      dupCheckPerBatch: ['dup_check_per_batch', optional(nullable(string()))],
-      agentCode: ['agent_code', optional(nullable(string()))],
-      paylinkAllow: ['paylink_allow', optional(boolean())],
-      quickInvoiceAllow: ['quick_invoice_allow', optional(boolean())],
-      level3Allow: ['level3_allow', optional(boolean())],
-      payfacEnable: ['payfac_enable', optional(boolean())],
-      enable3ds: ['enable_3ds', optional(boolean())],
-      salesOfficeId: ['sales_office_id', optional(nullable(string()))],
-      hostedPaymentPageMaxAllowed: [
-        'hosted_payment_page_max_allowed',
-        optional(nullable(number())),
-      ],
-      hostedPaymentPageAllow: [
-        'hosted_payment_page_allow',
-        optional(boolean()),
-      ],
-      surchargeId: ['surcharge_id', optional(nullable(string()))],
-      allowBigCommerce: ['allow_big_commerce', optional(boolean())],
-      level3Default: ['level3_default', optional(level3DefaultSchema)],
-      cauSubscribeTypeId: [
-        'cau_subscribe_type_id',
-        optional(nullable(cauSubscribeTypeIdEnumSchema)),
-      ],
-      cauAccountNumber: ['cau_account_number', optional(nullable(string()))],
-      locationBillingAccountId: [
-        'location_billing_account_id',
-        optional(nullable(string())),
-      ],
-      productBillingGroupId: [
-        'product_billing_group_id',
-        optional(nullable(string())),
-      ],
-      accountNumber: ['account_number', optional(nullable(string()))],
-      runAvsOnAccountvaultCreate: [
-        'run_avs_on_accountvault_create',
-        optional(boolean()),
-      ],
-      accountvaultExpireNotificationEmailEnable: [
-        'accountvault_expire_notification_email_enable',
-        optional(boolean()),
-      ],
-      debitAllowVoid: ['debit_allow_void', optional(boolean())],
-      quickInvoiceTextToPay: ['quick_invoice_text_to_pay', optional(boolean())],
-      authenticationCode: ['authentication_code', optional(nullable(string()))],
-      smsEnable: ['sms_enable', optional(boolean())],
-      vtShowCurrency: ['vt_show_currency', optional(boolean())],
-      receiptShowCurrency: ['receipt_show_currency', optional(boolean())],
-      allowBlindRefund: ['allow_blind_refund', optional(boolean())],
-      vtShowCompanyName: ['vt_show_company_name', optional(boolean())],
-      receiptShowCompanyName: [
-        'receipt_show_company_name',
-        optional(boolean()),
-      ],
-      bankFundedOnly: ['bank_funded_only', optional(boolean())],
-      requireCvvOnKeyedCnp: ['require_cvv_on_keyed_cnp', optional(boolean())],
-      requireCvvOnTokenizedCnp: [
-        'require_cvv_on_tokenized_cnp',
-        optional(boolean()),
-      ],
-      showSecondaryAmount: ['show_secondary_amount', optional(boolean())],
-      allowSecondaryAmount: ['allow_secondary_amount', optional(boolean())],
-      showGooglePay: ['show_google_pay', optional(boolean())],
-      showApplePay: ['show_apple_pay', optional(boolean())],
-      batchRiskConfig: ['batch_risk_config', optional(batchRiskConfigSchema)],
-      currencyCode: ['currency_code', optional(nullable(number()))],
-      enableAchValidation: ['enable_ach_validation', optional(boolean())],
-      enableAchRetry: ['enable_ach_retry', optional(boolean())],
-      allowSoftpos: ['allow_softpos', optional(boolean())],
-      id: ['id', optional(string())],
-      receiptLogo: ['receipt_logo', optional(string())],
-      active: ['active', optional(boolean())],
-      tz: ['tz', optional(nullable(string()))],
-      currentStan: ['current_stan', optional(nullable(number()))],
-      createdTs: ['created_ts', optional(nullable(number()))],
-      modifiedTs: ['modified_ts', optional(nullable(number()))],
-      createdUserId: ['created_user_id', optional(nullable(string()))],
-      modifiedUserId: ['modified_user_id', optional(nullable(string()))],
-      productTransactionApiId: [
-        'product_transaction_api_id',
-        optional(nullable(string())),
-      ],
-      transactionAmountNotificationThreshold: [
-        'transaction_amount_notification_threshold',
-        optional(number()),
-      ],
-      isSecondaryAmountAllowed: [
-        'is_secondary_amount_allowed',
-        optional(boolean()),
-      ],
-      fortisId: ['fortis_id', optional(nullable(string()))],
-      productBillingGroupCode: [
-        'product_billing_group_code',
-        optional(nullable(string())),
-      ],
-      cauSubscribeTypeCode: [
-        'cau_subscribe_type_code',
-        optional(nullable(cauSubscribeTypeCodeEnumSchema)),
-      ],
-      merchantCode: ['merchant_code', optional(nullable(string()))],
-    })
+    typedExpandoObject(
+      {
+        processorVersion: ['processor_version', optional(nullable(string()))],
+        industryType: ['industry_type', optional(unknown())],
+        title: ['title', optional(string())],
+        paymentMethod: ['payment_method', optional(paymentMethodSchema)],
+        processor: ['processor', optional(unknown())],
+        mcc: ['mcc', optional(nullable(string()))],
+        taxSurchargeConfig: ['tax_surcharge_config', optional(unknown())],
+        terminalId: ['terminal_id', optional(nullable(string()))],
+        partner: ['partner', optional(unknown())],
+        productAchPvStoreId: [
+          'product_ach_pv_store_id',
+          optional(nullable(string())),
+        ],
+        invoiceAdjustmentTitle: [
+          'invoice_adjustment_title',
+          optional(nullable(string())),
+        ],
+        locationId: ['location_id', optional(string())],
+        locationApiId: ['location_api_id', optional(nullable(string()))],
+        billingLocationApiId: [
+          'billing_location_api_id',
+          optional(nullable(string())),
+        ],
+        portfolioId: ['portfolio_id', optional(nullable(string()))],
+        portfolioValidationRule: [
+          'portfolioValidationRule',
+          optional(nullable(string())),
+        ],
+        subProcessor: ['sub_processor', optional(nullable(string()))],
+        surcharge: ['surcharge', optional(unknown())],
+        processorData: ['processor_data', optional(unknown())],
+        vtClerkNumber: ['vt_clerk_number', optional(boolean())],
+        vtBillingPhone: ['vt_billing_phone', optional(boolean())],
+        vtEnableTip: ['vt_enable_tip', optional(boolean())],
+        achAllowDebit: ['ach_allow_debit', optional(boolean())],
+        achAllowCredit: ['ach_allow_credit', optional(boolean())],
+        achAllowRefund: ['ach_allow_refund', optional(boolean())],
+        vtCvv: ['vt_cvv', optional(boolean())],
+        vtStreet: ['vt_street', optional(boolean())],
+        vtZip: ['vt_zip', optional(boolean())],
+        vtOrderNum: ['vt_order_num', optional(boolean())],
+        vtEnable: ['vt_enable', optional(boolean())],
+        receiptShowContactName: [
+          'receipt_show_contact_name',
+          optional(boolean()),
+        ],
+        displayAvs: ['display_avs', optional(boolean())],
+        cardTypeVisa: ['card_type_visa', optional(boolean())],
+        cardTypeMc: ['card_type_mc', optional(boolean())],
+        cardTypeDisc: ['card_type_disc', optional(boolean())],
+        cardTypeAmex: ['card_type_amex', optional(boolean())],
+        cardTypeDiners: ['card_type_diners', optional(boolean())],
+        cardTypeJcb: ['card_type_jcb', optional(boolean())],
+        cardTypeEbt: ['card_type_ebt', optional(boolean())],
+        allowEbtCashBenefit: ['allow_ebt_cash_benefit', optional(boolean())],
+        allowEbtFoodStamp: ['allow_ebt_food_stamp', optional(boolean())],
+        invoiceLocation: ['invoice_location', optional(boolean())],
+        allowPartialAuthorization: [
+          'allow_partial_authorization',
+          optional(boolean()),
+        ],
+        allowRecurringPartialAuthorization: [
+          'allow_recurring_partial_authorization',
+          optional(boolean()),
+        ],
+        autoDeclineCvv: ['auto_decline_cvv', optional(boolean())],
+        autoDeclineStreet: ['auto_decline_street', optional(boolean())],
+        autoDeclineZip: ['auto_decline_zip', optional(boolean())],
+        splitPaymentsAllow: ['split_payments_allow', optional(boolean())],
+        vtShowCustomFields: ['vt_show_custom_fields', optional(boolean())],
+        receiptShowCustomFields: [
+          'receipt_show_custom_fields',
+          optional(boolean()),
+        ],
+        vtOverrideSalesTaxAllowed: [
+          'vt_override_sales_tax_allowed',
+          optional(boolean()),
+        ],
+        vtEnableSalesTax: ['vt_enable_sales_tax', optional(boolean())],
+        vtRequireZip: ['vt_require_zip', optional(boolean())],
+        vtRequireStreet: ['vt_require_street', optional(boolean())],
+        autoDeclineCavv: ['auto_decline_cavv', optional(boolean())],
+        merchantId: ['merchant_id', optional(nullable(string()))],
+        receiptHeader: ['receipt_header', optional(nullable(string()))],
+        receiptFooter: ['receipt_footer', optional(nullable(string()))],
+        receiptAddAccountAboveSignature: [
+          'receipt_add_account_above_signature',
+          optional(nullable(string())),
+        ],
+        receiptAddRecurringAboveSignature: [
+          'receipt_add_recurring_above_signature',
+          optional(nullable(string())),
+        ],
+        receiptVtAboveSignature: [
+          'receipt_vt_above_signature',
+          optional(nullable(string())),
+        ],
+        defaultTransactionType: [
+          'default_transaction_type',
+          optional(unknown()),
+        ],
+        username: ['username', optional(nullable(string()))],
+        password: ['password', optional(nullable(string()))],
+        currentBatch: ['current_batch', optional(nullable(number()))],
+        dupCheckPerBatch: ['dup_check_per_batch', optional(nullable(string()))],
+        agentCode: ['agent_code', optional(nullable(string()))],
+        paylinkAllow: ['paylink_allow', optional(boolean())],
+        quickInvoiceAllow: ['quick_invoice_allow', optional(boolean())],
+        level3Allow: ['level3_allow', optional(boolean())],
+        payfacEnable: ['payfac_enable', optional(boolean())],
+        enable3Ds: ['enable_3ds', optional(boolean())],
+        salesOfficeId: ['sales_office_id', optional(nullable(string()))],
+        hostedPaymentPageMaxAllowed: [
+          'hosted_payment_page_max_allowed',
+          optional(nullable(number())),
+        ],
+        hostedPaymentPageAllow: [
+          'hosted_payment_page_allow',
+          optional(boolean()),
+        ],
+        surchargeId: ['surcharge_id', optional(nullable(string()))],
+        allowBigCommerce: ['allow_big_commerce', optional(boolean())],
+        level3Default: ['level3_default', optional(level3Default1Schema)],
+        cauSubscribeTypeId: ['cau_subscribe_type_id', optional(unknown())],
+        cauAccountNumber: ['cau_account_number', optional(nullable(string()))],
+        locationBillingAccountId: [
+          'location_billing_account_id',
+          optional(nullable(string())),
+        ],
+        productBillingGroupId: [
+          'product_billing_group_id',
+          optional(nullable(string())),
+        ],
+        accountNumber: ['account_number', optional(nullable(string()))],
+        runAvsOnAccountvaultCreate: [
+          'run_avs_on_accountvault_create',
+          optional(boolean()),
+        ],
+        accountvaultExpireNotificationEmailEnable: [
+          'accountvault_expire_notification_email_enable',
+          optional(boolean()),
+        ],
+        debitAllowVoid: ['debit_allow_void', optional(boolean())],
+        quickInvoiceTextToPay: [
+          'quick_invoice_text_to_pay',
+          optional(boolean()),
+        ],
+        authenticationCode: [
+          'authentication_code',
+          optional(nullable(string())),
+        ],
+        smsEnable: ['sms_enable', optional(boolean())],
+        vtShowCurrency: ['vt_show_currency', optional(boolean())],
+        receiptShowCurrency: ['receipt_show_currency', optional(boolean())],
+        allowBlindRefund: ['allow_blind_refund', optional(boolean())],
+        vtShowCompanyName: ['vt_show_company_name', optional(boolean())],
+        receiptShowCompanyName: [
+          'receipt_show_company_name',
+          optional(boolean()),
+        ],
+        bankFundedOnly: ['bank_funded_only', optional(boolean())],
+        requireCvvOnKeyedCnp: ['require_cvv_on_keyed_cnp', optional(boolean())],
+        requireCvvOnTokenizedCnp: [
+          'require_cvv_on_tokenized_cnp',
+          optional(boolean()),
+        ],
+        showSecondaryAmount: ['show_secondary_amount', optional(boolean())],
+        allowSecondaryAmount: ['allow_secondary_amount', optional(boolean())],
+        showGooglePay: ['show_google_pay', optional(boolean())],
+        showApplePay: ['show_apple_pay', optional(boolean())],
+        batchRiskConfig: [
+          'batch_risk_config',
+          optional(batchRiskConfig1Schema),
+        ],
+        currencyCode: ['currency_code', optional(nullable(number()))],
+        enableAchValidation: ['enable_ach_validation', optional(boolean())],
+        enableAchRetry: ['enable_ach_retry', optional(boolean())],
+        allowSoftpos: ['allow_softpos', optional(boolean())],
+        id: ['id', optional(string())],
+        receiptLogo: ['receipt_logo', optional(string())],
+        active: ['active', optional(boolean())],
+        tz: ['tz', optional(nullable(string()))],
+        currentStan: ['current_stan', optional(nullable(number()))],
+        createdTs: ['created_ts', optional(nullable(number()))],
+        modifiedTs: ['modified_ts', optional(nullable(number()))],
+        createdUserId: ['created_user_id', optional(nullable(string()))],
+        modifiedUserId: ['modified_user_id', optional(nullable(string()))],
+        productTransactionApiId: [
+          'product_transaction_api_id',
+          optional(nullable(string())),
+        ],
+        transactionAmountNotificationThreshold: [
+          'transaction_amount_notification_threshold',
+          optional(number()),
+        ],
+        isSecondaryAmountAllowed: [
+          'is_secondary_amount_allowed',
+          optional(boolean()),
+        ],
+        fortisId: ['fortis_id', optional(nullable(string()))],
+        productBillingGroupCode: [
+          'product_billing_group_code',
+          optional(nullable(string())),
+        ],
+        cauSubscribeTypeCode: ['cau_subscribe_type_code', optional(unknown())],
+        merchantCode: ['merchant_code', optional(nullable(string()))],
+      },
+      'additionalProperties',
+      optional(unknown())
+    )
 );

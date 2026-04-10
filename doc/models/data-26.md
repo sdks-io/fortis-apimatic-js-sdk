@@ -1,6 +1,8 @@
 
 # Data 26
 
+*This model accepts additional fields of type unknown.*
+
 ## Structure
 
 `Data26`
@@ -16,11 +18,12 @@
 | `returnFeeTransactionId` | `string \| undefined` | Optional | Return Fee Transaction ID.<br><br>**Constraints**: *Pattern*: `^(([0-9a-fA-F\-]{24,36})\|(([0-9a-fA-F]{8})-(([0-9a-fA-F]{4}\-){3})([0-9a-fA-F]{12})))$` |
 | `createdTs` | `number \| undefined` | Optional | Created Time Stamp |
 | `createdUserId` | `string \| undefined` | Optional | User ID Created the register<br><br>**Constraints**: *Pattern*: `^(([0-9a-fA-F\-]{24,36})\|(([0-9a-fA-F]{8})-(([0-9a-fA-F]{4}\-){3})([0-9a-fA-F]{12})))$` |
-| `rejectedTransaction` | [`RejectedTransaction \| undefined`](../../doc/models/rejected-transaction.md) | Optional | Transaction Information on `expand` |
-| `retryTransaction` | [`RetryTransaction \| undefined`](../../doc/models/retry-transaction.md) | Optional | Transaction Information on `expand` |
-| `returnFeeTransaction` | [`ReturnFeeTransaction \| undefined`](../../doc/models/return-fee-transaction.md) | Optional | Transaction Information on `expand` |
-| `createdUser` | [`CreatedUser \| undefined`](../../doc/models/created-user.md) | Optional | User Information on `expand` |
+| `rejectedTransaction` | [`Transaction \| undefined`](../../doc/models/transaction.md) | Optional | - |
+| `retryTransaction` | [`Transaction \| undefined`](../../doc/models/transaction.md) | Optional | - |
+| `returnFeeTransaction` | [`Transaction \| undefined`](../../doc/models/transaction.md) | Optional | - |
+| `createdUser` | [`User9 \| undefined`](../../doc/models/user-9.md) | Optional | - |
 | `changelogs` | [`Changelog[] \| undefined`](../../doc/models/changelog.md) | Optional | Changelog Information on `expand` |
+| `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
 ## Example (as JSON)
 
@@ -32,7 +35,11 @@
   "return_fee_transaction_id": "11e95f8ec39de8fbdb0a4f1a",
   "created_ts": 1422040992,
   "created_user_id": "11e95f8ec39de8fbdb0a4f1a",
-  "return_fee": 72
+  "return_fee": 72,
+  "exampleAdditionalProperty": {
+    "key1": "val1",
+    "key2": "val2"
+  }
 }
 ```
 

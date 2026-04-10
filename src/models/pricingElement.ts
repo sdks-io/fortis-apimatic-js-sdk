@@ -5,12 +5,13 @@
  */
 
 import {
-  expandoObject,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 
 /** Array of pricing items from template to be changed. */
@@ -23,12 +24,16 @@ export interface PricingElement {
   itemTerm: number;
   /** Item desciption. */
   itemDescription?: string | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const pricingElementSchema: Schema<PricingElement> = expandoObject({
-  itemId: ['item_id', number()],
-  itemValue: ['item_value', number()],
-  itemTerm: ['item_term', number()],
-  itemDescription: ['item_description', optional(nullable(string()))],
-});
+export const pricingElementSchema: Schema<PricingElement> = typedExpandoObject(
+  {
+    itemId: ['item_id', number()],
+    itemValue: ['item_value', number()],
+    itemTerm: ['item_term', number()],
+    itemDescription: ['item_description', optional(nullable(string()))],
+  },
+  'additionalProperties',
+  optional(unknown())
+);

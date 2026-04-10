@@ -1,6 +1,8 @@
 
 # List 6
 
+*This model accepts additional fields of type unknown.*
+
 ## Structure
 
 `List6`
@@ -13,7 +15,7 @@
 | `createdTs` | `number \| undefined` | Optional | Created Time Stamp |
 | `modifiedTs` | `number \| undefined` | Optional | Modified Time Stamp |
 | `accountNumber` | `string \| null \| undefined` | Optional | Account number<br><br>**Constraints**: *Maximum Length*: `32`, *Pattern*: `^[a-zA-Z0-9\-_]+$` |
-| `address` | [`Address1 \| undefined`](../../doc/models/address-1.md) | Optional | Address |
+| `address` | [`Address6 \| undefined`](../../doc/models/address-6.md) | Optional | - |
 | `brandingDomainId` | `string \| null \| undefined` | Optional | GUID for Branding Domain<br><br>**Constraints**: *Pattern*: `^(([0-9a-fA-F\-]{24,36})\|(([0-9a-fA-F]{8})-(([0-9a-fA-F]{4}\-){3})([0-9a-fA-F]{12})))$` |
 | `contactEmailTrxReceiptDefault` | `boolean \| undefined` | Optional | If true, will email contact receipt for any transaction |
 | `defaultAch` | `string \| null \| undefined` | Optional | GUID for Location's default ACH Product Transaction<br><br>**Constraints**: *Minimum Length*: `24`, *Maximum Length*: `36` |
@@ -33,29 +35,30 @@
 | `showContactNotes` | `boolean \| undefined` | Optional | If set to true will show 'Notes' tab on Contact |
 | `showContactFiles` | `boolean \| undefined` | Optional | If set to true will show 'Files' tab on Contact |
 | `createdUserId` | `string \| null \| undefined` | Optional | User ID Created the register<br><br>**Constraints**: *Pattern*: `^(([0-9a-fA-F\-]{24,36})\|(([0-9a-fA-F]{8})-(([0-9a-fA-F]{4}\-){3})([0-9a-fA-F]{12})))$` |
-| `locationType` | [`LocationTypeEnum \| null \| undefined`](../../doc/models/location-type-enum.md) | Optional | Location Type |
+| `locationType` | `unknown \| undefined` | Optional | - |
 | `parentName` | `string \| null \| undefined` | Optional | Name of the parent location |
 | `ticketHashKey` | `string \| null \| undefined` | Optional | Ticket Hash Key<br><br>**Constraints**: *Maximum Length*: `36` |
 | `additionalAccess` | [`AdditionalAccess \| undefined`](../../doc/models/additional-access.md) | Optional | - |
-| `parent` | [`Parent3 \| undefined`](../../doc/models/parent-3.md) | Optional | Parent Information on `expand` |
+| `parent` | [`AccountVaultCauProductTransaction \| undefined`](../../doc/models/account-vault-cau-product-transaction.md) | Optional | - |
 | `users` | [`User9[] \| undefined`](../../doc/models/user-9.md) | Optional | User Information on `expand` |
 | `isDeletable` | `boolean \| undefined` | Optional | Is Deletable Information on `expand` |
 | `terminals` | [`Terminal2[] \| undefined`](../../doc/models/terminal-2.md) | Optional | Terminal Information on `expand` |
-| `brandingDomain` | [`BrandingDomain1 \| undefined`](../../doc/models/branding-domain-1.md) | Optional | Branding Domain Information on `expand` |
-| `productInvoice` | [`ProductInvoice \| undefined`](../../doc/models/product-invoice.md) | Optional | Product Invoice Information on `expand` |
+| `brandingDomain` | [`BrandingDomain2 \| undefined`](../../doc/models/branding-domain-2.md) | Optional | - |
+| `productInvoice` | [`ProductInvoice1 \| undefined`](../../doc/models/product-invoice-1.md) | Optional | - |
 | `productFiles` | [`ProductFile1[] \| undefined`](../../doc/models/product-file-1.md) | Optional | Product File Information on `expand` |
-| `createdUser` | [`CreatedUser \| undefined`](../../doc/models/created-user.md) | Optional | User Information on `expand` |
+| `createdUser` | [`User9 \| undefined`](../../doc/models/user-9.md) | Optional | - |
 | `changelogs` | [`Changelog[] \| undefined`](../../doc/models/changelog.md) | Optional | Changelog Information on `expand` |
 | `productTransactions` | [`ProductTransaction1[] \| undefined`](../../doc/models/product-transaction-1.md) | Optional | Product Transaction Information on `expand` |
 | `terminalRouters` | [`TerminalRouter[] \| undefined`](../../doc/models/terminal-router.md) | Optional | Terminal Router Information on `expand` |
-| `developerCompany` | [`DeveloperCompany \| undefined`](../../doc/models/developer-company.md) | Optional | Developer Company Information on `expand` |
+| `developerCompany` | [`DeveloperCompany1 \| undefined`](../../doc/models/developer-company-1.md) | Optional | - |
 | `developerCompanyId` | `string \| null \| undefined` | Optional | Developer Company Id Information on `expand` |
 | `helppages` | [`Helppage[] \| undefined`](../../doc/models/helppage.md) | Optional | Helppage Information on `expand` |
-| `quickInvoiceSetting` | [`QuickInvoiceSetting \| undefined`](../../doc/models/quick-invoice-setting.md) | Optional | Quick Invoice Setting Information on `expand` |
+| `quickInvoiceSetting` | [`QuickInvoiceSetting1 \| undefined`](../../doc/models/quick-invoice-setting-1.md) | Optional | - |
 | `locationBillingAccounts` | [`LocationBillingAccount[] \| undefined`](../../doc/models/location-billing-account.md) | Optional | Location Billing Account Information on `expand` |
 | `marketplaces` | [`Marketplace[] \| undefined`](../../doc/models/marketplace.md) | Optional | Marketplace Information on `expand` |
 | `locationmarketplaces` | [`Locationmarketplace[] \| undefined`](../../doc/models/locationmarketplace.md) | Optional | Locationmarketplaces Information on `expand` |
 | `addons` | [`Addon[] \| undefined`](../../doc/models/addon.md) | Optional | Addons Information on `expand` |
+| `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
 ## Example (as JSON)
 
@@ -84,7 +87,6 @@
   "show_contact_notes": true,
   "show_contact_files": true,
   "created_user_id": "11e95f8ec39de8fbdb0a4f1a",
-  "location_type": "merchant",
   "ticket_hash_key": "A5F443CADF4AE34BBCAADF4",
   "is_deletable": true,
   "developer_company_id": "sample developer company id",
@@ -92,8 +94,19 @@
     "city": "city6",
     "state": "state2",
     "postal_code": "postal_code8",
-    "country": "US",
-    "street": "street6"
+    "country": {
+      "key1": "val1",
+      "key2": "val2"
+    },
+    "street": "street6",
+    "exampleAdditionalProperty": {
+      "key1": "val1",
+      "key2": "val2"
+    }
+  },
+  "exampleAdditionalProperty": {
+    "key1": "val1",
+    "key2": "val2"
   }
 }
 ```

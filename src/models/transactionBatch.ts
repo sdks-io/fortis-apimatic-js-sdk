@@ -5,12 +5,13 @@
  */
 
 import {
-  expandoObject,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 
 /** Transaction Batch Information on `expand` */
@@ -49,34 +50,38 @@ export interface TransactionBatch {
   totalBlindRefundAmount?: number | null;
   /** Total Blind Refund Count */
   totalBlindRefundCount?: number | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const transactionBatchSchema: Schema<TransactionBatch> = expandoObject({
-  id: ['id', optional(string())],
-  createdTs: ['created_ts', optional(number())],
-  productTransactionId: [
-    'product_transaction_id',
-    optional(nullable(string())),
-  ],
-  processingStatusId: ['processing_status_id', optional(number())],
-  batchNum: ['batch_num', optional(nullable(number()))],
-  isOpen: ['is_open', optional(nullable(number()))],
-  settlementFileName: ['settlement_file_name', optional(nullable(string()))],
-  batchCloseTs: ['batch_close_ts', optional(nullable(number()))],
-  batchCloseDetail: ['batch_close_detail', optional(nullable(string()))],
-  totalSaleAmount: ['total_sale_amount', optional(nullable(number()))],
-  totalSaleCount: ['total_sale_count', optional(nullable(number()))],
-  totalRefundAmount: ['total_refund_amount', optional(nullable(number()))],
-  totalRefundCount: ['total_refund_count', optional(nullable(number()))],
-  totalVoidAmount: ['total_void_amount', optional(nullable(number()))],
-  totalVoidCount: ['total_void_count', optional(nullable(number()))],
-  totalBlindRefundAmount: [
-    'total_blind_refund_amount',
-    optional(nullable(number())),
-  ],
-  totalBlindRefundCount: [
-    'total_blind_refund_count',
-    optional(nullable(number())),
-  ],
-});
+export const transactionBatchSchema: Schema<TransactionBatch> = typedExpandoObject(
+  {
+    id: ['id', optional(string())],
+    createdTs: ['created_ts', optional(number())],
+    productTransactionId: [
+      'product_transaction_id',
+      optional(nullable(string())),
+    ],
+    processingStatusId: ['processing_status_id', optional(number())],
+    batchNum: ['batch_num', optional(nullable(number()))],
+    isOpen: ['is_open', optional(nullable(number()))],
+    settlementFileName: ['settlement_file_name', optional(nullable(string()))],
+    batchCloseTs: ['batch_close_ts', optional(nullable(number()))],
+    batchCloseDetail: ['batch_close_detail', optional(nullable(string()))],
+    totalSaleAmount: ['total_sale_amount', optional(nullable(number()))],
+    totalSaleCount: ['total_sale_count', optional(nullable(number()))],
+    totalRefundAmount: ['total_refund_amount', optional(nullable(number()))],
+    totalRefundCount: ['total_refund_count', optional(nullable(number()))],
+    totalVoidAmount: ['total_void_amount', optional(nullable(number()))],
+    totalVoidCount: ['total_void_count', optional(nullable(number()))],
+    totalBlindRefundAmount: [
+      'total_blind_refund_amount',
+      optional(nullable(number())),
+    ],
+    totalBlindRefundCount: [
+      'total_blind_refund_count',
+      optional(nullable(number())),
+    ],
+  },
+  'additionalProperties',
+  optional(unknown())
+);

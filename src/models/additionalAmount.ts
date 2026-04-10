@@ -5,30 +5,31 @@
  */
 
 import {
-  expandoObject,
   nullable,
   number,
   optional,
   Schema,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
-import { AccountTypeEnum, accountTypeEnumSchema } from './accountTypeEnum.js';
-import { Type60Enum, type60EnumSchema } from './type60Enum.js';
 
 export interface AdditionalAmount {
-  /** type of the amount [4S-Healthcare(Visa and MC Only), 4U-Prescription/Rx(Visa and MC Only), 4V-Vision/Optical(Visa Only), 4W-clinic/other qualified medical(Visa Only) ,4X-Dental(Visa Only)]. */
-  type?: Type60Enum | null;
+  type?: unknown;
   /** The amount of additional amount. */
   amount?: number | null;
-  /** Account Type */
-  accountType?: AccountTypeEnum | null;
+  accountType?: unknown;
   /** Currency Code */
   currency?: number | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const additionalAmountSchema: Schema<AdditionalAmount> = expandoObject({
-  type: ['type', optional(nullable(type60EnumSchema))],
-  amount: ['amount', optional(nullable(number()))],
-  accountType: ['account_type', optional(nullable(accountTypeEnumSchema))],
-  currency: ['currency', optional(nullable(number()))],
-});
+export const additionalAmountSchema: Schema<AdditionalAmount> = typedExpandoObject(
+  {
+    type: ['type', optional(unknown())],
+    amount: ['amount', optional(nullable(number()))],
+    accountType: ['account_type', optional(unknown())],
+    currency: ['currency', optional(nullable(number()))],
+  },
+  'additionalProperties',
+  optional(unknown())
+);

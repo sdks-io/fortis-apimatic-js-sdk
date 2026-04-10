@@ -5,20 +5,17 @@
  */
 
 import { ApiResponse, RequestOptions } from '../core.js';
-import { Expand10Enum, expand10EnumSchema } from '../models/expand10Enum.js';
-import { Expand11Enum, expand11EnumSchema } from '../models/expand11Enum.js';
-import { Field33Enum, field33EnumSchema } from '../models/field33Enum.js';
-import { Field34Enum, field34EnumSchema } from '../models/field34Enum.js';
-import { Field35Enum, field35EnumSchema } from '../models/field35Enum.js';
-import { Field36Enum, field36EnumSchema } from '../models/field36Enum.js';
+import { Expand10, expand10Schema } from '../models/expand10.js';
+import { Expand11, expand11Schema } from '../models/expand11.js';
+import { Field33, field33Schema } from '../models/field33.js';
+import { Field34, field34Schema } from '../models/field34.js';
+import { Field35, field35Schema } from '../models/field35.js';
+import { Field36, field36Schema } from '../models/field36.js';
 import { FilterBy, filterBySchema } from '../models/filterBy.js';
-import { Format1Enum, format1EnumSchema } from '../models/format1Enum.js';
+import { Format1, format1Schema } from '../models/format1.js';
 import { Order21, order21Schema } from '../models/order21.js';
-import { Page, pageSchema } from '../models/page.js';
-import {
-  RelationshipEnum,
-  relationshipEnumSchema,
-} from '../models/relationshipEnum.js';
+import { Page1, page1Schema } from '../models/page1.js';
+import { Relationship, relationshipSchema } from '../models/relationship.js';
 import {
   ResponseLocation,
   responseLocationSchema,
@@ -41,42 +38,42 @@ import {
 } from '../models/responseLocationSearchsCollection.js';
 import { array, optional, string, unknown } from '../schema.js';
 import { BaseController } from './baseController.js';
-import { Response401tokenError } from '../errors/response401tokenError.js';
+import { Response401TokenError } from '../errors/response401TokenError.js';
 
 export class LocationsController extends BaseController {
   /**
    * @param page         Use this field to specify paginate your results, by using page size and
-   *                                         number. You can use one of the following methods: >/endpoint?page={
-   *                                         "number": 1, "size": 50 } > >/endpoint?page[number]=1&page[size]=50 >
-   * @param keyword      You can use any value to search on specific fields of this endpoint
-   *                                         results. You can not specify the fields that are used.
-   * @param expand       Most endpoints in the API have a way to retrieve extra data related to
-   *                                         the current record being retrieved. For example, if the API request is for
-   *                                         the accountvaults endpoint, and the end user also needs to know which
-   *                                         contact the token belongs to, this data can be returned in the
-   *                                         accountvaults endpoint request.
+   *                                     number. You can use one of the following methods: >/endpoint?page={ "number":
+   *                                     1, "size": 50 } > >/endpoint?page[number]=1&page[size]=50 >
+   * @param keyword      You can use any value to search on specific fields of this endpoint results.
+   *                                     You can not specify the fields that are used.
+   * @param expand       Most endpoints in the API have a way to retrieve extra data related to the
+   *                                     current record being retrieved. For example, if the API request is for the
+   *                                     accountvaults endpoint, and the end user also needs to know which contact the
+   *                                     token belongs to, this data can be returned in the accountvaults endpoint
+   *                                     request.
    * @param relationship Used to filter the type of locations that will be returned
    * @return Response from the API call
    */
   async locationsSearch(
-    page?: Page,
+    page?: Page1,
     keyword?: string,
-    expand?: Expand10Enum[],
-    relationship?: RelationshipEnum,
+    expand?: Expand10[],
+    relationship?: Relationship,
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseLocationSearchsCollection>> {
     const req = this.createRequest('GET', '/v1/location-searches');
     const mapped = req.prepareArgs({
-      page: [page, optional(pageSchema)],
+      page: [page, optional(page1Schema)],
       keyword: [keyword, optional(string())],
-      expand: [expand, optional(array(expand10EnumSchema))],
-      relationship: [relationship, optional(relationshipEnumSchema)],
+      expand: [expand, optional(array(expand10Schema))],
+      relationship: [relationship, optional(relationshipSchema)],
     });
     req.query('page', mapped.page);
     req.query('keyword', mapped.keyword);
     req.query('expand', mapped.expand);
     req.query('relationship', mapped.relationship);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(
       responseLocationSearchsCollectionSchema,
@@ -85,60 +82,60 @@ export class LocationsController extends BaseController {
   }
 
   /**
-   * @param page       Use this field to specify paginate your results, by using page size and
-   *                                     number. You can use one of the following methods: >/endpoint?page={ "number":
-   *                                     1, "size": 50 } > >/endpoint?page[number]=1&page[size]=50 >
+   * @param page       Use this field to specify paginate your results, by using page size and number.
+   *                                   You can use one of the following methods: >/endpoint?page={ "number": 1, "size":
+   *                                   50 } > >/endpoint?page[number]=1&page[size]=50 >
    * @param order      Criteria used in query string parameters to order results.  Most fields from
-   *                                     the endpoint results can be used as a `key`.  Unsupported fields or operators
-   *                                     will return a `412`.  Must be encoded, or use syntax that does not require
-   *                                     encoding. >/endpoint?order[0][key]=created_ts&order[0][operator]=asc >
-   *                                     >/endpoint?order=[{ "key": "created_ts", "operator": "asc"}] > >/endpoint?
-   *                                     order=[{ "key": "balance", "operator": "desc"},{ "key": "created_ts",
-   *                                     "operator": "asc"}] >
-   * @param filterBy   Filter criteria that can be used in query string parameters.  Most fields
-   *                                     from the endpoint results can be used as a `key`.  Unsupported fields or
-   *                                     operators will return a `412`. Must be encoded, or use syntax that does not
-   *                                     require encoding. >?
-   *                                     filter_by[0][key]=first_name&filter_by[0][operator]==&filter_by[0][value]=Stev
-   *                                     e > >/endpoint?filter_by=[{ "key": "first_name", "operator": "=", "value":
-   *                                     "Fred" }] > >/endpoint?filter_by=[{ "key": "account_type", "operator": "=",
-   *                                     "value": "VISA" }] > >/endpoint?filter_by=[{ "key": "created_ts", "operator":
-   *                                     ">=", "value": "946702799" }, { "key": "created_ts", "operator": "<=", value:
-   *                                     "1695061891" }] > >/endpoint?filter_by=[{ "key": "last_name", "operator": "IN",
-   *                                     "value": "Williams,Brown,Allman" }] >
+   *                                   the endpoint results can be used as a `key`.  Unsupported fields or operators
+   *                                   will return a `412`.  Must be encoded, or use syntax that does not require
+   *                                   encoding. >/endpoint?order[0][key]=created_ts&order[0][operator]=asc >
+   *                                   >/endpoint?order=[{ "key": "created_ts", "operator": "asc"}] > >/endpoint?
+   *                                   order=[{ "key": "balance", "operator": "desc"},{ "key": "created_ts", "operator":
+   *                                   "asc"}] >
+   * @param filterBy   Filter criteria that can be used in query string parameters.  Most fields from
+   *                                   the endpoint results can be used as a `key`.  Unsupported fields or operators
+   *                                   will return a `412`. Must be encoded, or use syntax that does not require
+   *                                   encoding. >?
+   *                                   filter_by[0][key]=first_name&filter_by[0][operator]==&filter_by[0][value]=Steve
+   *                                   > >/endpoint?filter_by=[{ "key": "first_name", "operator": "=", "value": "Fred"
+   *                                   }] > >/endpoint?filter_by=[{ "key": "account_type", "operator": "=", "value":
+   *                                   "VISA" }] > >/endpoint?filter_by=[{ "key": "created_ts", "operator": ">=",
+   *                                   "value": "946702799" }, { "key": "created_ts", "operator": "<=", value:
+   *                                   "1695061891" }] > >/endpoint?filter_by=[{ "key": "last_name", "operator": "IN",
+   *                                   "value": "Williams,Brown,Allman" }] >
    * @param expand     Most endpoints in the API have a way to retrieve extra data related to the
-   *                                     current record being retrieved. For example, if the API request is for the
-   *                                     accountvaults endpoint, and the end user also needs to know which contact the
-   *                                     token belongs to, this data can be returned in the accountvaults endpoint
-   *                                     request.
+   *                                   current record being retrieved. For example, if the API request is for the
+   *                                   accountvaults endpoint, and the end user also needs to know which contact the
+   *                                   token belongs to, this data can be returned in the accountvaults endpoint
+   *                                   request.
    * @param format     Reporting format, valid values: csv, tsv
-   * @param typeahead  You can use any `field_name` from this endpoint results to order the list
-   *                                     using the value provided as filter for the same `field_name`. It will be
-   *                                     ordered using the following rules: 1) Exact match, 2) Starts with, 3) Contains.
-   *                                     >/endpoint?filter={ "field_name": "Value" }&_typeahead=field_name >
+   * @param typeahead  You can use any `field_name` from this endpoint results to order the list using
+   *                                   the value provided as filter for the same `field_name`. It will be ordered using
+   *                                   the following rules: 1) Exact match, 2) Starts with, 3) Contains. >/endpoint?
+   *                                   filter={ "field_name": "Value" }&_typeahead=field_name >
    * @param fields     You can use any `field_name` from this endpoint results to filter the list of
-   *                                     fields returned on the response.
+   *                                   fields returned on the response.
    * @return Response from the API call
    */
-  async listAllLocations(
-    page?: Page,
+  async listalllocations(
+    page?: Page1,
     order?: Order21[],
     filterBy?: FilterBy[],
-    expand?: Expand11Enum[],
-    format?: Format1Enum,
+    expand?: Expand11[],
+    format?: Format1,
     typeahead?: string,
-    fields?: Field33Enum[],
+    fields?: Field33[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseLocationsCollection>> {
     const req = this.createRequest('GET', '/v1/locations');
     const mapped = req.prepareArgs({
-      page: [page, optional(pageSchema)],
+      page: [page, optional(page1Schema)],
       order: [order, optional(array(order21Schema))],
       filterBy: [filterBy, optional(array(filterBySchema))],
-      expand: [expand, optional(array(expand11EnumSchema))],
-      format: [format, optional(format1EnumSchema)],
+      expand: [expand, optional(array(expand11Schema))],
+      format: [format, optional(format1Schema)],
       typeahead: [typeahead, optional(string())],
-      fields: [fields, optional(array(field33EnumSchema))],
+      fields: [fields, optional(array(field33Schema))],
     });
     req.query('page', mapped.page);
     req.query('order', mapped.order);
@@ -147,52 +144,50 @@ export class LocationsController extends BaseController {
     req.query('_format', mapped.format);
     req.query('_typeahead', mapped.typeahead);
     req.query('fields', mapped.fields);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseLocationsCollectionSchema, requestOptions);
   }
 
   /**
-   * @param page                        Use this field to specify paginate your results, by using
-   *                                                      page size and number. You can use one of the following
-   *                                                      methods: >/endpoint?page={ "number": 1, "size": 50 } >
-   *                                                      >/endpoint?page[number]=1&page[size]=50 >
+   * @param page                        Use this field to specify paginate your results, by using page
+   *                                                    size and number. You can use one of the following methods:
+   *                                                    >/endpoint?page={ "number": 1, "size": 50 } > >/endpoint?
+   *                                                    page[number]=1&page[size]=50 >
    * @param order                       Criteria used in query string parameters to order results.
-   *                                                      Most fields from the endpoint results can be used as a `key`.
-   *                                                      Unsupported fields or operators will return a `412`.  Must
-   *                                                      be encoded, or use syntax that does not require encoding.
-   *                                                      >/endpoint?order[0][key]=created_ts&order[0][operator]=asc >
-   *                                                      >/endpoint?order=[{ "key": "created_ts", "operator": "asc"}]
-   *                                                      > >/endpoint?order=[{ "key": "balance", "operator": "desc"},{
-   *                                                      "key": "created_ts", "operator": "asc"}] >
+   *                                                    Most fields from the endpoint results can be used as a `key`.
+   *                                                    Unsupported fields or operators will return a `412`.  Must be
+   *                                                    encoded, or use syntax that does not require encoding.
+   *                                                    >/endpoint?order[0][key]=created_ts&order[0][operator]=asc >
+   *                                                    >/endpoint?order=[{ "key": "created_ts", "operator": "asc"}] >
+   *                                                    >/endpoint?order=[{ "key": "balance", "operator": "desc"},{
+   *                                                    "key": "created_ts", "operator": "asc"}] >
    * @param filterBy                    Filter criteria that can be used in query string parameters.
-   *                                                      Most fields from the endpoint results can be used as a `key`.
-   *                                                      Unsupported fields or operators will return a `412`. Must
-   *                                                      be encoded, or use syntax that does not require encoding. >?
-   *                                                      filter_by[0][key]=first_name&filter_by[0][operator]==&filter_
-   *                                                      by[0][value]=Steve > >/endpoint?filter_by=[{ "key":
-   *                                                      "first_name", "operator": "=", "value": "Fred" }] >
-   *                                                      >/endpoint?filter_by=[{ "key": "account_type", "operator":
-   *                                                      "=", "value": "VISA" }] > >/endpoint?filter_by=[{ "key":
-   *                                                      "created_ts", "operator": ">=", "value": "946702799" }, {
-   *                                                      "key": "created_ts", "operator": "<=", value: "1695061891" }]
-   *                                                      > >/endpoint?filter_by=[{ "key": "last_name", "operator":
-   *                                                      "IN", "value": "Williams,Brown,Allman" }] >
+   *                                                    Most fields from the endpoint results can be used as a `key`.
+   *                                                    Unsupported fields or operators will return a `412`. Must be
+   *                                                    encoded, or use syntax that does not require encoding. >?
+   *                                                    filter_by[0][key]=first_name&filter_by[0][operator]==&filter_by
+   *                                                    [0][value]=Steve > >/endpoint?filter_by=[{ "key": "first_name",
+   *                                                    "operator": "=", "value": "Fred" }] > >/endpoint?filter_by=[{
+   *                                                    "key": "account_type", "operator": "=", "value": "VISA" }] >
+   *                                                    >/endpoint?filter_by=[{ "key": "created_ts", "operator": ">=",
+   *                                                    "value": "946702799" }, { "key": "created_ts", "operator": "<=",
+   *                                                    value: "1695061891" }] > >/endpoint?filter_by=[{ "key":
+   *                                                    "last_name", "operator": "IN", "value": "Williams,Brown,Allman"
+   *                                                    }] >
    * @param expand                      Most endpoints in the API have a way to retrieve extra data
-   *                                                      related to the current record being retrieved. For example,
-   *                                                      if the API request is for the accountvaults endpoint, and the
-   *                                                      end user also needs to know which contact the token belongs
-   *                                                      to, this data can be returned in the accountvaults endpoint
-   *                                                      request.
+   *                                                    related to the current record being retrieved. For example, if
+   *                                                    the API request is for the accountvaults endpoint, and the end
+   *                                                    user also needs to know which contact the token belongs to,
+   *                                                    this data can be returned in the accountvaults endpoint request.
    * @param format                      Reporting format, valid values: csv, tsv
    * @param typeahead                   You can use any `field_name` from this endpoint results to
-   *                                                      order the list using the value provided as filter for the
-   *                                                      same `field_name`. It will be ordered using the following
-   *                                                      rules: 1) Exact match, 2) Starts with, 3) Contains.
-   *                                                      >/endpoint?filter={ "field_name": "Value"
-   *                                                      }&_typeahead=field_name >
+   *                                                    order the list using the value provided as filter for the same
+   *                                                    `field_name`. It will be ordered using the following rules: 1)
+   *                                                    Exact match, 2) Starts with, 3) Contains. >/endpoint?filter={
+   *                                                    "field_name": "Value" }&_typeahead=field_name >
    * @param fields                      You can use any `field_name` from this endpoint results to
-   *                                                      filter the list of fields returned on the response.
+   *                                                    filter the list of fields returned on the response.
    * @param productTransactionActive    Product Transaction Active
    * @param productFileActive           Product File Active
    * @param productInvoiceActive        Product Invoice Active
@@ -201,13 +196,13 @@ export class LocationsController extends BaseController {
    * @return Response from the API call
    */
   async locationsDetail(
-    page?: Page,
+    page?: Page1,
     order?: Order21[],
     filterBy?: FilterBy[],
-    expand?: Expand11Enum[],
-    format?: Format1Enum,
+    expand?: Expand11[],
+    format?: Format1,
     typeahead?: string,
-    fields?: Field34Enum[],
+    fields?: Field34[],
     productTransactionActive?: unknown,
     productFileActive?: unknown,
     productInvoiceActive?: unknown,
@@ -217,13 +212,13 @@ export class LocationsController extends BaseController {
   ): Promise<ApiResponse<ResponseLocationInfosCollection>> {
     const req = this.createRequest('GET', '/v1/locations/info');
     const mapped = req.prepareArgs({
-      page: [page, optional(pageSchema)],
+      page: [page, optional(page1Schema)],
       order: [order, optional(array(order21Schema))],
       filterBy: [filterBy, optional(array(filterBySchema))],
-      expand: [expand, optional(array(expand11EnumSchema))],
-      format: [format, optional(format1EnumSchema)],
+      expand: [expand, optional(array(expand11Schema))],
+      format: [format, optional(format1Schema)],
       typeahead: [typeahead, optional(string())],
-      fields: [fields, optional(array(field34EnumSchema))],
+      fields: [fields, optional(array(field34Schema))],
       productTransactionActive: [productTransactionActive, optional(unknown())],
       productFileActive: [productFileActive, optional(unknown())],
       productInvoiceActive: [productInvoiceActive, optional(unknown())],
@@ -245,7 +240,7 @@ export class LocationsController extends BaseController {
     req.query('product_invoice_active', mapped.productInvoiceActive);
     req.query('product_recurring_active', mapped.productRecurringActive);
     req.query('product_accountvault_active', mapped.productAccountvaultActive);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(
       responseLocationInfosCollectionSchema,
@@ -256,30 +251,29 @@ export class LocationsController extends BaseController {
   /**
    * @param locationId  Location ID
    * @param expand      Most endpoints in the API have a way to retrieve extra data related to the
-   *                                      current record being retrieved. For example, if the API request is for the
-   *                                      accountvaults endpoint, and the end user also needs to know which contact the
-   *                                      token belongs to, this data can be returned in the accountvaults endpoint
-   *                                      request.
-   * @param fields      You can use any `field_name` from this endpoint results to filter the list
-   *                                      of fields returned on the response.
+   *                                  current record being retrieved. For example, if the API request is for the
+   *                                  accountvaults endpoint, and the end user also needs to know which contact the
+   *                                  token belongs to, this data can be returned in the accountvaults endpoint request.
+   * @param fields      You can use any `field_name` from this endpoint results to filter the list of
+   *                                  fields returned on the response.
    * @return Response from the API call
    */
-  async viewSingleLocationRecord(
+  async viewsinglelocationrecord(
     locationId: string,
-    expand?: Expand11Enum[],
-    fields?: Field35Enum[],
+    expand?: Expand11[],
+    fields?: Field35[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseLocation>> {
     const req = this.createRequest('GET');
     const mapped = req.prepareArgs({
       locationId: [locationId, string()],
-      expand: [expand, optional(array(expand11EnumSchema))],
-      fields: [fields, optional(array(field35EnumSchema))],
+      expand: [expand, optional(array(expand11Schema))],
+      fields: [fields, optional(array(field35Schema))],
     });
     req.query('expand', mapped.expand);
     req.query('fields', mapped.fields);
     req.appendTemplatePath`/v1/locations/${mapped.locationId}`;
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseLocationSchema, requestOptions);
   }
@@ -287,13 +281,12 @@ export class LocationsController extends BaseController {
   /**
    * @param locationId                  Location ID
    * @param expand                      Most endpoints in the API have a way to retrieve extra data
-   *                                                      related to the current record being retrieved. For example,
-   *                                                      if the API request is for the accountvaults endpoint, and the
-   *                                                      end user also needs to know which contact the token belongs
-   *                                                      to, this data can be returned in the accountvaults endpoint
-   *                                                      request.
+   *                                                  related to the current record being retrieved. For example, if
+   *                                                  the API request is for the accountvaults endpoint, and the end
+   *                                                  user also needs to know which contact the token belongs to, this
+   *                                                  data can be returned in the accountvaults endpoint request.
    * @param fields                      You can use any `field_name` from this endpoint results to
-   *                                                      filter the list of fields returned on the response.
+   *                                                  filter the list of fields returned on the response.
    * @param productTransactionActive    Product Transaction Active
    * @param productFileActive           Product File Active
    * @param productInvoiceActive        Product Invoice Active
@@ -303,8 +296,8 @@ export class LocationsController extends BaseController {
    */
   async locationDetail(
     locationId: string,
-    expand?: Expand11Enum[],
-    fields?: Field36Enum[],
+    expand?: Expand11[],
+    fields?: Field36[],
     productTransactionActive?: unknown,
     productFileActive?: unknown,
     productInvoiceActive?: unknown,
@@ -315,8 +308,8 @@ export class LocationsController extends BaseController {
     const req = this.createRequest('GET');
     const mapped = req.prepareArgs({
       locationId: [locationId, string()],
-      expand: [expand, optional(array(expand11EnumSchema))],
-      fields: [fields, optional(array(field36EnumSchema))],
+      expand: [expand, optional(array(expand11Schema))],
+      fields: [fields, optional(array(field36Schema))],
       productTransactionActive: [productTransactionActive, optional(unknown())],
       productFileActive: [productFileActive, optional(unknown())],
       productInvoiceActive: [productInvoiceActive, optional(unknown())],
@@ -334,7 +327,7 @@ export class LocationsController extends BaseController {
     req.query('product_recurring_active', mapped.productRecurringActive);
     req.query('product_accountvault_active', mapped.productAccountvaultActive);
     req.appendTemplatePath`/v1/locations/${mapped.locationId}/info`;
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseLocationInfoSchema, requestOptions);
   }

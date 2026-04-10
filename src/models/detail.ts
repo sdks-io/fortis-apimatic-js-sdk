@@ -6,11 +6,12 @@
 
 import {
   array,
-  expandoObject,
   lazy,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 import { Context, contextSchema } from './context.js';
 
@@ -19,14 +20,18 @@ export interface Detail {
   path?: string[];
   type?: string;
   context?: Context;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
 export const detailSchema: Schema<Detail> = lazy(() =>
-  expandoObject({
-    message: ['message', optional(string())],
-    path: ['path', optional(array(string()))],
-    type: ['type', optional(string())],
-    context: ['context', optional(contextSchema)],
-  })
+  typedExpandoObject(
+    {
+      message: ['message', optional(string())],
+      path: ['path', optional(array(string()))],
+      type: ['type', optional(string())],
+      context: ['context', optional(contextSchema)],
+    },
+    'additionalProperties',
+    optional(unknown())
+  )
 );

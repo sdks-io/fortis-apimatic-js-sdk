@@ -5,12 +5,12 @@
  */
 
 import { ApiResponse, RequestOptions } from '../core.js';
-import { Expand5Enum, expand5EnumSchema } from '../models/expand5Enum.js';
-import { Field30Enum, field30EnumSchema } from '../models/field30Enum.js';
+import { Expand5, expand5Schema } from '../models/expand5.js';
+import { Field30, field30Schema } from '../models/field30.js';
 import { FilterBy, filterBySchema } from '../models/filterBy.js';
-import { Format1Enum, format1EnumSchema } from '../models/format1Enum.js';
+import { Format1, format1Schema } from '../models/format1.js';
 import { Order21, order21Schema } from '../models/order21.js';
-import { Page, pageSchema } from '../models/page.js';
+import { Page1, page1Schema } from '../models/page1.js';
 import {
   ResponseDeclinedRecurringTransaction,
   responseDeclinedRecurringTransactionSchema,
@@ -33,23 +33,23 @@ import {
 } from '../models/v1DeclinedRecurringTransactionPaymentsRequest.js';
 import { array, optional, string } from '../schema.js';
 import { BaseController } from './baseController.js';
-import { Response401tokenError } from '../errors/response401tokenError.js';
+import { Response401TokenError } from '../errors/response401TokenError.js';
 import { Response412Error } from '../errors/response412Error.js';
 
 export class DeclinedRecurringTransactionsController extends BaseController {
   /**
    * @param declinedRecurringTransactionId    Id
-   * @param expand                            Most endpoints in the API have a way to retrieve extra
-   *                                                           data related to the current record being retrieved. For
-   *                                                           example, if the API request is for the accountvaults
-   *                                                           endpoint, and the end user also needs to know which
-   *                                                           contact the token belongs to, this data can be returned
-   *                                                           in the accountvaults endpoint request.
+   * @param expand                            Most endpoints in the API have a way to retrieve extra data
+   *                                                       related to the current record being retrieved. For example,
+   *                                                       if the API request is for the accountvaults endpoint, and
+   *                                                       the end user also needs to know which contact the token
+   *                                                       belongs to, this data can be returned in the accountvaults
+   *                                                       endpoint request.
    * @return Response from the API call
    */
-  async getOneDeclinedRecurringTransaction(
+  async getoneDeclinedRecurringTransaction(
     declinedRecurringTransactionId: string,
-    expand?: Expand5Enum[],
+    expand?: Expand5[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseDeclinedRecurringTransaction>> {
     const req = this.createRequest('GET');
@@ -58,11 +58,11 @@ export class DeclinedRecurringTransactionsController extends BaseController {
         declinedRecurringTransactionId,
         string(),
       ],
-      expand: [expand, optional(array(expand5EnumSchema))],
+      expand: [expand, optional(array(expand5Schema))],
     });
     req.query('expand', mapped.expand);
     req.appendTemplatePath`/v1/declined-recurring-transactions/${mapped.declinedRecurringTransactionId}`;
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(
       responseDeclinedRecurringTransactionSchema,
@@ -72,48 +72,48 @@ export class DeclinedRecurringTransactionsController extends BaseController {
 
   /**
    * @param page       Use this field to specify paginate your results, by using page size and number.
-   *                                    You can use one of the following methods: >/endpoint?page={ "number": 1,
-   *                                    "size": 50 } > >/endpoint?page[number]=1&page[size]=50 >
+   *                                   You can use one of the following methods: >/endpoint?page={ "number": 1, "size":
+   *                                   50 } > >/endpoint?page[number]=1&page[size]=50 >
    * @param order      Criteria used in query string parameters to order results.  Most fields from
-   *                                    the endpoint results can be used as a `key`.  Unsupported fields or operators
-   *                                    will return a `412`.  Must be encoded, or use syntax that does not require
-   *                                    encoding. >/endpoint?order[0][key]=created_ts&order[0][operator]=asc >
-   *                                    >/endpoint?order=[{ "key": "created_ts", "operator": "asc"}] > >/endpoint?
-   *                                    order=[{ "key": "balance", "operator": "desc"},{ "key": "created_ts",
-   *                                    "operator": "asc"}] >
+   *                                   the endpoint results can be used as a `key`.  Unsupported fields or operators
+   *                                   will return a `412`.  Must be encoded, or use syntax that does not require
+   *                                   encoding. >/endpoint?order[0][key]=created_ts&order[0][operator]=asc >
+   *                                   >/endpoint?order=[{ "key": "created_ts", "operator": "asc"}] > >/endpoint?
+   *                                   order=[{ "key": "balance", "operator": "desc"},{ "key": "created_ts", "operator":
+   *                                   "asc"}] >
    * @param filterBy   Filter criteria that can be used in query string parameters.  Most fields from
-   *                                    the endpoint results can be used as a `key`.  Unsupported fields or operators
-   *                                    will return a `412`. Must be encoded, or use syntax that does not require
-   *                                    encoding. >?
-   *                                    filter_by[0][key]=first_name&filter_by[0][operator]==&filter_by[0][value]=Steve
-   *                                    > >/endpoint?filter_by=[{ "key": "first_name", "operator": "=", "value": "Fred"
-   *                                    }] > >/endpoint?filter_by=[{ "key": "account_type", "operator": "=", "value":
-   *                                    "VISA" }] > >/endpoint?filter_by=[{ "key": "created_ts", "operator": ">=",
-   *                                    "value": "946702799" }, { "key": "created_ts", "operator": "<=", value:
-   *                                    "1695061891" }] > >/endpoint?filter_by=[{ "key": "last_name", "operator": "IN",
-   *                                    "value": "Williams,Brown,Allman" }] >
+   *                                   the endpoint results can be used as a `key`.  Unsupported fields or operators
+   *                                   will return a `412`. Must be encoded, or use syntax that does not require
+   *                                   encoding. >?
+   *                                   filter_by[0][key]=first_name&filter_by[0][operator]==&filter_by[0][value]=Steve
+   *                                   > >/endpoint?filter_by=[{ "key": "first_name", "operator": "=", "value": "Fred"
+   *                                   }] > >/endpoint?filter_by=[{ "key": "account_type", "operator": "=", "value":
+   *                                   "VISA" }] > >/endpoint?filter_by=[{ "key": "created_ts", "operator": ">=",
+   *                                   "value": "946702799" }, { "key": "created_ts", "operator": "<=", value:
+   *                                   "1695061891" }] > >/endpoint?filter_by=[{ "key": "last_name", "operator": "IN",
+   *                                   "value": "Williams,Brown,Allman" }] >
    * @param expand     Most endpoints in the API have a way to retrieve extra data related to the
-   *                                    current record being retrieved. For example, if the API request is for the
-   *                                    accountvaults endpoint, and the end user also needs to know which contact the
-   *                                    token belongs to, this data can be returned in the accountvaults endpoint
-   *                                    request.
+   *                                   current record being retrieved. For example, if the API request is for the
+   *                                   accountvaults endpoint, and the end user also needs to know which contact the
+   *                                   token belongs to, this data can be returned in the accountvaults endpoint
+   *                                   request.
    * @param format     Reporting format, valid values: csv, tsv
-   * @param typeahead  You can use any `field_name` from this endpoint results to order the list
-   *                                    using the value provided as filter for the same `field_name`. It will be
-   *                                    ordered using the following rules: 1) Exact match, 2) Starts with, 3) Contains.
-   *                                    >/endpoint?filter={ "field_name": "Value" }&_typeahead=field_name >
+   * @param typeahead  You can use any `field_name` from this endpoint results to order the list using
+   *                                   the value provided as filter for the same `field_name`. It will be ordered using
+   *                                   the following rules: 1) Exact match, 2) Starts with, 3) Contains. >/endpoint?
+   *                                   filter={ "field_name": "Value" }&_typeahead=field_name >
    * @param fields     You can use any `field_name` from this endpoint results to filter the list of
-   *                                    fields returned on the response.
+   *                                   fields returned on the response.
    * @return Response from the API call
    */
-  async listAllDeclinedRecurringTransactions(
-    page?: Page,
+  async listallDeclinedRecurringTransactions(
+    page?: Page1,
     order?: Order21[],
     filterBy?: FilterBy[],
-    expand?: Expand5Enum[],
-    format?: Format1Enum,
+    expand?: Expand5[],
+    format?: Format1,
     typeahead?: string,
-    fields?: Field30Enum[],
+    fields?: Field30[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseDeclinedRecurringTransactionsCollection>> {
     const req = this.createRequest(
@@ -121,13 +121,13 @@ export class DeclinedRecurringTransactionsController extends BaseController {
       '/v1/declined-recurring-transactions'
     );
     const mapped = req.prepareArgs({
-      page: [page, optional(pageSchema)],
+      page: [page, optional(page1Schema)],
       order: [order, optional(array(order21Schema))],
       filterBy: [filterBy, optional(array(filterBySchema))],
-      expand: [expand, optional(array(expand5EnumSchema))],
-      format: [format, optional(format1EnumSchema)],
+      expand: [expand, optional(array(expand5Schema))],
+      format: [format, optional(format1Schema)],
       typeahead: [typeahead, optional(string())],
-      fields: [fields, optional(array(field30EnumSchema))],
+      fields: [fields, optional(array(field30Schema))],
     });
     req.query('page', mapped.page);
     req.query('order', mapped.order);
@@ -136,7 +136,7 @@ export class DeclinedRecurringTransactionsController extends BaseController {
     req.query('_format', mapped.format);
     req.query('_typeahead', mapped.typeahead);
     req.query('fields', mapped.fields);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(
       responseDeclinedRecurringTransactionsCollectionSchema,
@@ -148,7 +148,7 @@ export class DeclinedRecurringTransactionsController extends BaseController {
    * @param body
    * @return Response from the API call
    */
-  async createAPayment(
+  async createapayment(
     body: V1DeclinedRecurringTransactionPaymentsRequest,
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseDeclinedRecurringTransactionPayment>> {
@@ -161,7 +161,7 @@ export class DeclinedRecurringTransactionsController extends BaseController {
     });
     req.header('Content-Type', 'application/json');
     req.json(mapped.body);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(
@@ -172,17 +172,17 @@ export class DeclinedRecurringTransactionsController extends BaseController {
 
   /**
    * @param declinedRecurringTransactionId    Id
-   * @param expand                            Most endpoints in the API have a way to retrieve extra
-   *                                                           data related to the current record being retrieved. For
-   *                                                           example, if the API request is for the accountvaults
-   *                                                           endpoint, and the end user also needs to know which
-   *                                                           contact the token belongs to, this data can be returned
-   *                                                           in the accountvaults endpoint request.
+   * @param expand                            Most endpoints in the API have a way to retrieve extra data
+   *                                                       related to the current record being retrieved. For example,
+   *                                                       if the API request is for the accountvaults endpoint, and
+   *                                                       the end user also needs to know which contact the token
+   *                                                       belongs to, this data can be returned in the accountvaults
+   *                                                       endpoint request.
    * @return Response from the API call
    */
-  async rerunTheTransaction(
+  async rerunthetransaction(
     declinedRecurringTransactionId: string,
-    expand?: Expand5Enum[],
+    expand?: Expand5[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseDeclinedRecurringTransaction>> {
     const req = this.createRequest('POST');
@@ -191,11 +191,11 @@ export class DeclinedRecurringTransactionsController extends BaseController {
         declinedRecurringTransactionId,
         string(),
       ],
-      expand: [expand, optional(array(expand5EnumSchema))],
+      expand: [expand, optional(array(expand5Schema))],
     });
     req.query('expand', mapped.expand);
     req.appendTemplatePath`/v1/declined-recurring-transactions/${mapped.declinedRecurringTransactionId}/rerun`;
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(
       responseDeclinedRecurringTransactionSchema,
@@ -207,7 +207,7 @@ export class DeclinedRecurringTransactionsController extends BaseController {
    * @param declinedRecurringTransactionId    Id
    * @return Response from the API call
    */
-  async resendTheTransaction(
+  async resendthetransaction(
     declinedRecurringTransactionId: string,
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseDeclinedRecurringTransactionResend>> {
@@ -219,7 +219,7 @@ export class DeclinedRecurringTransactionsController extends BaseController {
       ],
     });
     req.appendTemplatePath`/v1/declined-recurring-transactions/${mapped.declinedRecurringTransactionId}/resend`;
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(
       responseDeclinedRecurringTransactionResendSchema,

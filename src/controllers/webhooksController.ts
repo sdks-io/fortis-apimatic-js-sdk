@@ -5,7 +5,7 @@
  */
 
 import { ApiResponse, RequestOptions } from '../core.js';
-import { Expand123Enum, expand123EnumSchema } from '../models/expand123Enum.js';
+import { Expand123, expand123Schema } from '../models/expand123.js';
 import {
   ResponseWebhook,
   responseWebhookSchema,
@@ -36,7 +36,7 @@ import {
 } from '../models/v1WebhooksTransactionRequest1.js';
 import { array, optional, string } from '../schema.js';
 import { BaseController } from './baseController.js';
-import { Response401tokenError } from '../errors/response401tokenError.js';
+import { Response401TokenError } from '../errors/response401TokenError.js';
 import { Response412Error } from '../errors/response412Error.js';
 
 export class WebhooksController extends BaseController {
@@ -50,20 +50,20 @@ export class WebhooksController extends BaseController {
    *                                                      request.
    * @return Response from the API call
    */
-  async createANewTransactionBatchPostbackConfig(
+  async createanewtransactionbatchpostbackconfig(
     body: V1WebhooksBatchRequest,
-    expand?: Expand123Enum[],
+    expand?: Expand123[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseWebhook>> {
     const req = this.createRequest('POST', '/v1/webhooks/batch');
     const mapped = req.prepareArgs({
       body: [body, v1WebhooksBatchRequestSchema],
-      expand: [expand, optional(array(expand123EnumSchema))],
+      expand: [expand, optional(array(expand123Schema))],
     });
     req.header('Content-Type', 'application/json');
     req.query('expand', mapped.expand);
     req.json(mapped.body);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseWebhookSchema, requestOptions);
@@ -79,20 +79,20 @@ export class WebhooksController extends BaseController {
    *                                                        accountvaults endpoint request.
    * @return Response from the API call
    */
-  async createANewContactPostbackConfig(
+  async createanewcontactpostbackconfig(
     body: V1WebhooksContactRequest,
-    expand?: Expand123Enum[],
+    expand?: Expand123[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseWebhook>> {
     const req = this.createRequest('POST', '/v1/webhooks/contact');
     const mapped = req.prepareArgs({
       body: [body, v1WebhooksContactRequestSchema],
-      expand: [expand, optional(array(expand123EnumSchema))],
+      expand: [expand, optional(array(expand123Schema))],
     });
     req.header('Content-Type', 'application/json');
     req.query('expand', mapped.expand);
     req.json(mapped.body);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseWebhookSchema, requestOptions);
@@ -108,20 +108,20 @@ export class WebhooksController extends BaseController {
    *                                                            in the accountvaults endpoint request.
    * @return Response from the API call
    */
-  async createANewTransactionPostbackConfig(
+  async createanewtransactionpostbackconfig(
     body: V1WebhooksTransactionRequest,
-    expand?: Expand123Enum[],
+    expand?: Expand123[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseWebhook>> {
     const req = this.createRequest('POST', '/v1/webhooks/transaction');
     const mapped = req.prepareArgs({
       body: [body, v1WebhooksTransactionRequestSchema],
-      expand: [expand, optional(array(expand123EnumSchema))],
+      expand: [expand, optional(array(expand123Schema))],
     });
     req.header('Content-Type', 'application/json');
     req.query('expand', mapped.expand);
     req.json(mapped.body);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseWebhookSchema, requestOptions);
@@ -131,14 +131,14 @@ export class WebhooksController extends BaseController {
    * @param webhookId  Postback Config ID
    * @return Response from the API call
    */
-  async deleteAPostbackConfig(
+  async deleteapostbackconfig(
     webhookId: string,
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseWebhook>> {
     const req = this.createRequest('DELETE');
     const mapped = req.prepareArgs({ webhookId: [webhookId, string()] });
     req.appendTemplatePath`/v1/webhooks/${mapped.webhookId}`;
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseWebhookSchema, requestOptions);
   }
@@ -154,23 +154,23 @@ export class WebhooksController extends BaseController {
    *                                                       endpoint request.
    * @return Response from the API call
    */
-  async updateTransactionBatchPostbackConfig(
+  async updatetransactionbatchpostbackconfig(
     webhookId: string,
     body: V1WebhooksBatchRequest1,
-    expand?: Expand123Enum[],
+    expand?: Expand123[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseWebhook>> {
     const req = this.createRequest('PATCH');
     const mapped = req.prepareArgs({
       webhookId: [webhookId, string()],
       body: [body, v1WebhooksBatchRequest1Schema],
-      expand: [expand, optional(array(expand123EnumSchema))],
+      expand: [expand, optional(array(expand123Schema))],
     });
     req.header('Content-Type', 'application/json');
     req.query('expand', mapped.expand);
     req.json(mapped.body);
     req.appendTemplatePath`/v1/webhooks/${mapped.webhookId}/batch`;
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseWebhookSchema, requestOptions);
@@ -187,23 +187,23 @@ export class WebhooksController extends BaseController {
    *                                                         the accountvaults endpoint request.
    * @return Response from the API call
    */
-  async updateContactPostbackConfig(
+  async updatecontactpostbackconfig(
     webhookId: string,
     body: V1WebhooksContactRequest1,
-    expand?: Expand123Enum[],
+    expand?: Expand123[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseWebhook>> {
     const req = this.createRequest('PATCH');
     const mapped = req.prepareArgs({
       webhookId: [webhookId, string()],
       body: [body, v1WebhooksContactRequest1Schema],
-      expand: [expand, optional(array(expand123EnumSchema))],
+      expand: [expand, optional(array(expand123Schema))],
     });
     req.header('Content-Type', 'application/json');
     req.query('expand', mapped.expand);
     req.json(mapped.body);
     req.appendTemplatePath`/v1/webhooks/${mapped.webhookId}/contact`;
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseWebhookSchema, requestOptions);
@@ -220,23 +220,23 @@ export class WebhooksController extends BaseController {
    *                                                             be returned in the accountvaults endpoint request.
    * @return Response from the API call
    */
-  async updateTransactionPostbackConfig(
+  async updatetransactionpostbackconfig(
     webhookId: string,
     body: V1WebhooksTransactionRequest1,
-    expand?: Expand123Enum[],
+    expand?: Expand123[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseWebhook>> {
     const req = this.createRequest('PATCH');
     const mapped = req.prepareArgs({
       webhookId: [webhookId, string()],
       body: [body, v1WebhooksTransactionRequest1Schema],
-      expand: [expand, optional(array(expand123EnumSchema))],
+      expand: [expand, optional(array(expand123Schema))],
     });
     req.header('Content-Type', 'application/json');
     req.query('expand', mapped.expand);
     req.json(mapped.body);
     req.appendTemplatePath`/v1/webhooks/${mapped.webhookId}/transaction`;
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseWebhookSchema, requestOptions);

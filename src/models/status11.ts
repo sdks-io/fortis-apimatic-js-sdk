@@ -5,12 +5,13 @@
  */
 
 import {
-  expandoObject,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 
 /** Status Information on `expand` */
@@ -19,10 +20,14 @@ export interface Status11 {
   id?: number | null;
   /** Title */
   title?: string;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const status11Schema: Schema<Status11> = expandoObject({
-  id: ['id', optional(nullable(number()))],
-  title: ['title', optional(string())],
-});
+export const status11Schema: Schema<Status11> = typedExpandoObject(
+  {
+    id: ['id', optional(nullable(number()))],
+    title: ['title', optional(string())],
+  },
+  'additionalProperties',
+  optional(unknown())
+);

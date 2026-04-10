@@ -5,11 +5,12 @@
  */
 
 import {
-  expandoObject,
   nullable,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 
 /** The Contact. */
@@ -22,12 +23,16 @@ export interface Contact {
   email?: string | null;
   /** Contact's phone. */
   phoneNumber?: string;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const contactSchema: Schema<Contact> = expandoObject({
-  firstName: ['first_name', optional(nullable(string()))],
-  lastName: ['last_name', optional(nullable(string()))],
-  email: ['email', optional(nullable(string()))],
-  phoneNumber: ['phone_number', optional(string())],
-});
+export const contactSchema: Schema<Contact> = typedExpandoObject(
+  {
+    firstName: ['first_name', optional(nullable(string()))],
+    lastName: ['last_name', optional(nullable(string()))],
+    email: ['email', optional(nullable(string()))],
+    phoneNumber: ['phone_number', optional(string())],
+  },
+  'additionalProperties',
+  optional(unknown())
+);

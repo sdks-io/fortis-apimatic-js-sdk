@@ -11,49 +11,49 @@ const transactionsCreditCardController = new TransactionsCreditCardController(cl
 ## Methods
 
 * [CC Auth Only](../../doc/controllers/transactions-credit-card.md#cc-auth-only)
-* [CC Auth Only - Previous Transaction](../../doc/controllers/transactions-credit-card.md#cc-auth-only---previous-transaction)
-* [CC Auth Only - Swiped](../../doc/controllers/transactions-credit-card.md#cc-auth-only---swiped)
-* [CC Auth Only - Tap to Pay](../../doc/controllers/transactions-credit-card.md#cc-auth-only---tap-to-pay)
-* [CC Auth Only - Terminal](../../doc/controllers/transactions-credit-card.md#cc-auth-only---terminal)
-* [CC Auth Only - Ticket](../../doc/controllers/transactions-credit-card.md#cc-auth-only---ticket)
-* [CC Auth Only - Tokenized](../../doc/controllers/transactions-credit-card.md#cc-auth-only---tokenized)
-* [CC Auth Only - Wallet](../../doc/controllers/transactions-credit-card.md#cc-auth-only---wallet)
-* [CC AVS](../../doc/controllers/transactions-credit-card.md#cc-avs)
-* [CC AVS - Previous Transaction](../../doc/controllers/transactions-credit-card.md#cc-avs---previous-transaction)
-* [CC AVS - Swiped](../../doc/controllers/transactions-credit-card.md#cc-avs---swiped)
-* [CC AVS - Terminal](../../doc/controllers/transactions-credit-card.md#cc-avs---terminal)
-* [CC AVS - Ticket](../../doc/controllers/transactions-credit-card.md#cc-avs---ticket)
-* [CC AVS - Tokenized](../../doc/controllers/transactions-credit-card.md#cc-avs---tokenized)
-* [CC AVS - Wallet](../../doc/controllers/transactions-credit-card.md#cc-avs---wallet)
+* [CC Auth Only-Previous Transaction](../../doc/controllers/transactions-credit-card.md#cc-auth-only-previous-transaction)
+* [CC Auth Only-Swiped](../../doc/controllers/transactions-credit-card.md#cc-auth-only-swiped)
+* [CC Auth Only-Tap to Pay](../../doc/controllers/transactions-credit-card.md#cc-auth-only-tap-to-pay)
+* [CC Auth Only-Terminal](../../doc/controllers/transactions-credit-card.md#cc-auth-only-terminal)
+* [CC Auth Only-Ticket](../../doc/controllers/transactions-credit-card.md#cc-auth-only-ticket)
+* [CC Auth Only-Tokenized](../../doc/controllers/transactions-credit-card.md#cc-auth-only-tokenized)
+* [CC Auth Only-Wallet](../../doc/controllers/transactions-credit-card.md#cc-auth-only-wallet)
+* [CCAVS](../../doc/controllers/transactions-credit-card.md#ccavs)
+* [CCAVS-Previous Transaction](../../doc/controllers/transactions-credit-card.md#ccavs-previous-transaction)
+* [CCAVS-Swiped](../../doc/controllers/transactions-credit-card.md#ccavs-swiped)
+* [CCAVS-Terminal](../../doc/controllers/transactions-credit-card.md#ccavs-terminal)
+* [CCAVS-Ticket](../../doc/controllers/transactions-credit-card.md#ccavs-ticket)
+* [CCAVS-Tokenized](../../doc/controllers/transactions-credit-card.md#ccavs-tokenized)
+* [CCAVS-Wallet](../../doc/controllers/transactions-credit-card.md#ccavs-wallet)
 * [CC Balance Inquiry](../../doc/controllers/transactions-credit-card.md#cc-balance-inquiry)
-* [CC Balance Inquiry - Previous Transaction](../../doc/controllers/transactions-credit-card.md#cc-balance-inquiry---previous-transaction)
-* [CC Balance Inquiry - Swiped](../../doc/controllers/transactions-credit-card.md#cc-balance-inquiry---swiped)
-* [CC Balance Inquiry - Terminal](../../doc/controllers/transactions-credit-card.md#cc-balance-inquiry---terminal)
-* [CC Balance Inquiry - Ticket](../../doc/controllers/transactions-credit-card.md#cc-balance-inquiry---ticket)
-* [CC Balance Inquiry - Tokenized](../../doc/controllers/transactions-credit-card.md#cc-balance-inquiry---tokenized)
-* [CC Balance Inquiry - Wallet](../../doc/controllers/transactions-credit-card.md#cc-balance-inquiry---wallet)
+* [CC Balance Inquiry-Previous Transaction](../../doc/controllers/transactions-credit-card.md#cc-balance-inquiry-previous-transaction)
+* [CC Balance Inquiry-Swiped](../../doc/controllers/transactions-credit-card.md#cc-balance-inquiry-swiped)
+* [CC Balance Inquiry-Terminal](../../doc/controllers/transactions-credit-card.md#cc-balance-inquiry-terminal)
+* [CC Balance Inquiry-Ticket](../../doc/controllers/transactions-credit-card.md#cc-balance-inquiry-ticket)
+* [CC Balance Inquiry-Tokenized](../../doc/controllers/transactions-credit-card.md#cc-balance-inquiry-tokenized)
+* [CC Balance Inquiry-Wallet](../../doc/controllers/transactions-credit-card.md#cc-balance-inquiry-wallet)
 * [CC Force](../../doc/controllers/transactions-credit-card.md#cc-force)
-* [CC Force - Previous Transaction](../../doc/controllers/transactions-credit-card.md#cc-force---previous-transaction)
-* [CC Force - Swiped](../../doc/controllers/transactions-credit-card.md#cc-force---swiped)
-* [CC Force - Ticket](../../doc/controllers/transactions-credit-card.md#cc-force---ticket)
-* [CC Force - Tokenized](../../doc/controllers/transactions-credit-card.md#cc-force---tokenized)
-* [CC Force - Wallet](../../doc/controllers/transactions-credit-card.md#cc-force---wallet)
+* [CC Force-Previous Transaction](../../doc/controllers/transactions-credit-card.md#cc-force-previous-transaction)
+* [CC Force-Swiped](../../doc/controllers/transactions-credit-card.md#cc-force-swiped)
+* [CC Force-Ticket](../../doc/controllers/transactions-credit-card.md#cc-force-ticket)
+* [CC Force-Tokenized](../../doc/controllers/transactions-credit-card.md#cc-force-tokenized)
+* [CC Force-Wallet](../../doc/controllers/transactions-credit-card.md#cc-force-wallet)
 * [CC Refund](../../doc/controllers/transactions-credit-card.md#cc-refund)
-* [CC Refund - Previous Transaction](../../doc/controllers/transactions-credit-card.md#cc-refund---previous-transaction)
-* [CC Refund - Swiped](../../doc/controllers/transactions-credit-card.md#cc-refund---swiped)
-* [CC Refund - Tap to Pay](../../doc/controllers/transactions-credit-card.md#cc-refund---tap-to-pay)
-* [CC Refund - Terminal](../../doc/controllers/transactions-credit-card.md#cc-refund---terminal)
-* [CC Refund - Ticket](../../doc/controllers/transactions-credit-card.md#cc-refund---ticket)
-* [CC Refund - Tokenized](../../doc/controllers/transactions-credit-card.md#cc-refund---tokenized)
-* [CC Refund - Wallet](../../doc/controllers/transactions-credit-card.md#cc-refund---wallet)
+* [CC Refund-Previous Transaction](../../doc/controllers/transactions-credit-card.md#cc-refund-previous-transaction)
+* [CC Refund-Swiped](../../doc/controllers/transactions-credit-card.md#cc-refund-swiped)
+* [CC Refund-Tap to Pay](../../doc/controllers/transactions-credit-card.md#cc-refund-tap-to-pay)
+* [CC Refund-Terminal](../../doc/controllers/transactions-credit-card.md#cc-refund-terminal)
+* [CC Refund-Ticket](../../doc/controllers/transactions-credit-card.md#cc-refund-ticket)
+* [CC Refund-Tokenized](../../doc/controllers/transactions-credit-card.md#cc-refund-tokenized)
+* [CC Refund-Wallet](../../doc/controllers/transactions-credit-card.md#cc-refund-wallet)
 * [CC Sale](../../doc/controllers/transactions-credit-card.md#cc-sale)
-* [CC Sale - Previous Transaction](../../doc/controllers/transactions-credit-card.md#cc-sale---previous-transaction)
-* [CC Sale - Swiped](../../doc/controllers/transactions-credit-card.md#cc-sale---swiped)
-* [CC Sale - Tap to Pay](../../doc/controllers/transactions-credit-card.md#cc-sale---tap-to-pay)
-* [CC Sale - Terminal](../../doc/controllers/transactions-credit-card.md#cc-sale---terminal)
-* [CC Sale - Ticket](../../doc/controllers/transactions-credit-card.md#cc-sale---ticket)
-* [CC Sale - Tokenized](../../doc/controllers/transactions-credit-card.md#cc-sale---tokenized)
-* [CC Sale - Wallet](../../doc/controllers/transactions-credit-card.md#cc-sale---wallet)
+* [CC Sale-Previous Transaction](../../doc/controllers/transactions-credit-card.md#cc-sale-previous-transaction)
+* [CC Sale-Swiped](../../doc/controllers/transactions-credit-card.md#cc-sale-swiped)
+* [CC Sale-Tap to Pay](../../doc/controllers/transactions-credit-card.md#cc-sale-tap-to-pay)
+* [CC Sale-Terminal](../../doc/controllers/transactions-credit-card.md#cc-sale-terminal)
+* [CC Sale-Ticket](../../doc/controllers/transactions-credit-card.md#cc-sale-ticket)
+* [CC Sale-Tokenized](../../doc/controllers/transactions-credit-card.md#cc-sale-tokenized)
+* [CC Sale-Wallet](../../doc/controllers/transactions-credit-card.md#cc-sale-wallet)
 
 
 # CC Auth Only
@@ -61,9 +61,9 @@ const transactionsCreditCardController = new TransactionsCreditCardController(cl
 Create a new keyed Credit Card authorization only transaction
 
 ```ts
-async cCAuthOnly(
+async ccAuthOnly(
   body: V1TransactionsCcAuthOnlyKeyedRequest,
-  expand?: Expand60Enum[],
+  expand?: Expand60[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseTransaction>>
 ```
@@ -73,7 +73,7 @@ async cCAuthOnly(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `body` | [`V1TransactionsCcAuthOnlyKeyedRequest`](../../doc/models/v1-transactions-cc-auth-only-keyed-request.md) | Body, Required | - |
-| `expand` | [`Expand60Enum[] \| undefined`](../../doc/models/expand-60-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand60[] \| undefined`](../../doc/models/expand-60.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -94,13 +94,11 @@ const body: V1TransactionsCcAuthOnlyKeyedRequest = {
   customData: { 'data1': 'custom1', 'data2': 'custom2' },
   customerId: 'customerid',
   description: 'some description',
-  iiasInd: IiasIndEnum.Enum1,
   imageFront: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   imageBack: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   installment: true,
   installmentNumber: 1,
   installmentCount: 1,
-  recurringFlag: RecurringFlagEnum.Yes,
   installmentCounter: 1,
   installmentTotal: 1,
   subscription: false,
@@ -134,7 +132,6 @@ const body: V1TransactionsCcAuthOnlyKeyedRequest = {
   autoDeclineCvvOverride: false,
   autoDeclineStreetOverride: false,
   autoDeclineZipOverride: false,
-  ebtType: EbtTypeEnum.FoodStamp,
   secureAuthData: 'vVwL7UNHCf8W8M2LAfvRChNHN7c%3D',
   secureProtocolVersion: 2,
   secureCryptogram: 'ZVVEVDJITHpTNE9yNlNHMUh0R0E=',
@@ -144,21 +141,19 @@ const body: V1TransactionsCcAuthOnlyKeyedRequest = {
   threeDsServerTransId: 'd65e93c3-35ab-41ba-b307-767bfc19eae',
   clerkId: '1234',
   voucherNumber: '1234',
-  initiationType: InitiationTypeEnum.M103,
   billPayment: true,
   delayCharge: true,
   deferredAuth: true,
   ebtFoodEligibleAmount: 0,
   ebtCashEligibleAmount: 0,
   accountHolderName: 'smith',
-  entryModeId: EntryModeIdEnum.K,
   trackData: 'T051904524T 741025349520O 8520748520963',
   pin: '1234',
   ksn: '1234',
 };
 
 try {
-  const response = await transactionsCreditCardController.cCAuthOnly(body);
+  const response = await transactionsCreditCardController.ccAuthOnly(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -177,7 +172,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -1237,18 +1232,18 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# CC Auth Only - Previous Transaction
+# CC Auth Only-Previous Transaction
 
 Create a new Credit Card authorization only transaction using previous transaction id
 
 ```ts
-async cCAuthOnlyPreviousTransaction(
+async ccAuthOnlyPreviousTransaction(
   body: V1TransactionsCcAuthOnlyPrevTrxnRequest,
-  expand?: Expand60Enum[],
+  expand?: Expand60[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseTransaction>>
 ```
@@ -1258,7 +1253,7 @@ async cCAuthOnlyPreviousTransaction(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `body` | [`V1TransactionsCcAuthOnlyPrevTrxnRequest`](../../doc/models/v1-transactions-cc-auth-only-prev-trxn-request.md) | Body, Required | - |
-| `expand` | [`Expand60Enum[] \| undefined`](../../doc/models/expand-60-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand60[] \| undefined`](../../doc/models/expand-60.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -1276,13 +1271,11 @@ const body: V1TransactionsCcAuthOnlyPrevTrxnRequest = {
   customData: { 'data1': 'custom1', 'data2': 'custom2' },
   customerId: 'customerid',
   description: 'some description',
-  iiasInd: IiasIndEnum.Enum1,
   imageFront: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   imageBack: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   installment: true,
   installmentNumber: 1,
   installmentCount: 1,
-  recurringFlag: RecurringFlagEnum.Yes,
   installmentCounter: 1,
   installmentTotal: 1,
   subscription: false,
@@ -1317,7 +1310,6 @@ const body: V1TransactionsCcAuthOnlyPrevTrxnRequest = {
   autoDeclineCvvOverride: false,
   autoDeclineStreetOverride: false,
   autoDeclineZipOverride: false,
-  ebtType: EbtTypeEnum.FoodStamp,
   secureAuthData: 'vVwL7UNHCf8W8M2LAfvRChNHN7c%3D',
   secureProtocolVersion: 2,
   secureCryptogram: 'ZVVEVDJITHpTNE9yNlNHMUh0R0E=',
@@ -1327,7 +1319,6 @@ const body: V1TransactionsCcAuthOnlyPrevTrxnRequest = {
   threeDsServerTransId: 'd65e93c3-35ab-41ba-b307-767bfc19eae',
   clerkId: '1234',
   voucherNumber: '1234',
-  initiationType: InitiationTypeEnum.M103,
   billPayment: true,
   delayCharge: true,
   deferredAuth: true,
@@ -1338,7 +1329,7 @@ const body: V1TransactionsCcAuthOnlyPrevTrxnRequest = {
 };
 
 try {
-  const response = await transactionsCreditCardController.cCAuthOnlyPreviousTransaction(body);
+  const response = await transactionsCreditCardController.ccAuthOnlyPreviousTransaction(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -1357,7 +1348,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -2417,18 +2408,18 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# CC Auth Only - Swiped
+# CC Auth Only-Swiped
 
 Create a new swiped Credit Card authorization only transaction
 
 ```ts
-async cCAuthOnlySwiped(
+async ccAuthOnlySwiped(
   body: V1TransactionsCcAuthOnlySwipedRequest,
-  expand?: Expand60Enum[],
+  expand?: Expand60[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseTransaction>>
 ```
@@ -2438,7 +2429,7 @@ async cCAuthOnlySwiped(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `body` | [`V1TransactionsCcAuthOnlySwipedRequest`](../../doc/models/v1-transactions-cc-auth-only-swiped-request.md) | Body, Required | - |
-| `expand` | [`Expand60Enum[] \| undefined`](../../doc/models/expand-60-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand60[] \| undefined`](../../doc/models/expand-60.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -2458,13 +2449,11 @@ const body: V1TransactionsCcAuthOnlySwipedRequest = {
   customData: { 'data1': 'custom1', 'data2': 'custom2' },
   customerId: 'customerid',
   description: 'some description',
-  iiasInd: IiasIndEnum.Enum1,
   imageFront: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   imageBack: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   installment: true,
   installmentNumber: 1,
   installmentCount: 1,
-  recurringFlag: RecurringFlagEnum.Yes,
   installmentCounter: 1,
   installmentTotal: 1,
   subscription: false,
@@ -2498,7 +2487,6 @@ const body: V1TransactionsCcAuthOnlySwipedRequest = {
   autoDeclineCvvOverride: false,
   autoDeclineStreetOverride: false,
   autoDeclineZipOverride: false,
-  ebtType: EbtTypeEnum.FoodStamp,
   secureAuthData: 'vVwL7UNHCf8W8M2LAfvRChNHN7c%3D',
   secureProtocolVersion: 2,
   secureCryptogram: 'ZVVEVDJITHpTNE9yNlNHMUh0R0E=',
@@ -2508,18 +2496,16 @@ const body: V1TransactionsCcAuthOnlySwipedRequest = {
   threeDsServerTransId: 'd65e93c3-35ab-41ba-b307-767bfc19eae',
   clerkId: '1234',
   voucherNumber: '1234',
-  initiationType: InitiationTypeEnum.M103,
   billPayment: true,
   delayCharge: true,
   deferredAuth: true,
   ebtFoodEligibleAmount: 0,
   ebtCashEligibleAmount: 0,
-  entryModeId: EntryModeIdEnum.K,
   accountHolderName: 'smith',
 };
 
 try {
-  const response = await transactionsCreditCardController.cCAuthOnlySwiped(body);
+  const response = await transactionsCreditCardController.ccAuthOnlySwiped(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -2538,7 +2524,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -3598,18 +3584,18 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# CC Auth Only - Tap to Pay
+# CC Auth Only-Tap to Pay
 
 Create a new Tap To Pay Credit Card authorization only transaction
 
 ```ts
-async cCAuthOnlyTapToPay(
+async ccAuthOnlyTapToPay(
   body: V1TransactionsCcAuthOnlyTaptopayRequest,
-  expand?: Expand60Enum[],
+  expand?: Expand60[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseTransaction>>
 ```
@@ -3619,7 +3605,7 @@ async cCAuthOnlyTapToPay(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `body` | [`V1TransactionsCcAuthOnlyTaptopayRequest`](../../doc/models/v1-transactions-cc-auth-only-taptopay-request.md) | Body, Required | - |
-| `expand` | [`Expand60Enum[] \| undefined`](../../doc/models/expand-60-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand60[] \| undefined`](../../doc/models/expand-60.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -3639,13 +3625,11 @@ const body: V1TransactionsCcAuthOnlyTaptopayRequest = {
   customData: { 'data1': 'custom1', 'data2': 'custom2' },
   customerId: 'customerid',
   description: 'some description',
-  iiasInd: IiasIndEnum.Enum1,
   imageFront: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   imageBack: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   installment: true,
   installmentNumber: 1,
   installmentCount: 1,
-  recurringFlag: RecurringFlagEnum.Yes,
   installmentCounter: 1,
   installmentTotal: 1,
   subscription: false,
@@ -3680,13 +3664,11 @@ const body: V1TransactionsCcAuthOnlyTaptopayRequest = {
   autoDeclineCvvOverride: false,
   autoDeclineStreetOverride: false,
   autoDeclineZipOverride: false,
-  ebtType: EbtTypeEnum.FoodStamp,
   secureCryptogram: 'ZVVEVDJITHpTNE9yNlNHMUh0R0E=',
   secureDirectoryServerTransactionId: 'd65e93c3-35ab-41ba-b307-767bfc19eae',
   terminalSerialNumber: '1234567890',
   clerkId: '1234',
   voucherNumber: '1234',
-  initiationType: InitiationTypeEnum.M103,
   billPayment: true,
   delayCharge: true,
   deferredAuth: true,
@@ -3695,7 +3677,7 @@ const body: V1TransactionsCcAuthOnlyTaptopayRequest = {
 };
 
 try {
-  const response = await transactionsCreditCardController.cCAuthOnlyTapToPay(body);
+  const response = await transactionsCreditCardController.ccAuthOnlyTapToPay(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -3714,7 +3696,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -4774,16 +4756,16 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# CC Auth Only - Terminal
+# CC Auth Only-Terminal
 
 Create a new terminal Credit Card authorization only transaction
 
 ```ts
-async cCAuthOnlyTerminal(
+async ccAuthOnlyTerminal(
   body: V1TransactionsCcAuthOnlyTerminalRequest,
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseTransactionProcessing>>
@@ -4814,13 +4796,11 @@ const body: V1TransactionsCcAuthOnlyTerminalRequest = {
   customData: { 'data1': 'custom1', 'data2': 'custom2' },
   customerId: 'customerid',
   description: 'some description',
-  iiasInd: IiasIndEnum.Enum1,
   imageFront: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   imageBack: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   installment: true,
   installmentNumber: 1,
   installmentCount: 1,
-  recurringFlag: RecurringFlagEnum.Yes,
   installmentCounter: 1,
   installmentTotal: 1,
   subscription: false,
@@ -4852,7 +4832,6 @@ const body: V1TransactionsCcAuthOnlyTerminalRequest = {
   autoDeclineCvvOverride: false,
   autoDeclineStreetOverride: false,
   autoDeclineZipOverride: false,
-  ebtType: EbtTypeEnum.FoodStamp,
   secureAuthData: 'vVwL7UNHCf8W8M2LAfvRChNHN7c%3D',
   secureProtocolVersion: 2,
   secureCryptogram: 'ZVVEVDJITHpTNE9yNlNHMUh0R0E=',
@@ -4862,17 +4841,15 @@ const body: V1TransactionsCcAuthOnlyTerminalRequest = {
   threeDsServerTransId: 'd65e93c3-35ab-41ba-b307-767bfc19eae',
   clerkId: '1234',
   voucherNumber: '1234',
-  initiationType: InitiationTypeEnum.M103,
   billPayment: true,
   delayCharge: true,
   deferredAuth: true,
   ebtFoodEligibleAmount: 0,
   ebtCashEligibleAmount: 0,
-  eFormat: EFormatEnum.Magnesafe,
 };
 
 try {
-  const response = await transactionsCreditCardController.cCAuthOnlyTerminal(body);
+  const response = await transactionsCreditCardController.ccAuthOnlyTerminal(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -4891,7 +4868,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -4918,18 +4895,18 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# CC Auth Only - Ticket
+# CC Auth Only-Ticket
 
 Create a new ticket Credit Card authorization only transaction
 
 ```ts
-async cCAuthOnlyTicket(
+async ccAuthOnlyTicket(
   body: V1TransactionsCcAuthOnlyTicketRequest,
-  expand?: Expand60Enum[],
+  expand?: Expand60[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseTransaction>>
 ```
@@ -4939,7 +4916,7 @@ async cCAuthOnlyTicket(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `body` | [`V1TransactionsCcAuthOnlyTicketRequest`](../../doc/models/v1-transactions-cc-auth-only-ticket-request.md) | Body, Required | - |
-| `expand` | [`Expand60Enum[] \| undefined`](../../doc/models/expand-60-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand60[] \| undefined`](../../doc/models/expand-60.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -4959,13 +4936,11 @@ const body: V1TransactionsCcAuthOnlyTicketRequest = {
   customData: { 'data1': 'custom1', 'data2': 'custom2' },
   customerId: 'customerid',
   description: 'some description',
-  iiasInd: IiasIndEnum.Enum1,
   imageFront: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   imageBack: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   installment: true,
   installmentNumber: 1,
   installmentCount: 1,
-  recurringFlag: RecurringFlagEnum.Yes,
   installmentCounter: 1,
   installmentTotal: 1,
   subscription: false,
@@ -4999,7 +4974,6 @@ const body: V1TransactionsCcAuthOnlyTicketRequest = {
   autoDeclineCvvOverride: false,
   autoDeclineStreetOverride: false,
   autoDeclineZipOverride: false,
-  ebtType: EbtTypeEnum.FoodStamp,
   secureAuthData: 'vVwL7UNHCf8W8M2LAfvRChNHN7c%3D',
   secureProtocolVersion: 2,
   secureCryptogram: 'ZVVEVDJITHpTNE9yNlNHMUh0R0E=',
@@ -5009,7 +4983,6 @@ const body: V1TransactionsCcAuthOnlyTicketRequest = {
   threeDsServerTransId: 'd65e93c3-35ab-41ba-b307-767bfc19eae',
   clerkId: '1234',
   voucherNumber: '1234',
-  initiationType: InitiationTypeEnum.M103,
   billPayment: true,
   delayCharge: true,
   deferredAuth: true,
@@ -5019,7 +4992,7 @@ const body: V1TransactionsCcAuthOnlyTicketRequest = {
 };
 
 try {
-  const response = await transactionsCreditCardController.cCAuthOnlyTicket(body);
+  const response = await transactionsCreditCardController.ccAuthOnlyTicket(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -5038,7 +5011,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -6098,18 +6071,18 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# CC Auth Only - Tokenized
+# CC Auth Only-Tokenized
 
 Create a new tokenized Credit Card authorization only transaction
 
 ```ts
-async cCAuthOnlyTokenized(
+async ccAuthOnlyTokenized(
   body: V1TransactionsCcAuthOnlyTokenRequest,
-  expand?: Expand60Enum[],
+  expand?: Expand60[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseTransaction>>
 ```
@@ -6119,7 +6092,7 @@ async cCAuthOnlyTokenized(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `body` | [`V1TransactionsCcAuthOnlyTokenRequest`](../../doc/models/v1-transactions-cc-auth-only-token-request.md) | Body, Required | - |
-| `expand` | [`Expand60Enum[] \| undefined`](../../doc/models/expand-60-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand60[] \| undefined`](../../doc/models/expand-60.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -6138,13 +6111,11 @@ const body: V1TransactionsCcAuthOnlyTokenRequest = {
   customData: { 'data1': 'custom1', 'data2': 'custom2' },
   customerId: 'customerid',
   description: 'some description',
-  iiasInd: IiasIndEnum.Enum1,
   imageFront: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   imageBack: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   installment: true,
   installmentNumber: 1,
   installmentCount: 1,
-  recurringFlag: RecurringFlagEnum.Yes,
   installmentCounter: 1,
   installmentTotal: 1,
   subscription: false,
@@ -6178,7 +6149,6 @@ const body: V1TransactionsCcAuthOnlyTokenRequest = {
   autoDeclineCvvOverride: false,
   autoDeclineStreetOverride: false,
   autoDeclineZipOverride: false,
-  ebtType: EbtTypeEnum.FoodStamp,
   secureAuthData: 'vVwL7UNHCf8W8M2LAfvRChNHN7c%3D',
   secureProtocolVersion: 2,
   secureCryptogram: 'ZVVEVDJITHpTNE9yNlNHMUh0R0E=',
@@ -6188,7 +6158,6 @@ const body: V1TransactionsCcAuthOnlyTokenRequest = {
   threeDsServerTransId: 'd65e93c3-35ab-41ba-b307-767bfc19eae',
   clerkId: '1234',
   voucherNumber: '1234',
-  initiationType: InitiationTypeEnum.M103,
   billPayment: true,
   delayCharge: true,
   deferredAuth: true,
@@ -6199,7 +6168,7 @@ const body: V1TransactionsCcAuthOnlyTokenRequest = {
 };
 
 try {
-  const response = await transactionsCreditCardController.cCAuthOnlyTokenized(body);
+  const response = await transactionsCreditCardController.ccAuthOnlyTokenized(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -6218,7 +6187,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -7278,18 +7247,18 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# CC Auth Only - Wallet
+# CC Auth Only-Wallet
 
 Create a new Wallet Credit Card authorization only transaction
 
 ```ts
-async cCAuthOnlyWallet(
+async ccAuthOnlyWallet(
   body: V1TransactionsCcAuthOnlyWalletRequest,
-  expand?: Expand60Enum[],
+  expand?: Expand60[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseTransaction>>
 ```
@@ -7299,7 +7268,7 @@ async cCAuthOnlyWallet(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `body` | [`V1TransactionsCcAuthOnlyWalletRequest`](../../doc/models/v1-transactions-cc-auth-only-wallet-request.md) | Body, Required | - |
-| `expand` | [`Expand60Enum[] \| undefined`](../../doc/models/expand-60-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand60[] \| undefined`](../../doc/models/expand-60.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -7312,7 +7281,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 const body: V1TransactionsCcAuthOnlyWalletRequest = {
   transactionAmount: 1,
   walletData: 'wallet_data2',
-  walletProvider: WalletProviderEnum.GooglePay,
+  walletProvider: WalletProvider.GooglePay,
   checkinDate: '2021-12-01',
   checkoutDate: '2021-12-01',
   clerkNumber: 'AE1234',
@@ -7320,13 +7289,11 @@ const body: V1TransactionsCcAuthOnlyWalletRequest = {
   customData: { 'data1': 'custom1', 'data2': 'custom2' },
   customerId: 'customerid',
   description: 'some description',
-  iiasInd: IiasIndEnum.Enum1,
   imageFront: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   imageBack: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   installment: true,
   installmentNumber: 1,
   installmentCount: 1,
-  recurringFlag: RecurringFlagEnum.Yes,
   installmentCounter: 1,
   installmentTotal: 1,
   subscription: false,
@@ -7360,7 +7327,6 @@ const body: V1TransactionsCcAuthOnlyWalletRequest = {
   autoDeclineCvvOverride: false,
   autoDeclineStreetOverride: false,
   autoDeclineZipOverride: false,
-  ebtType: EbtTypeEnum.FoodStamp,
   secureAuthData: 'vVwL7UNHCf8W8M2LAfvRChNHN7c%3D',
   secureProtocolVersion: 2,
   secureCryptogram: 'ZVVEVDJITHpTNE9yNlNHMUh0R0E=',
@@ -7370,7 +7336,6 @@ const body: V1TransactionsCcAuthOnlyWalletRequest = {
   threeDsServerTransId: 'd65e93c3-35ab-41ba-b307-767bfc19eae',
   clerkId: '1234',
   voucherNumber: '1234',
-  initiationType: InitiationTypeEnum.M103,
   billPayment: true,
   delayCharge: true,
   deferredAuth: true,
@@ -7381,7 +7346,7 @@ const body: V1TransactionsCcAuthOnlyWalletRequest = {
 };
 
 try {
-  const response = await transactionsCreditCardController.cCAuthOnlyWallet(body);
+  const response = await transactionsCreditCardController.ccAuthOnlyWallet(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -7400,7 +7365,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -8460,18 +8425,18 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# CC AVS
+# CCAVS
 
 Create a new keyed Credit Card AVS only transaction
 
 ```ts
-async cCAVS(
+async ccavs(
   body: V1TransactionsCcAvsOnlyKeyedRequest,
-  expand?: Expand60Enum[],
+  expand?: Expand60[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseTransaction>>
 ```
@@ -8481,7 +8446,7 @@ async cCAVS(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `body` | [`V1TransactionsCcAvsOnlyKeyedRequest`](../../doc/models/v1-transactions-cc-avs-only-keyed-request.md) | Body, Required | - |
-| `expand` | [`Expand60Enum[] \| undefined`](../../doc/models/expand-60-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand60[] \| undefined`](../../doc/models/expand-60.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -8501,13 +8466,11 @@ const body: V1TransactionsCcAvsOnlyKeyedRequest = {
   customData: { 'data1': 'custom1', 'data2': 'custom2' },
   customerId: 'customerid',
   description: 'some description',
-  iiasInd: IiasIndEnum.Enum1,
   imageFront: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   imageBack: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   installment: true,
   installmentNumber: 1,
   installmentCount: 1,
-  recurringFlag: RecurringFlagEnum.Yes,
   installmentCounter: 1,
   installmentTotal: 1,
   subscription: false,
@@ -8542,7 +8505,6 @@ const body: V1TransactionsCcAvsOnlyKeyedRequest = {
   autoDeclineCvvOverride: false,
   autoDeclineStreetOverride: false,
   autoDeclineZipOverride: false,
-  ebtType: EbtTypeEnum.FoodStamp,
   secureAuthData: 'vVwL7UNHCf8W8M2LAfvRChNHN7c%3D',
   secureProtocolVersion: 2,
   secureCryptogram: 'ZVVEVDJITHpTNE9yNlNHMUh0R0E=',
@@ -8552,21 +8514,19 @@ const body: V1TransactionsCcAvsOnlyKeyedRequest = {
   threeDsServerTransId: 'd65e93c3-35ab-41ba-b307-767bfc19eae',
   clerkId: '1234',
   voucherNumber: '1234',
-  initiationType: InitiationTypeEnum.M103,
   billPayment: true,
   delayCharge: true,
   deferredAuth: true,
   ebtFoodEligibleAmount: 0,
   ebtCashEligibleAmount: 0,
   accountHolderName: 'smith',
-  entryModeId: EntryModeIdEnum.K,
   trackData: 'T051904524T 741025349520O 8520748520963',
   pin: '1234',
   ksn: '1234',
 };
 
 try {
-  const response = await transactionsCreditCardController.cCAVS(body);
+  const response = await transactionsCreditCardController.ccavs(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -8585,7 +8545,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -9645,18 +9605,18 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# CC AVS - Previous Transaction
+# CCAVS-Previous Transaction
 
 Create a new Credit Card AVS only transaction using previous transaction id
 
 ```ts
-async cCAVSPreviousTransaction(
+async ccavsPreviousTransaction(
   body: V1TransactionsCcAvsOnlyPrevTrxnRequest,
-  expand?: Expand60Enum[],
+  expand?: Expand60[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseTransaction>>
 ```
@@ -9666,7 +9626,7 @@ async cCAVSPreviousTransaction(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `body` | [`V1TransactionsCcAvsOnlyPrevTrxnRequest`](../../doc/models/v1-transactions-cc-avs-only-prev-trxn-request.md) | Body, Required | - |
-| `expand` | [`Expand60Enum[] \| undefined`](../../doc/models/expand-60-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand60[] \| undefined`](../../doc/models/expand-60.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -9684,13 +9644,11 @@ const body: V1TransactionsCcAvsOnlyPrevTrxnRequest = {
   customData: { 'data1': 'custom1', 'data2': 'custom2' },
   customerId: 'customerid',
   description: 'some description',
-  iiasInd: IiasIndEnum.Enum1,
   imageFront: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   imageBack: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   installment: true,
   installmentNumber: 1,
   installmentCount: 1,
-  recurringFlag: RecurringFlagEnum.Yes,
   installmentCounter: 1,
   installmentTotal: 1,
   subscription: false,
@@ -9725,7 +9683,6 @@ const body: V1TransactionsCcAvsOnlyPrevTrxnRequest = {
   autoDeclineCvvOverride: false,
   autoDeclineStreetOverride: false,
   autoDeclineZipOverride: false,
-  ebtType: EbtTypeEnum.FoodStamp,
   secureAuthData: 'vVwL7UNHCf8W8M2LAfvRChNHN7c%3D',
   secureProtocolVersion: 2,
   secureCryptogram: 'ZVVEVDJITHpTNE9yNlNHMUh0R0E=',
@@ -9735,7 +9692,6 @@ const body: V1TransactionsCcAvsOnlyPrevTrxnRequest = {
   threeDsServerTransId: 'd65e93c3-35ab-41ba-b307-767bfc19eae',
   clerkId: '1234',
   voucherNumber: '1234',
-  initiationType: InitiationTypeEnum.M103,
   billPayment: true,
   delayCharge: true,
   deferredAuth: true,
@@ -9746,7 +9702,7 @@ const body: V1TransactionsCcAvsOnlyPrevTrxnRequest = {
 };
 
 try {
-  const response = await transactionsCreditCardController.cCAVSPreviousTransaction(body);
+  const response = await transactionsCreditCardController.ccavsPreviousTransaction(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -9765,7 +9721,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -10825,18 +10781,18 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# CC AVS - Swiped
+# CCAVS-Swiped
 
 Create a new swiped Credit Card AVS only transaction
 
 ```ts
-async cCAVSSwiped(
+async ccavsSwiped(
   body: V1TransactionsCcAvsOnlySwipedRequest,
-  expand?: Expand60Enum[],
+  expand?: Expand60[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseTransaction>>
 ```
@@ -10846,7 +10802,7 @@ async cCAVSSwiped(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `body` | [`V1TransactionsCcAvsOnlySwipedRequest`](../../doc/models/v1-transactions-cc-avs-only-swiped-request.md) | Body, Required | - |
-| `expand` | [`Expand60Enum[] \| undefined`](../../doc/models/expand-60-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand60[] \| undefined`](../../doc/models/expand-60.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -10865,13 +10821,11 @@ const body: V1TransactionsCcAvsOnlySwipedRequest = {
   customData: { 'data1': 'custom1', 'data2': 'custom2' },
   customerId: 'customerid',
   description: 'some description',
-  iiasInd: IiasIndEnum.Enum1,
   imageFront: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   imageBack: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   installment: true,
   installmentNumber: 1,
   installmentCount: 1,
-  recurringFlag: RecurringFlagEnum.Yes,
   installmentCounter: 1,
   installmentTotal: 1,
   subscription: false,
@@ -10906,7 +10860,6 @@ const body: V1TransactionsCcAvsOnlySwipedRequest = {
   autoDeclineCvvOverride: false,
   autoDeclineStreetOverride: false,
   autoDeclineZipOverride: false,
-  ebtType: EbtTypeEnum.FoodStamp,
   secureAuthData: 'vVwL7UNHCf8W8M2LAfvRChNHN7c%3D',
   secureProtocolVersion: 2,
   secureCryptogram: 'ZVVEVDJITHpTNE9yNlNHMUh0R0E=',
@@ -10916,18 +10869,16 @@ const body: V1TransactionsCcAvsOnlySwipedRequest = {
   threeDsServerTransId: 'd65e93c3-35ab-41ba-b307-767bfc19eae',
   clerkId: '1234',
   voucherNumber: '1234',
-  initiationType: InitiationTypeEnum.M103,
   billPayment: true,
   delayCharge: true,
   deferredAuth: true,
   ebtFoodEligibleAmount: 0,
   ebtCashEligibleAmount: 0,
-  entryModeId: EntryModeIdEnum.K,
   accountHolderName: 'smith',
 };
 
 try {
-  const response = await transactionsCreditCardController.cCAVSSwiped(body);
+  const response = await transactionsCreditCardController.ccavsSwiped(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -10946,7 +10897,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -12006,16 +11957,16 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# CC AVS - Terminal
+# CCAVS-Terminal
 
 Create a new terminal Credit Card AVS only transaction
 
 ```ts
-async cCAVSTerminal(
+async ccavsTerminal(
   body: V1TransactionsCcAvsOnlyTerminalRequest,
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseTransactionProcessing>>
@@ -12045,13 +11996,11 @@ const body: V1TransactionsCcAvsOnlyTerminalRequest = {
   customData: { 'data1': 'custom1', 'data2': 'custom2' },
   customerId: 'customerid',
   description: 'some description',
-  iiasInd: IiasIndEnum.Enum1,
   imageFront: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   imageBack: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   installment: true,
   installmentNumber: 1,
   installmentCount: 1,
-  recurringFlag: RecurringFlagEnum.Yes,
   installmentCounter: 1,
   installmentTotal: 1,
   subscription: false,
@@ -12084,7 +12033,6 @@ const body: V1TransactionsCcAvsOnlyTerminalRequest = {
   autoDeclineCvvOverride: false,
   autoDeclineStreetOverride: false,
   autoDeclineZipOverride: false,
-  ebtType: EbtTypeEnum.FoodStamp,
   secureAuthData: 'vVwL7UNHCf8W8M2LAfvRChNHN7c%3D',
   secureProtocolVersion: 2,
   secureCryptogram: 'ZVVEVDJITHpTNE9yNlNHMUh0R0E=',
@@ -12094,17 +12042,15 @@ const body: V1TransactionsCcAvsOnlyTerminalRequest = {
   threeDsServerTransId: 'd65e93c3-35ab-41ba-b307-767bfc19eae',
   clerkId: '1234',
   voucherNumber: '1234',
-  initiationType: InitiationTypeEnum.M103,
   billPayment: true,
   delayCharge: true,
   deferredAuth: true,
   ebtFoodEligibleAmount: 0,
   ebtCashEligibleAmount: 0,
-  eFormat: EFormatEnum.Magnesafe,
 };
 
 try {
-  const response = await transactionsCreditCardController.cCAVSTerminal(body);
+  const response = await transactionsCreditCardController.ccavsTerminal(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -12123,7 +12069,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -12150,18 +12096,18 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# CC AVS - Ticket
+# CCAVS-Ticket
 
 Create a new ticket Credit Card AVS only transaction
 
 ```ts
-async cCAVSTicket(
+async ccavsTicket(
   body: V1TransactionsCcAvsOnlyTicketRequest,
-  expand?: Expand60Enum[],
+  expand?: Expand60[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseTransaction>>
 ```
@@ -12171,7 +12117,7 @@ async cCAVSTicket(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `body` | [`V1TransactionsCcAvsOnlyTicketRequest`](../../doc/models/v1-transactions-cc-avs-only-ticket-request.md) | Body, Required | - |
-| `expand` | [`Expand60Enum[] \| undefined`](../../doc/models/expand-60-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand60[] \| undefined`](../../doc/models/expand-60.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -12190,13 +12136,11 @@ const body: V1TransactionsCcAvsOnlyTicketRequest = {
   customData: { 'data1': 'custom1', 'data2': 'custom2' },
   customerId: 'customerid',
   description: 'some description',
-  iiasInd: IiasIndEnum.Enum1,
   imageFront: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   imageBack: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   installment: true,
   installmentNumber: 1,
   installmentCount: 1,
-  recurringFlag: RecurringFlagEnum.Yes,
   installmentCounter: 1,
   installmentTotal: 1,
   subscription: false,
@@ -12231,7 +12175,6 @@ const body: V1TransactionsCcAvsOnlyTicketRequest = {
   autoDeclineCvvOverride: false,
   autoDeclineStreetOverride: false,
   autoDeclineZipOverride: false,
-  ebtType: EbtTypeEnum.FoodStamp,
   secureAuthData: 'vVwL7UNHCf8W8M2LAfvRChNHN7c%3D',
   secureProtocolVersion: 2,
   secureCryptogram: 'ZVVEVDJITHpTNE9yNlNHMUh0R0E=',
@@ -12241,7 +12184,6 @@ const body: V1TransactionsCcAvsOnlyTicketRequest = {
   threeDsServerTransId: 'd65e93c3-35ab-41ba-b307-767bfc19eae',
   clerkId: '1234',
   voucherNumber: '1234',
-  initiationType: InitiationTypeEnum.M103,
   billPayment: true,
   delayCharge: true,
   deferredAuth: true,
@@ -12251,7 +12193,7 @@ const body: V1TransactionsCcAvsOnlyTicketRequest = {
 };
 
 try {
-  const response = await transactionsCreditCardController.cCAVSTicket(body);
+  const response = await transactionsCreditCardController.ccavsTicket(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -12270,7 +12212,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -13330,18 +13272,18 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# CC AVS - Tokenized
+# CCAVS-Tokenized
 
 Create a new tokenized Credit Card AVS only transaction
 
 ```ts
-async cCAVSTokenized(
+async ccavsTokenized(
   body: V1TransactionsCcAvsOnlyTokenRequest,
-  expand?: Expand60Enum[],
+  expand?: Expand60[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseTransaction>>
 ```
@@ -13351,7 +13293,7 @@ async cCAVSTokenized(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `body` | [`V1TransactionsCcAvsOnlyTokenRequest`](../../doc/models/v1-transactions-cc-avs-only-token-request.md) | Body, Required | - |
-| `expand` | [`Expand60Enum[] \| undefined`](../../doc/models/expand-60-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand60[] \| undefined`](../../doc/models/expand-60.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -13369,13 +13311,11 @@ const body: V1TransactionsCcAvsOnlyTokenRequest = {
   customData: { 'data1': 'custom1', 'data2': 'custom2' },
   customerId: 'customerid',
   description: 'some description',
-  iiasInd: IiasIndEnum.Enum1,
   imageFront: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   imageBack: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   installment: true,
   installmentNumber: 1,
   installmentCount: 1,
-  recurringFlag: RecurringFlagEnum.Yes,
   installmentCounter: 1,
   installmentTotal: 1,
   subscription: false,
@@ -13410,7 +13350,6 @@ const body: V1TransactionsCcAvsOnlyTokenRequest = {
   autoDeclineCvvOverride: false,
   autoDeclineStreetOverride: false,
   autoDeclineZipOverride: false,
-  ebtType: EbtTypeEnum.FoodStamp,
   secureAuthData: 'vVwL7UNHCf8W8M2LAfvRChNHN7c%3D',
   secureProtocolVersion: 2,
   secureCryptogram: 'ZVVEVDJITHpTNE9yNlNHMUh0R0E=',
@@ -13420,7 +13359,6 @@ const body: V1TransactionsCcAvsOnlyTokenRequest = {
   threeDsServerTransId: 'd65e93c3-35ab-41ba-b307-767bfc19eae',
   clerkId: '1234',
   voucherNumber: '1234',
-  initiationType: InitiationTypeEnum.M103,
   billPayment: true,
   delayCharge: true,
   deferredAuth: true,
@@ -13431,7 +13369,7 @@ const body: V1TransactionsCcAvsOnlyTokenRequest = {
 };
 
 try {
-  const response = await transactionsCreditCardController.cCAVSTokenized(body);
+  const response = await transactionsCreditCardController.ccavsTokenized(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -13450,7 +13388,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -14510,18 +14448,18 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# CC AVS - Wallet
+# CCAVS-Wallet
 
 Create a new Wallet Credit Card AVS only transaction
 
 ```ts
-async cCAVSWallet(
+async ccavsWallet(
   body: V1TransactionsCcAvsOnlyWalletRequest,
-  expand?: Expand60Enum[],
+  expand?: Expand60[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseTransaction>>
 ```
@@ -14531,7 +14469,7 @@ async cCAVSWallet(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `body` | [`V1TransactionsCcAvsOnlyWalletRequest`](../../doc/models/v1-transactions-cc-avs-only-wallet-request.md) | Body, Required | - |
-| `expand` | [`Expand60Enum[] \| undefined`](../../doc/models/expand-60-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand60[] \| undefined`](../../doc/models/expand-60.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -14543,7 +14481,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 ```ts
 const body: V1TransactionsCcAvsOnlyWalletRequest = {
   walletData: 'wallet_data2',
-  walletProvider: WalletProviderEnum.GooglePay,
+  walletProvider: WalletProvider.GooglePay,
   checkinDate: '2021-12-01',
   checkoutDate: '2021-12-01',
   clerkNumber: 'AE1234',
@@ -14551,13 +14489,11 @@ const body: V1TransactionsCcAvsOnlyWalletRequest = {
   customData: { 'data1': 'custom1', 'data2': 'custom2' },
   customerId: 'customerid',
   description: 'some description',
-  iiasInd: IiasIndEnum.Enum1,
   imageFront: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   imageBack: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   installment: true,
   installmentNumber: 1,
   installmentCount: 1,
-  recurringFlag: RecurringFlagEnum.Yes,
   installmentCounter: 1,
   installmentTotal: 1,
   subscription: false,
@@ -14592,7 +14528,6 @@ const body: V1TransactionsCcAvsOnlyWalletRequest = {
   autoDeclineCvvOverride: false,
   autoDeclineStreetOverride: false,
   autoDeclineZipOverride: false,
-  ebtType: EbtTypeEnum.FoodStamp,
   secureAuthData: 'vVwL7UNHCf8W8M2LAfvRChNHN7c%3D',
   secureProtocolVersion: 2,
   secureCryptogram: 'ZVVEVDJITHpTNE9yNlNHMUh0R0E=',
@@ -14602,7 +14537,6 @@ const body: V1TransactionsCcAvsOnlyWalletRequest = {
   threeDsServerTransId: 'd65e93c3-35ab-41ba-b307-767bfc19eae',
   clerkId: '1234',
   voucherNumber: '1234',
-  initiationType: InitiationTypeEnum.M103,
   billPayment: true,
   delayCharge: true,
   deferredAuth: true,
@@ -14613,7 +14547,7 @@ const body: V1TransactionsCcAvsOnlyWalletRequest = {
 };
 
 try {
-  const response = await transactionsCreditCardController.cCAVSWallet(body);
+  const response = await transactionsCreditCardController.ccavsWallet(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -14632,7 +14566,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -15692,7 +15626,7 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
@@ -15701,9 +15635,9 @@ try {
 Create a new keyed Credit Card balance inquiry transaction
 
 ```ts
-async cCBalanceInquiry(
+async ccBalanceInquiry(
   body: V1TransactionsCcBalanceInquiryKeyedRequest,
-  expand?: Expand60Enum[],
+  expand?: Expand60[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseTransaction>>
 ```
@@ -15713,7 +15647,7 @@ async cCBalanceInquiry(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `body` | [`V1TransactionsCcBalanceInquiryKeyedRequest`](../../doc/models/v1-transactions-cc-balance-inquiry-keyed-request.md) | Body, Required | - |
-| `expand` | [`Expand60Enum[] \| undefined`](../../doc/models/expand-60-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand60[] \| undefined`](../../doc/models/expand-60.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -15733,13 +15667,11 @@ const body: V1TransactionsCcBalanceInquiryKeyedRequest = {
   customData: { 'data1': 'custom1', 'data2': 'custom2' },
   customerId: 'customerid',
   description: 'some description',
-  iiasInd: IiasIndEnum.Enum1,
   imageFront: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   imageBack: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   installment: true,
   installmentNumber: 1,
   installmentCount: 1,
-  recurringFlag: RecurringFlagEnum.Yes,
   installmentCounter: 1,
   installmentTotal: 1,
   subscription: false,
@@ -15774,7 +15706,6 @@ const body: V1TransactionsCcBalanceInquiryKeyedRequest = {
   autoDeclineCvvOverride: false,
   autoDeclineStreetOverride: false,
   autoDeclineZipOverride: false,
-  ebtType: EbtTypeEnum.FoodStamp,
   secureAuthData: 'vVwL7UNHCf8W8M2LAfvRChNHN7c%3D',
   secureProtocolVersion: 2,
   secureCryptogram: 'ZVVEVDJITHpTNE9yNlNHMUh0R0E=',
@@ -15784,21 +15715,19 @@ const body: V1TransactionsCcBalanceInquiryKeyedRequest = {
   threeDsServerTransId: 'd65e93c3-35ab-41ba-b307-767bfc19eae',
   clerkId: '1234',
   voucherNumber: '1234',
-  initiationType: InitiationTypeEnum.M103,
   billPayment: true,
   delayCharge: true,
   deferredAuth: true,
   ebtFoodEligibleAmount: 0,
   ebtCashEligibleAmount: 0,
   accountHolderName: 'smith',
-  entryModeId: EntryModeIdEnum.K,
   trackData: 'T051904524T 741025349520O 8520748520963',
   pin: '1234',
   ksn: '1234',
 };
 
 try {
-  const response = await transactionsCreditCardController.cCBalanceInquiry(body);
+  const response = await transactionsCreditCardController.ccBalanceInquiry(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -15817,7 +15746,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -16877,18 +16806,18 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# CC Balance Inquiry - Previous Transaction
+# CC Balance Inquiry-Previous Transaction
 
 Create a new Credit Card balance inquiry transaction using previous transaction id
 
 ```ts
-async cCBalanceInquiryPreviousTransaction(
+async ccBalanceInquiryPreviousTransaction(
   body: V1TransactionsCcBalanceInquiryPrevTrxnRequest,
-  expand?: Expand60Enum[],
+  expand?: Expand60[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseTransaction>>
 ```
@@ -16898,7 +16827,7 @@ async cCBalanceInquiryPreviousTransaction(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `body` | [`V1TransactionsCcBalanceInquiryPrevTrxnRequest`](../../doc/models/v1-transactions-cc-balance-inquiry-prev-trxn-request.md) | Body, Required | - |
-| `expand` | [`Expand60Enum[] \| undefined`](../../doc/models/expand-60-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand60[] \| undefined`](../../doc/models/expand-60.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -16916,13 +16845,11 @@ const body: V1TransactionsCcBalanceInquiryPrevTrxnRequest = {
   customData: { 'data1': 'custom1', 'data2': 'custom2' },
   customerId: 'customerid',
   description: 'some description',
-  iiasInd: IiasIndEnum.Enum1,
   imageFront: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   imageBack: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   installment: true,
   installmentNumber: 1,
   installmentCount: 1,
-  recurringFlag: RecurringFlagEnum.Yes,
   installmentCounter: 1,
   installmentTotal: 1,
   subscription: false,
@@ -16957,7 +16884,6 @@ const body: V1TransactionsCcBalanceInquiryPrevTrxnRequest = {
   autoDeclineCvvOverride: false,
   autoDeclineStreetOverride: false,
   autoDeclineZipOverride: false,
-  ebtType: EbtTypeEnum.FoodStamp,
   secureAuthData: 'vVwL7UNHCf8W8M2LAfvRChNHN7c%3D',
   secureProtocolVersion: 2,
   secureCryptogram: 'ZVVEVDJITHpTNE9yNlNHMUh0R0E=',
@@ -16967,7 +16893,6 @@ const body: V1TransactionsCcBalanceInquiryPrevTrxnRequest = {
   threeDsServerTransId: 'd65e93c3-35ab-41ba-b307-767bfc19eae',
   clerkId: '1234',
   voucherNumber: '1234',
-  initiationType: InitiationTypeEnum.M103,
   billPayment: true,
   delayCharge: true,
   deferredAuth: true,
@@ -16978,7 +16903,7 @@ const body: V1TransactionsCcBalanceInquiryPrevTrxnRequest = {
 };
 
 try {
-  const response = await transactionsCreditCardController.cCBalanceInquiryPreviousTransaction(body);
+  const response = await transactionsCreditCardController.ccBalanceInquiryPreviousTransaction(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -16997,7 +16922,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -18057,18 +17982,18 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# CC Balance Inquiry - Swiped
+# CC Balance Inquiry-Swiped
 
 Create a new swiped Credit Card balance inquiry transaction
 
 ```ts
-async cCBalanceInquirySwiped(
+async ccBalanceInquirySwiped(
   body: V1TransactionsCcBalanceInquirySwipedRequest,
-  expand?: Expand60Enum[],
+  expand?: Expand60[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseTransaction>>
 ```
@@ -18078,7 +18003,7 @@ async cCBalanceInquirySwiped(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `body` | [`V1TransactionsCcBalanceInquirySwipedRequest`](../../doc/models/v1-transactions-cc-balance-inquiry-swiped-request.md) | Body, Required | - |
-| `expand` | [`Expand60Enum[] \| undefined`](../../doc/models/expand-60-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand60[] \| undefined`](../../doc/models/expand-60.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -18097,13 +18022,11 @@ const body: V1TransactionsCcBalanceInquirySwipedRequest = {
   customData: { 'data1': 'custom1', 'data2': 'custom2' },
   customerId: 'customerid',
   description: 'some description',
-  iiasInd: IiasIndEnum.Enum1,
   imageFront: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   imageBack: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   installment: true,
   installmentNumber: 1,
   installmentCount: 1,
-  recurringFlag: RecurringFlagEnum.Yes,
   installmentCounter: 1,
   installmentTotal: 1,
   subscription: false,
@@ -18138,7 +18061,6 @@ const body: V1TransactionsCcBalanceInquirySwipedRequest = {
   autoDeclineCvvOverride: false,
   autoDeclineStreetOverride: false,
   autoDeclineZipOverride: false,
-  ebtType: EbtTypeEnum.FoodStamp,
   secureAuthData: 'vVwL7UNHCf8W8M2LAfvRChNHN7c%3D',
   secureProtocolVersion: 2,
   secureCryptogram: 'ZVVEVDJITHpTNE9yNlNHMUh0R0E=',
@@ -18148,18 +18070,16 @@ const body: V1TransactionsCcBalanceInquirySwipedRequest = {
   threeDsServerTransId: 'd65e93c3-35ab-41ba-b307-767bfc19eae',
   clerkId: '1234',
   voucherNumber: '1234',
-  initiationType: InitiationTypeEnum.M103,
   billPayment: true,
   delayCharge: true,
   deferredAuth: true,
   ebtFoodEligibleAmount: 0,
   ebtCashEligibleAmount: 0,
-  entryModeId: EntryModeIdEnum.K,
   accountHolderName: 'smith',
 };
 
 try {
-  const response = await transactionsCreditCardController.cCBalanceInquirySwiped(body);
+  const response = await transactionsCreditCardController.ccBalanceInquirySwiped(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -18178,7 +18098,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -19238,16 +19158,16 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# CC Balance Inquiry - Terminal
+# CC Balance Inquiry-Terminal
 
 Create a new terminal Credit Card balance inquiry transaction
 
 ```ts
-async cCBalanceInquiryTerminal(
+async ccBalanceInquiryTerminal(
   body: V1TransactionsCcBalanceInquiryTerminalRequest,
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseTransactionProcessing>>
@@ -19277,13 +19197,11 @@ const body: V1TransactionsCcBalanceInquiryTerminalRequest = {
   customData: { 'data1': 'custom1', 'data2': 'custom2' },
   customerId: 'customerid',
   description: 'some description',
-  iiasInd: IiasIndEnum.Enum1,
   imageFront: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   imageBack: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   installment: true,
   installmentNumber: 1,
   installmentCount: 1,
-  recurringFlag: RecurringFlagEnum.Yes,
   installmentCounter: 1,
   installmentTotal: 1,
   subscription: false,
@@ -19316,7 +19234,6 @@ const body: V1TransactionsCcBalanceInquiryTerminalRequest = {
   autoDeclineCvvOverride: false,
   autoDeclineStreetOverride: false,
   autoDeclineZipOverride: false,
-  ebtType: EbtTypeEnum.FoodStamp,
   secureAuthData: 'vVwL7UNHCf8W8M2LAfvRChNHN7c%3D',
   secureProtocolVersion: 2,
   secureCryptogram: 'ZVVEVDJITHpTNE9yNlNHMUh0R0E=',
@@ -19326,17 +19243,15 @@ const body: V1TransactionsCcBalanceInquiryTerminalRequest = {
   threeDsServerTransId: 'd65e93c3-35ab-41ba-b307-767bfc19eae',
   clerkId: '1234',
   voucherNumber: '1234',
-  initiationType: InitiationTypeEnum.M103,
   billPayment: true,
   delayCharge: true,
   deferredAuth: true,
   ebtFoodEligibleAmount: 0,
   ebtCashEligibleAmount: 0,
-  eFormat: EFormatEnum.Magnesafe,
 };
 
 try {
-  const response = await transactionsCreditCardController.cCBalanceInquiryTerminal(body);
+  const response = await transactionsCreditCardController.ccBalanceInquiryTerminal(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -19355,7 +19270,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -19382,18 +19297,18 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# CC Balance Inquiry - Ticket
+# CC Balance Inquiry-Ticket
 
 Create a new Ticket Credit Card balance inquiry transaction
 
 ```ts
-async cCBalanceInquiryTicket(
+async ccBalanceInquiryTicket(
   body: V1TransactionsCcBalanceInquiryTicketRequest,
-  expand?: Expand60Enum[],
+  expand?: Expand60[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseTransaction>>
 ```
@@ -19403,7 +19318,7 @@ async cCBalanceInquiryTicket(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `body` | [`V1TransactionsCcBalanceInquiryTicketRequest`](../../doc/models/v1-transactions-cc-balance-inquiry-ticket-request.md) | Body, Required | - |
-| `expand` | [`Expand60Enum[] \| undefined`](../../doc/models/expand-60-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand60[] \| undefined`](../../doc/models/expand-60.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -19422,13 +19337,11 @@ const body: V1TransactionsCcBalanceInquiryTicketRequest = {
   customData: { 'data1': 'custom1', 'data2': 'custom2' },
   customerId: 'customerid',
   description: 'some description',
-  iiasInd: IiasIndEnum.Enum1,
   imageFront: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   imageBack: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   installment: true,
   installmentNumber: 1,
   installmentCount: 1,
-  recurringFlag: RecurringFlagEnum.Yes,
   installmentCounter: 1,
   installmentTotal: 1,
   subscription: false,
@@ -19463,7 +19376,6 @@ const body: V1TransactionsCcBalanceInquiryTicketRequest = {
   autoDeclineCvvOverride: false,
   autoDeclineStreetOverride: false,
   autoDeclineZipOverride: false,
-  ebtType: EbtTypeEnum.FoodStamp,
   secureAuthData: 'vVwL7UNHCf8W8M2LAfvRChNHN7c%3D',
   secureProtocolVersion: 2,
   secureCryptogram: 'ZVVEVDJITHpTNE9yNlNHMUh0R0E=',
@@ -19473,7 +19385,6 @@ const body: V1TransactionsCcBalanceInquiryTicketRequest = {
   threeDsServerTransId: 'd65e93c3-35ab-41ba-b307-767bfc19eae',
   clerkId: '1234',
   voucherNumber: '1234',
-  initiationType: InitiationTypeEnum.M103,
   billPayment: true,
   delayCharge: true,
   deferredAuth: true,
@@ -19483,7 +19394,7 @@ const body: V1TransactionsCcBalanceInquiryTicketRequest = {
 };
 
 try {
-  const response = await transactionsCreditCardController.cCBalanceInquiryTicket(body);
+  const response = await transactionsCreditCardController.ccBalanceInquiryTicket(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -19502,7 +19413,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -20562,18 +20473,18 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# CC Balance Inquiry - Tokenized
+# CC Balance Inquiry-Tokenized
 
 Create a new tokenized Credit Card balance inquiry transaction
 
 ```ts
-async cCBalanceInquiryTokenized(
+async ccBalanceInquiryTokenized(
   body: V1TransactionsCcBalanceInquiryTokenRequest,
-  expand?: Expand60Enum[],
+  expand?: Expand60[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseTransaction>>
 ```
@@ -20583,7 +20494,7 @@ async cCBalanceInquiryTokenized(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `body` | [`V1TransactionsCcBalanceInquiryTokenRequest`](../../doc/models/v1-transactions-cc-balance-inquiry-token-request.md) | Body, Required | - |
-| `expand` | [`Expand60Enum[] \| undefined`](../../doc/models/expand-60-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand60[] \| undefined`](../../doc/models/expand-60.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -20601,13 +20512,11 @@ const body: V1TransactionsCcBalanceInquiryTokenRequest = {
   customData: { 'data1': 'custom1', 'data2': 'custom2' },
   customerId: 'customerid',
   description: 'some description',
-  iiasInd: IiasIndEnum.Enum1,
   imageFront: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   imageBack: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   installment: true,
   installmentNumber: 1,
   installmentCount: 1,
-  recurringFlag: RecurringFlagEnum.Yes,
   installmentCounter: 1,
   installmentTotal: 1,
   subscription: false,
@@ -20642,7 +20551,6 @@ const body: V1TransactionsCcBalanceInquiryTokenRequest = {
   autoDeclineCvvOverride: false,
   autoDeclineStreetOverride: false,
   autoDeclineZipOverride: false,
-  ebtType: EbtTypeEnum.FoodStamp,
   secureAuthData: 'vVwL7UNHCf8W8M2LAfvRChNHN7c%3D',
   secureProtocolVersion: 2,
   secureCryptogram: 'ZVVEVDJITHpTNE9yNlNHMUh0R0E=',
@@ -20652,7 +20560,6 @@ const body: V1TransactionsCcBalanceInquiryTokenRequest = {
   threeDsServerTransId: 'd65e93c3-35ab-41ba-b307-767bfc19eae',
   clerkId: '1234',
   voucherNumber: '1234',
-  initiationType: InitiationTypeEnum.M103,
   billPayment: true,
   delayCharge: true,
   deferredAuth: true,
@@ -20663,7 +20570,7 @@ const body: V1TransactionsCcBalanceInquiryTokenRequest = {
 };
 
 try {
-  const response = await transactionsCreditCardController.cCBalanceInquiryTokenized(body);
+  const response = await transactionsCreditCardController.ccBalanceInquiryTokenized(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -20682,7 +20589,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -21742,18 +21649,18 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# CC Balance Inquiry - Wallet
+# CC Balance Inquiry-Wallet
 
 Create a new Wallet Credit Card balance inquiry transaction
 
 ```ts
-async cCBalanceInquiryWallet(
+async ccBalanceInquiryWallet(
   body: V1TransactionsCcBalanceInquiryWalletRequest,
-  expand?: Expand60Enum[],
+  expand?: Expand60[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseTransaction>>
 ```
@@ -21763,7 +21670,7 @@ async cCBalanceInquiryWallet(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `body` | [`V1TransactionsCcBalanceInquiryWalletRequest`](../../doc/models/v1-transactions-cc-balance-inquiry-wallet-request.md) | Body, Required | - |
-| `expand` | [`Expand60Enum[] \| undefined`](../../doc/models/expand-60-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand60[] \| undefined`](../../doc/models/expand-60.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -21775,7 +21682,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 ```ts
 const body: V1TransactionsCcBalanceInquiryWalletRequest = {
   walletData: 'wallet_data2',
-  walletProvider: WalletProviderEnum.GooglePay,
+  walletProvider: WalletProvider.GooglePay,
   checkinDate: '2021-12-01',
   checkoutDate: '2021-12-01',
   clerkNumber: 'AE1234',
@@ -21783,13 +21690,11 @@ const body: V1TransactionsCcBalanceInquiryWalletRequest = {
   customData: { 'data1': 'custom1', 'data2': 'custom2' },
   customerId: 'customerid',
   description: 'some description',
-  iiasInd: IiasIndEnum.Enum1,
   imageFront: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   imageBack: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   installment: true,
   installmentNumber: 1,
   installmentCount: 1,
-  recurringFlag: RecurringFlagEnum.Yes,
   installmentCounter: 1,
   installmentTotal: 1,
   subscription: false,
@@ -21824,7 +21729,6 @@ const body: V1TransactionsCcBalanceInquiryWalletRequest = {
   autoDeclineCvvOverride: false,
   autoDeclineStreetOverride: false,
   autoDeclineZipOverride: false,
-  ebtType: EbtTypeEnum.FoodStamp,
   secureAuthData: 'vVwL7UNHCf8W8M2LAfvRChNHN7c%3D',
   secureProtocolVersion: 2,
   secureCryptogram: 'ZVVEVDJITHpTNE9yNlNHMUh0R0E=',
@@ -21834,7 +21738,6 @@ const body: V1TransactionsCcBalanceInquiryWalletRequest = {
   threeDsServerTransId: 'd65e93c3-35ab-41ba-b307-767bfc19eae',
   clerkId: '1234',
   voucherNumber: '1234',
-  initiationType: InitiationTypeEnum.M103,
   billPayment: true,
   delayCharge: true,
   deferredAuth: true,
@@ -21845,7 +21748,7 @@ const body: V1TransactionsCcBalanceInquiryWalletRequest = {
 };
 
 try {
-  const response = await transactionsCreditCardController.cCBalanceInquiryWallet(body);
+  const response = await transactionsCreditCardController.ccBalanceInquiryWallet(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -21864,7 +21767,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -22924,7 +22827,7 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
@@ -22933,9 +22836,9 @@ try {
 Create a new keyed Credit Card force transaction
 
 ```ts
-async cCForce(
+async ccForce(
   body: V1TransactionsCcForceKeyedRequest,
-  expand?: Expand60Enum[],
+  expand?: Expand60[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseTransaction>>
 ```
@@ -22945,7 +22848,7 @@ async cCForce(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `body` | [`V1TransactionsCcForceKeyedRequest`](../../doc/models/v1-transactions-cc-force-keyed-request.md) | Body, Required | - |
-| `expand` | [`Expand60Enum[] \| undefined`](../../doc/models/expand-60-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand60[] \| undefined`](../../doc/models/expand-60.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -22966,13 +22869,11 @@ const body: V1TransactionsCcForceKeyedRequest = {
   customData: { 'data1': 'custom1', 'data2': 'custom2' },
   customerId: 'customerid',
   description: 'some description',
-  iiasInd: IiasIndEnum.Enum1,
   imageFront: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   imageBack: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   installment: true,
   installmentNumber: 1,
   installmentCount: 1,
-  recurringFlag: RecurringFlagEnum.Yes,
   installmentCounter: 1,
   installmentTotal: 1,
   subscription: false,
@@ -23007,7 +22908,6 @@ const body: V1TransactionsCcForceKeyedRequest = {
   autoDeclineCvvOverride: false,
   autoDeclineStreetOverride: false,
   autoDeclineZipOverride: false,
-  ebtType: EbtTypeEnum.FoodStamp,
   secureAuthData: 'vVwL7UNHCf8W8M2LAfvRChNHN7c%3D',
   secureProtocolVersion: 2,
   secureCryptogram: 'ZVVEVDJITHpTNE9yNlNHMUh0R0E=',
@@ -23017,14 +22917,12 @@ const body: V1TransactionsCcForceKeyedRequest = {
   threeDsServerTransId: 'd65e93c3-35ab-41ba-b307-767bfc19eae',
   clerkId: '1234',
   voucherNumber: '1234',
-  initiationType: InitiationTypeEnum.M103,
   billPayment: true,
   delayCharge: true,
   deferredAuth: true,
   ebtFoodEligibleAmount: 0,
   ebtCashEligibleAmount: 0,
   accountHolderName: 'smith',
-  entryModeId: EntryModeIdEnum.K,
   trackData: 'T051904524T 741025349520O 8520748520963',
   pin: '1234',
   ksn: '1234',
@@ -23032,7 +22930,7 @@ const body: V1TransactionsCcForceKeyedRequest = {
 };
 
 try {
-  const response = await transactionsCreditCardController.cCForce(body);
+  const response = await transactionsCreditCardController.ccForce(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -23051,7 +22949,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -24111,18 +24009,18 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# CC Force - Previous Transaction
+# CC Force-Previous Transaction
 
 Create a new Credit Card force transaction using previous transaction id
 
 ```ts
-async cCForcePreviousTransaction(
+async ccForcePreviousTransaction(
   body: V1TransactionsCcForcePrevTrxnRequest,
-  expand?: Expand60Enum[],
+  expand?: Expand60[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseTransaction>>
 ```
@@ -24132,7 +24030,7 @@ async cCForcePreviousTransaction(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `body` | [`V1TransactionsCcForcePrevTrxnRequest`](../../doc/models/v1-transactions-cc-force-prev-trxn-request.md) | Body, Required | - |
-| `expand` | [`Expand60Enum[] \| undefined`](../../doc/models/expand-60-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand60[] \| undefined`](../../doc/models/expand-60.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -24151,13 +24049,11 @@ const body: V1TransactionsCcForcePrevTrxnRequest = {
   customData: { 'data1': 'custom1', 'data2': 'custom2' },
   customerId: 'customerid',
   description: 'some description',
-  iiasInd: IiasIndEnum.Enum1,
   imageFront: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   imageBack: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   installment: true,
   installmentNumber: 1,
   installmentCount: 1,
-  recurringFlag: RecurringFlagEnum.Yes,
   installmentCounter: 1,
   installmentTotal: 1,
   subscription: false,
@@ -24192,7 +24088,6 @@ const body: V1TransactionsCcForcePrevTrxnRequest = {
   autoDeclineCvvOverride: false,
   autoDeclineStreetOverride: false,
   autoDeclineZipOverride: false,
-  ebtType: EbtTypeEnum.FoodStamp,
   secureAuthData: 'vVwL7UNHCf8W8M2LAfvRChNHN7c%3D',
   secureProtocolVersion: 2,
   secureCryptogram: 'ZVVEVDJITHpTNE9yNlNHMUh0R0E=',
@@ -24202,7 +24097,6 @@ const body: V1TransactionsCcForcePrevTrxnRequest = {
   threeDsServerTransId: 'd65e93c3-35ab-41ba-b307-767bfc19eae',
   clerkId: '1234',
   voucherNumber: '1234',
-  initiationType: InitiationTypeEnum.M103,
   billPayment: true,
   delayCharge: true,
   deferredAuth: true,
@@ -24214,7 +24108,7 @@ const body: V1TransactionsCcForcePrevTrxnRequest = {
 };
 
 try {
-  const response = await transactionsCreditCardController.cCForcePreviousTransaction(body);
+  const response = await transactionsCreditCardController.ccForcePreviousTransaction(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -24233,7 +24127,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -25293,18 +25187,18 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# CC Force - Swiped
+# CC Force-Swiped
 
 Create a new swiped Credit Card force transaction
 
 ```ts
-async cCForceSwiped(
+async ccForceSwiped(
   body: V1TransactionsCcForceSwipedRequest,
-  expand?: Expand60Enum[],
+  expand?: Expand60[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseTransaction>>
 ```
@@ -25314,7 +25208,7 @@ async cCForceSwiped(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `body` | [`V1TransactionsCcForceSwipedRequest`](../../doc/models/v1-transactions-cc-force-swiped-request.md) | Body, Required | - |
-| `expand` | [`Expand60Enum[] \| undefined`](../../doc/models/expand-60-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand60[] \| undefined`](../../doc/models/expand-60.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -25334,13 +25228,11 @@ const body: V1TransactionsCcForceSwipedRequest = {
   customData: { 'data1': 'custom1', 'data2': 'custom2' },
   customerId: 'customerid',
   description: 'some description',
-  iiasInd: IiasIndEnum.Enum1,
   imageFront: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   imageBack: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   installment: true,
   installmentNumber: 1,
   installmentCount: 1,
-  recurringFlag: RecurringFlagEnum.Yes,
   installmentCounter: 1,
   installmentTotal: 1,
   subscription: false,
@@ -25375,7 +25267,6 @@ const body: V1TransactionsCcForceSwipedRequest = {
   autoDeclineCvvOverride: false,
   autoDeclineStreetOverride: false,
   autoDeclineZipOverride: false,
-  ebtType: EbtTypeEnum.FoodStamp,
   secureAuthData: 'vVwL7UNHCf8W8M2LAfvRChNHN7c%3D',
   secureProtocolVersion: 2,
   secureCryptogram: 'ZVVEVDJITHpTNE9yNlNHMUh0R0E=',
@@ -25385,18 +25276,16 @@ const body: V1TransactionsCcForceSwipedRequest = {
   threeDsServerTransId: 'd65e93c3-35ab-41ba-b307-767bfc19eae',
   clerkId: '1234',
   voucherNumber: '1234',
-  initiationType: InitiationTypeEnum.M103,
   billPayment: true,
   delayCharge: true,
   deferredAuth: true,
   ebtFoodEligibleAmount: 0,
   ebtCashEligibleAmount: 0,
-  entryModeId: EntryModeIdEnum.K,
   accountHolderName: 'smith',
 };
 
 try {
-  const response = await transactionsCreditCardController.cCForceSwiped(body);
+  const response = await transactionsCreditCardController.ccForceSwiped(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -25415,7 +25304,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -26475,18 +26364,18 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# CC Force - Ticket
+# CC Force-Ticket
 
 Create a new ticket Credit Card force transaction
 
 ```ts
-async cCForceTicket(
+async ccForceTicket(
   body: V1TransactionsCcForceTicketRequest,
-  expand?: Expand60Enum[],
+  expand?: Expand60[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseTransaction>>
 ```
@@ -26496,7 +26385,7 @@ async cCForceTicket(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `body` | [`V1TransactionsCcForceTicketRequest`](../../doc/models/v1-transactions-cc-force-ticket-request.md) | Body, Required | - |
-| `expand` | [`Expand60Enum[] \| undefined`](../../doc/models/expand-60-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand60[] \| undefined`](../../doc/models/expand-60.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -26516,13 +26405,11 @@ const body: V1TransactionsCcForceTicketRequest = {
   customData: { 'data1': 'custom1', 'data2': 'custom2' },
   customerId: 'customerid',
   description: 'some description',
-  iiasInd: IiasIndEnum.Enum1,
   imageFront: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   imageBack: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   installment: true,
   installmentNumber: 1,
   installmentCount: 1,
-  recurringFlag: RecurringFlagEnum.Yes,
   installmentCounter: 1,
   installmentTotal: 1,
   subscription: false,
@@ -26557,7 +26444,6 @@ const body: V1TransactionsCcForceTicketRequest = {
   autoDeclineCvvOverride: false,
   autoDeclineStreetOverride: false,
   autoDeclineZipOverride: false,
-  ebtType: EbtTypeEnum.FoodStamp,
   secureAuthData: 'vVwL7UNHCf8W8M2LAfvRChNHN7c%3D',
   secureProtocolVersion: 2,
   secureCryptogram: 'ZVVEVDJITHpTNE9yNlNHMUh0R0E=',
@@ -26567,7 +26453,6 @@ const body: V1TransactionsCcForceTicketRequest = {
   threeDsServerTransId: 'd65e93c3-35ab-41ba-b307-767bfc19eae',
   clerkId: '1234',
   voucherNumber: '1234',
-  initiationType: InitiationTypeEnum.M103,
   billPayment: true,
   delayCharge: true,
   deferredAuth: true,
@@ -26578,7 +26463,7 @@ const body: V1TransactionsCcForceTicketRequest = {
 };
 
 try {
-  const response = await transactionsCreditCardController.cCForceTicket(body);
+  const response = await transactionsCreditCardController.ccForceTicket(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -26597,7 +26482,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -27657,18 +27542,18 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# CC Force - Tokenized
+# CC Force-Tokenized
 
 Create a new tokenized Credit Card force transaction
 
 ```ts
-async cCForceTokenized(
+async ccForceTokenized(
   body: V1TransactionsCcForceTokenRequest,
-  expand?: Expand60Enum[],
+  expand?: Expand60[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseTransaction>>
 ```
@@ -27678,7 +27563,7 @@ async cCForceTokenized(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `body` | [`V1TransactionsCcForceTokenRequest`](../../doc/models/v1-transactions-cc-force-token-request.md) | Body, Required | - |
-| `expand` | [`Expand60Enum[] \| undefined`](../../doc/models/expand-60-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand60[] \| undefined`](../../doc/models/expand-60.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -27697,13 +27582,11 @@ const body: V1TransactionsCcForceTokenRequest = {
   customData: { 'data1': 'custom1', 'data2': 'custom2' },
   customerId: 'customerid',
   description: 'some description',
-  iiasInd: IiasIndEnum.Enum1,
   imageFront: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   imageBack: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   installment: true,
   installmentNumber: 1,
   installmentCount: 1,
-  recurringFlag: RecurringFlagEnum.Yes,
   installmentCounter: 1,
   installmentTotal: 1,
   subscription: false,
@@ -27738,7 +27621,6 @@ const body: V1TransactionsCcForceTokenRequest = {
   autoDeclineCvvOverride: false,
   autoDeclineStreetOverride: false,
   autoDeclineZipOverride: false,
-  ebtType: EbtTypeEnum.FoodStamp,
   secureAuthData: 'vVwL7UNHCf8W8M2LAfvRChNHN7c%3D',
   secureProtocolVersion: 2,
   secureCryptogram: 'ZVVEVDJITHpTNE9yNlNHMUh0R0E=',
@@ -27748,7 +27630,6 @@ const body: V1TransactionsCcForceTokenRequest = {
   threeDsServerTransId: 'd65e93c3-35ab-41ba-b307-767bfc19eae',
   clerkId: '1234',
   voucherNumber: '1234',
-  initiationType: InitiationTypeEnum.M103,
   billPayment: true,
   delayCharge: true,
   deferredAuth: true,
@@ -27760,7 +27641,7 @@ const body: V1TransactionsCcForceTokenRequest = {
 };
 
 try {
-  const response = await transactionsCreditCardController.cCForceTokenized(body);
+  const response = await transactionsCreditCardController.ccForceTokenized(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -27779,7 +27660,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -28839,18 +28720,18 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# CC Force - Wallet
+# CC Force-Wallet
 
 Create a new Wallet Credit Card force transaction
 
 ```ts
-async cCForceWallet(
+async ccForceWallet(
   body: V1TransactionsCcForceWalletRequest,
-  expand?: Expand60Enum[],
+  expand?: Expand60[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseTransaction>>
 ```
@@ -28860,7 +28741,7 @@ async cCForceWallet(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `body` | [`V1TransactionsCcForceWalletRequest`](../../doc/models/v1-transactions-cc-force-wallet-request.md) | Body, Required | - |
-| `expand` | [`Expand60Enum[] \| undefined`](../../doc/models/expand-60-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand60[] \| undefined`](../../doc/models/expand-60.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -28872,7 +28753,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 ```ts
 const body: V1TransactionsCcForceWalletRequest = {
   walletData: 'wallet_data2',
-  walletProvider: WalletProviderEnum.GooglePay,
+  walletProvider: WalletProvider.GooglePay,
   authCode: 'abc123',
   checkinDate: '2021-12-01',
   checkoutDate: '2021-12-01',
@@ -28881,13 +28762,11 @@ const body: V1TransactionsCcForceWalletRequest = {
   customData: { 'data1': 'custom1', 'data2': 'custom2' },
   customerId: 'customerid',
   description: 'some description',
-  iiasInd: IiasIndEnum.Enum1,
   imageFront: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   imageBack: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   installment: true,
   installmentNumber: 1,
   installmentCount: 1,
-  recurringFlag: RecurringFlagEnum.Yes,
   installmentCounter: 1,
   installmentTotal: 1,
   subscription: false,
@@ -28922,7 +28801,6 @@ const body: V1TransactionsCcForceWalletRequest = {
   autoDeclineCvvOverride: false,
   autoDeclineStreetOverride: false,
   autoDeclineZipOverride: false,
-  ebtType: EbtTypeEnum.FoodStamp,
   secureAuthData: 'vVwL7UNHCf8W8M2LAfvRChNHN7c%3D',
   secureProtocolVersion: 2,
   secureCryptogram: 'ZVVEVDJITHpTNE9yNlNHMUh0R0E=',
@@ -28932,7 +28810,6 @@ const body: V1TransactionsCcForceWalletRequest = {
   threeDsServerTransId: 'd65e93c3-35ab-41ba-b307-767bfc19eae',
   clerkId: '1234',
   voucherNumber: '1234',
-  initiationType: InitiationTypeEnum.M103,
   billPayment: true,
   delayCharge: true,
   deferredAuth: true,
@@ -28944,7 +28821,7 @@ const body: V1TransactionsCcForceWalletRequest = {
 };
 
 try {
-  const response = await transactionsCreditCardController.cCForceWallet(body);
+  const response = await transactionsCreditCardController.ccForceWallet(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -28963,7 +28840,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -30023,7 +29900,7 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
@@ -30032,9 +29909,9 @@ try {
 Create a new keyed Credit Card refund transaction
 
 ```ts
-async cCRefund(
+async ccRefund(
   body: V1TransactionsCcRefundKeyedRequest,
-  expand?: Expand60Enum[],
+  expand?: Expand60[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseTransaction>>
 ```
@@ -30044,7 +29921,7 @@ async cCRefund(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `body` | [`V1TransactionsCcRefundKeyedRequest`](../../doc/models/v1-transactions-cc-refund-keyed-request.md) | Body, Required | - |
-| `expand` | [`Expand60Enum[] \| undefined`](../../doc/models/expand-60-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand60[] \| undefined`](../../doc/models/expand-60.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -30063,13 +29940,11 @@ const body: V1TransactionsCcRefundKeyedRequest = {
   customData: { 'data1': 'custom1', 'data2': 'custom2' },
   customerId: 'customerid',
   description: 'some description',
-  iiasInd: IiasIndEnum.Enum1,
   imageFront: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   imageBack: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   installment: true,
   installmentNumber: 1,
   installmentCount: 1,
-  recurringFlag: RecurringFlagEnum.Yes,
   installmentCounter: 1,
   installmentTotal: 1,
   subscription: false,
@@ -30103,7 +29978,6 @@ const body: V1TransactionsCcRefundKeyedRequest = {
   autoDeclineCvvOverride: false,
   autoDeclineStreetOverride: false,
   autoDeclineZipOverride: false,
-  ebtType: EbtTypeEnum.FoodStamp,
   secureAuthData: 'vVwL7UNHCf8W8M2LAfvRChNHN7c%3D',
   secureProtocolVersion: 2,
   secureCryptogram: 'ZVVEVDJITHpTNE9yNlNHMUh0R0E=',
@@ -30113,14 +29987,12 @@ const body: V1TransactionsCcRefundKeyedRequest = {
   threeDsServerTransId: 'd65e93c3-35ab-41ba-b307-767bfc19eae',
   clerkId: '1234',
   voucherNumber: '1234',
-  initiationType: InitiationTypeEnum.M103,
   billPayment: true,
   delayCharge: true,
   deferredAuth: true,
   ebtFoodEligibleAmount: 0,
   ebtCashEligibleAmount: 0,
   accountHolderName: 'smith',
-  entryModeId: EntryModeIdEnum.K,
   trackData: 'T051904524T 741025349520O 8520748520963',
   pin: '1234',
   ksn: '1234',
@@ -30128,7 +30000,7 @@ const body: V1TransactionsCcRefundKeyedRequest = {
 };
 
 try {
-  const response = await transactionsCreditCardController.cCRefund(body);
+  const response = await transactionsCreditCardController.ccRefund(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -30147,7 +30019,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -31207,18 +31079,18 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# CC Refund - Previous Transaction
+# CC Refund-Previous Transaction
 
 Create a new Credit Card refund transaction using previous transaction id
 
 ```ts
-async cCRefundPreviousTransaction(
+async ccRefundPreviousTransaction(
   body: V1TransactionsCcRefundPrevTrxnRequest,
-  expand?: Expand60Enum[],
+  expand?: Expand60[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseTransaction>>
 ```
@@ -31228,7 +31100,7 @@ async cCRefundPreviousTransaction(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `body` | [`V1TransactionsCcRefundPrevTrxnRequest`](../../doc/models/v1-transactions-cc-refund-prev-trxn-request.md) | Body, Required | - |
-| `expand` | [`Expand60Enum[] \| undefined`](../../doc/models/expand-60-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand60[] \| undefined`](../../doc/models/expand-60.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -31246,13 +31118,11 @@ const body: V1TransactionsCcRefundPrevTrxnRequest = {
   customData: { 'data1': 'custom1', 'data2': 'custom2' },
   customerId: 'customerid',
   description: 'some description',
-  iiasInd: IiasIndEnum.Enum1,
   imageFront: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   imageBack: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   installment: true,
   installmentNumber: 1,
   installmentCount: 1,
-  recurringFlag: RecurringFlagEnum.Yes,
   installmentCounter: 1,
   installmentTotal: 1,
   subscription: false,
@@ -31287,7 +31157,6 @@ const body: V1TransactionsCcRefundPrevTrxnRequest = {
   autoDeclineCvvOverride: false,
   autoDeclineStreetOverride: false,
   autoDeclineZipOverride: false,
-  ebtType: EbtTypeEnum.FoodStamp,
   secureAuthData: 'vVwL7UNHCf8W8M2LAfvRChNHN7c%3D',
   secureProtocolVersion: 2,
   secureCryptogram: 'ZVVEVDJITHpTNE9yNlNHMUh0R0E=',
@@ -31297,7 +31166,6 @@ const body: V1TransactionsCcRefundPrevTrxnRequest = {
   threeDsServerTransId: 'd65e93c3-35ab-41ba-b307-767bfc19eae',
   clerkId: '1234',
   voucherNumber: '1234',
-  initiationType: InitiationTypeEnum.M103,
   billPayment: true,
   delayCharge: true,
   deferredAuth: true,
@@ -31308,7 +31176,7 @@ const body: V1TransactionsCcRefundPrevTrxnRequest = {
 };
 
 try {
-  const response = await transactionsCreditCardController.cCRefundPreviousTransaction(body);
+  const response = await transactionsCreditCardController.ccRefundPreviousTransaction(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -31327,7 +31195,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -32387,18 +32255,18 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# CC Refund - Swiped
+# CC Refund-Swiped
 
 Create a new swiped Credit Card refund transaction
 
 ```ts
-async cCRefundSwiped(
+async ccRefundSwiped(
   body: V1TransactionsCcRefundSwipedRequest,
-  expand?: Expand60Enum[],
+  expand?: Expand60[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseTransaction>>
 ```
@@ -32408,7 +32276,7 @@ async cCRefundSwiped(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `body` | [`V1TransactionsCcRefundSwipedRequest`](../../doc/models/v1-transactions-cc-refund-swiped-request.md) | Body, Required | - |
-| `expand` | [`Expand60Enum[] \| undefined`](../../doc/models/expand-60-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand60[] \| undefined`](../../doc/models/expand-60.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -32428,13 +32296,11 @@ const body: V1TransactionsCcRefundSwipedRequest = {
   customData: { 'data1': 'custom1', 'data2': 'custom2' },
   customerId: 'customerid',
   description: 'some description',
-  iiasInd: IiasIndEnum.Enum1,
   imageFront: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   imageBack: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   installment: true,
   installmentNumber: 1,
   installmentCount: 1,
-  recurringFlag: RecurringFlagEnum.Yes,
   installmentCounter: 1,
   installmentTotal: 1,
   subscription: false,
@@ -32468,7 +32334,6 @@ const body: V1TransactionsCcRefundSwipedRequest = {
   autoDeclineCvvOverride: false,
   autoDeclineStreetOverride: false,
   autoDeclineZipOverride: false,
-  ebtType: EbtTypeEnum.FoodStamp,
   secureAuthData: 'vVwL7UNHCf8W8M2LAfvRChNHN7c%3D',
   secureProtocolVersion: 2,
   secureCryptogram: 'ZVVEVDJITHpTNE9yNlNHMUh0R0E=',
@@ -32478,18 +32343,16 @@ const body: V1TransactionsCcRefundSwipedRequest = {
   threeDsServerTransId: 'd65e93c3-35ab-41ba-b307-767bfc19eae',
   clerkId: '1234',
   voucherNumber: '1234',
-  initiationType: InitiationTypeEnum.M103,
   billPayment: true,
   delayCharge: true,
   deferredAuth: true,
   ebtFoodEligibleAmount: 0,
   ebtCashEligibleAmount: 0,
-  entryModeId: EntryModeIdEnum.K,
   accountHolderName: 'smith',
 };
 
 try {
-  const response = await transactionsCreditCardController.cCRefundSwiped(body);
+  const response = await transactionsCreditCardController.ccRefundSwiped(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -32508,7 +32371,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -33568,18 +33431,18 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# CC Refund - Tap to Pay
+# CC Refund-Tap to Pay
 
 Create a new Tap To Pay Credit Card refund transaction
 
 ```ts
-async cCRefundTapToPay(
+async ccRefundTapToPay(
   body: V1TransactionsCcRefundTaptopayRequest,
-  expand?: Expand60Enum[],
+  expand?: Expand60[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseTransaction>>
 ```
@@ -33589,7 +33452,7 @@ async cCRefundTapToPay(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `body` | [`V1TransactionsCcRefundTaptopayRequest`](../../doc/models/v1-transactions-cc-refund-taptopay-request.md) | Body, Required | - |
-| `expand` | [`Expand60Enum[] \| undefined`](../../doc/models/expand-60-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand60[] \| undefined`](../../doc/models/expand-60.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -33609,13 +33472,11 @@ const body: V1TransactionsCcRefundTaptopayRequest = {
   customData: { 'data1': 'custom1', 'data2': 'custom2' },
   customerId: 'customerid',
   description: 'some description',
-  iiasInd: IiasIndEnum.Enum1,
   imageFront: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   imageBack: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   installment: true,
   installmentNumber: 1,
   installmentCount: 1,
-  recurringFlag: RecurringFlagEnum.Yes,
   installmentCounter: 1,
   installmentTotal: 1,
   subscription: false,
@@ -33650,13 +33511,11 @@ const body: V1TransactionsCcRefundTaptopayRequest = {
   autoDeclineCvvOverride: false,
   autoDeclineStreetOverride: false,
   autoDeclineZipOverride: false,
-  ebtType: EbtTypeEnum.FoodStamp,
   secureCryptogram: 'ZVVEVDJITHpTNE9yNlNHMUh0R0E=',
   secureDirectoryServerTransactionId: 'd65e93c3-35ab-41ba-b307-767bfc19eae',
   terminalSerialNumber: '1234567890',
   clerkId: '1234',
   voucherNumber: '1234',
-  initiationType: InitiationTypeEnum.M103,
   billPayment: true,
   delayCharge: true,
   deferredAuth: true,
@@ -33666,7 +33525,7 @@ const body: V1TransactionsCcRefundTaptopayRequest = {
 };
 
 try {
-  const response = await transactionsCreditCardController.cCRefundTapToPay(body);
+  const response = await transactionsCreditCardController.ccRefundTapToPay(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -33685,7 +33544,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -34745,16 +34604,16 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# CC Refund - Terminal
+# CC Refund-Terminal
 
 Create a new terminal Credit Card refund transaction
 
 ```ts
-async cCRefundTerminal(
+async ccRefundTerminal(
   body: V1TransactionsCcRefundTerminalRequest,
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseTransactionProcessing>>
@@ -34785,13 +34644,11 @@ const body: V1TransactionsCcRefundTerminalRequest = {
   customData: { 'data1': 'custom1', 'data2': 'custom2' },
   customerId: 'customerid',
   description: 'some description',
-  iiasInd: IiasIndEnum.Enum1,
   imageFront: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   imageBack: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   installment: true,
   installmentNumber: 1,
   installmentCount: 1,
-  recurringFlag: RecurringFlagEnum.Yes,
   installmentCounter: 1,
   installmentTotal: 1,
   subscription: false,
@@ -34823,7 +34680,6 @@ const body: V1TransactionsCcRefundTerminalRequest = {
   autoDeclineCvvOverride: false,
   autoDeclineStreetOverride: false,
   autoDeclineZipOverride: false,
-  ebtType: EbtTypeEnum.FoodStamp,
   secureAuthData: 'vVwL7UNHCf8W8M2LAfvRChNHN7c%3D',
   secureProtocolVersion: 2,
   secureCryptogram: 'ZVVEVDJITHpTNE9yNlNHMUh0R0E=',
@@ -34833,17 +34689,15 @@ const body: V1TransactionsCcRefundTerminalRequest = {
   threeDsServerTransId: 'd65e93c3-35ab-41ba-b307-767bfc19eae',
   clerkId: '1234',
   voucherNumber: '1234',
-  initiationType: InitiationTypeEnum.M103,
   billPayment: true,
   delayCharge: true,
   deferredAuth: true,
   ebtFoodEligibleAmount: 0,
   ebtCashEligibleAmount: 0,
-  eFormat: EFormatEnum.Magnesafe,
 };
 
 try {
-  const response = await transactionsCreditCardController.cCRefundTerminal(body);
+  const response = await transactionsCreditCardController.ccRefundTerminal(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -34862,7 +34716,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -34889,18 +34743,18 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# CC Refund - Ticket
+# CC Refund-Ticket
 
 Create a new ticket Credit Card refund transaction
 
 ```ts
-async cCRefundTicket(
+async ccRefundTicket(
   body: V1TransactionsCcRefundTicketRequest,
-  expand?: Expand60Enum[],
+  expand?: Expand60[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseTransaction>>
 ```
@@ -34910,7 +34764,7 @@ async cCRefundTicket(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `body` | [`V1TransactionsCcRefundTicketRequest`](../../doc/models/v1-transactions-cc-refund-ticket-request.md) | Body, Required | - |
-| `expand` | [`Expand60Enum[] \| undefined`](../../doc/models/expand-60-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand60[] \| undefined`](../../doc/models/expand-60.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -34930,13 +34784,11 @@ const body: V1TransactionsCcRefundTicketRequest = {
   customData: { 'data1': 'custom1', 'data2': 'custom2' },
   customerId: 'customerid',
   description: 'some description',
-  iiasInd: IiasIndEnum.Enum1,
   imageFront: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   imageBack: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   installment: true,
   installmentNumber: 1,
   installmentCount: 1,
-  recurringFlag: RecurringFlagEnum.Yes,
   installmentCounter: 1,
   installmentTotal: 1,
   subscription: false,
@@ -34970,7 +34822,6 @@ const body: V1TransactionsCcRefundTicketRequest = {
   autoDeclineCvvOverride: false,
   autoDeclineStreetOverride: false,
   autoDeclineZipOverride: false,
-  ebtType: EbtTypeEnum.FoodStamp,
   secureAuthData: 'vVwL7UNHCf8W8M2LAfvRChNHN7c%3D',
   secureProtocolVersion: 2,
   secureCryptogram: 'ZVVEVDJITHpTNE9yNlNHMUh0R0E=',
@@ -34980,7 +34831,6 @@ const body: V1TransactionsCcRefundTicketRequest = {
   threeDsServerTransId: 'd65e93c3-35ab-41ba-b307-767bfc19eae',
   clerkId: '1234',
   voucherNumber: '1234',
-  initiationType: InitiationTypeEnum.M103,
   billPayment: true,
   delayCharge: true,
   deferredAuth: true,
@@ -34990,7 +34840,7 @@ const body: V1TransactionsCcRefundTicketRequest = {
 };
 
 try {
-  const response = await transactionsCreditCardController.cCRefundTicket(body);
+  const response = await transactionsCreditCardController.ccRefundTicket(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -35009,7 +34859,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -36069,18 +35919,18 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# CC Refund - Tokenized
+# CC Refund-Tokenized
 
 Create a new tokenized Credit Card refund transaction
 
 ```ts
-async cCRefundTokenized(
+async ccRefundTokenized(
   body: V1TransactionsCcRefundTokenRequest,
-  expand?: Expand60Enum[],
+  expand?: Expand60[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseTransaction>>
 ```
@@ -36090,7 +35940,7 @@ async cCRefundTokenized(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `body` | [`V1TransactionsCcRefundTokenRequest`](../../doc/models/v1-transactions-cc-refund-token-request.md) | Body, Required | - |
-| `expand` | [`Expand60Enum[] \| undefined`](../../doc/models/expand-60-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand60[] \| undefined`](../../doc/models/expand-60.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -36109,13 +35959,11 @@ const body: V1TransactionsCcRefundTokenRequest = {
   customData: { 'data1': 'custom1', 'data2': 'custom2' },
   customerId: 'customerid',
   description: 'some description',
-  iiasInd: IiasIndEnum.Enum1,
   imageFront: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   imageBack: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   installment: true,
   installmentNumber: 1,
   installmentCount: 1,
-  recurringFlag: RecurringFlagEnum.Yes,
   installmentCounter: 1,
   installmentTotal: 1,
   subscription: false,
@@ -36149,7 +35997,6 @@ const body: V1TransactionsCcRefundTokenRequest = {
   autoDeclineCvvOverride: false,
   autoDeclineStreetOverride: false,
   autoDeclineZipOverride: false,
-  ebtType: EbtTypeEnum.FoodStamp,
   secureAuthData: 'vVwL7UNHCf8W8M2LAfvRChNHN7c%3D',
   secureProtocolVersion: 2,
   secureCryptogram: 'ZVVEVDJITHpTNE9yNlNHMUh0R0E=',
@@ -36159,7 +36006,6 @@ const body: V1TransactionsCcRefundTokenRequest = {
   threeDsServerTransId: 'd65e93c3-35ab-41ba-b307-767bfc19eae',
   clerkId: '1234',
   voucherNumber: '1234',
-  initiationType: InitiationTypeEnum.M103,
   billPayment: true,
   delayCharge: true,
   deferredAuth: true,
@@ -36170,7 +36016,7 @@ const body: V1TransactionsCcRefundTokenRequest = {
 };
 
 try {
-  const response = await transactionsCreditCardController.cCRefundTokenized(body);
+  const response = await transactionsCreditCardController.ccRefundTokenized(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -36189,7 +36035,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -37249,18 +37095,18 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# CC Refund - Wallet
+# CC Refund-Wallet
 
 Create a new Wallet Credit Card refund transaction
 
 ```ts
-async cCRefundWallet(
+async ccRefundWallet(
   body: V1TransactionsCcRefundWalletRequest,
-  expand?: Expand60Enum[],
+  expand?: Expand60[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseTransaction>>
 ```
@@ -37270,7 +37116,7 @@ async cCRefundWallet(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `body` | [`V1TransactionsCcRefundWalletRequest`](../../doc/models/v1-transactions-cc-refund-wallet-request.md) | Body, Required | - |
-| `expand` | [`Expand60Enum[] \| undefined`](../../doc/models/expand-60-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand60[] \| undefined`](../../doc/models/expand-60.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -37283,7 +37129,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 const body: V1TransactionsCcRefundWalletRequest = {
   transactionAmount: 1,
   walletData: 'wallet_data2',
-  walletProvider: WalletProviderEnum.GooglePay,
+  walletProvider: WalletProvider.GooglePay,
   checkinDate: '2021-12-01',
   checkoutDate: '2021-12-01',
   clerkNumber: 'AE1234',
@@ -37291,13 +37137,11 @@ const body: V1TransactionsCcRefundWalletRequest = {
   customData: { 'data1': 'custom1', 'data2': 'custom2' },
   customerId: 'customerid',
   description: 'some description',
-  iiasInd: IiasIndEnum.Enum1,
   imageFront: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   imageBack: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   installment: true,
   installmentNumber: 1,
   installmentCount: 1,
-  recurringFlag: RecurringFlagEnum.Yes,
   installmentCounter: 1,
   installmentTotal: 1,
   subscription: false,
@@ -37331,7 +37175,6 @@ const body: V1TransactionsCcRefundWalletRequest = {
   autoDeclineCvvOverride: false,
   autoDeclineStreetOverride: false,
   autoDeclineZipOverride: false,
-  ebtType: EbtTypeEnum.FoodStamp,
   secureAuthData: 'vVwL7UNHCf8W8M2LAfvRChNHN7c%3D',
   secureProtocolVersion: 2,
   secureCryptogram: 'ZVVEVDJITHpTNE9yNlNHMUh0R0E=',
@@ -37341,7 +37184,6 @@ const body: V1TransactionsCcRefundWalletRequest = {
   threeDsServerTransId: 'd65e93c3-35ab-41ba-b307-767bfc19eae',
   clerkId: '1234',
   voucherNumber: '1234',
-  initiationType: InitiationTypeEnum.M103,
   billPayment: true,
   delayCharge: true,
   deferredAuth: true,
@@ -37352,7 +37194,7 @@ const body: V1TransactionsCcRefundWalletRequest = {
 };
 
 try {
-  const response = await transactionsCreditCardController.cCRefundWallet(body);
+  const response = await transactionsCreditCardController.ccRefundWallet(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -37371,7 +37213,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -38431,7 +38273,7 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
@@ -38440,9 +38282,9 @@ try {
 Create a new keyed Credit Card sale transaction with a non hosted card form. This is an in PCI Scope endpoint and requires PCI compliance verification.
 
 ```ts
-async cCSale(
+async ccSale(
   body: V1TransactionsCcSaleKeyedRequest,
-  expand?: Expand60Enum[],
+  expand?: Expand60[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseTransaction>>
 ```
@@ -38452,7 +38294,7 @@ async cCSale(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `body` | [`V1TransactionsCcSaleKeyedRequest`](../../doc/models/v1-transactions-cc-sale-keyed-request.md) | Body, Required | - |
-| `expand` | [`Expand60Enum[] \| undefined`](../../doc/models/expand-60-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand60[] \| undefined`](../../doc/models/expand-60.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -38473,13 +38315,11 @@ const body: V1TransactionsCcSaleKeyedRequest = {
   customData: { 'data1': 'custom1', 'data2': 'custom2' },
   customerId: 'customerid',
   description: 'some description',
-  iiasInd: IiasIndEnum.Enum1,
   imageFront: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   imageBack: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   installment: true,
   installmentNumber: 1,
   installmentCount: 1,
-  recurringFlag: RecurringFlagEnum.Yes,
   installmentCounter: 1,
   installmentTotal: 1,
   subscription: false,
@@ -38513,7 +38353,6 @@ const body: V1TransactionsCcSaleKeyedRequest = {
   autoDeclineCvvOverride: false,
   autoDeclineStreetOverride: false,
   autoDeclineZipOverride: false,
-  ebtType: EbtTypeEnum.FoodStamp,
   secureAuthData: 'vVwL7UNHCf8W8M2LAfvRChNHN7c%3D',
   secureProtocolVersion: 2,
   secureCryptogram: 'ZVVEVDJITHpTNE9yNlNHMUh0R0E=',
@@ -38523,21 +38362,19 @@ const body: V1TransactionsCcSaleKeyedRequest = {
   threeDsServerTransId: 'd65e93c3-35ab-41ba-b307-767bfc19eae',
   clerkId: '1234',
   voucherNumber: '1234',
-  initiationType: InitiationTypeEnum.M103,
   billPayment: true,
   delayCharge: true,
   deferredAuth: true,
   ebtFoodEligibleAmount: 0,
   ebtCashEligibleAmount: 0,
   accountHolderName: 'smith',
-  entryModeId: EntryModeIdEnum.K,
   trackData: 'T051904524T 741025349520O 8520748520963',
   pin: '1234',
   ksn: '1234',
 };
 
 try {
-  const response = await transactionsCreditCardController.cCSale(body);
+  const response = await transactionsCreditCardController.ccSale(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -38556,7 +38393,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -39616,18 +39453,18 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# CC Sale - Previous Transaction
+# CC Sale-Previous Transaction
 
 Create a new Credit Card sale transaction using previous transaction id
 
 ```ts
-async cCSalePreviousTransaction(
+async ccSalePreviousTransaction(
   body: V1TransactionsCcSalePrevTrxnRequest,
-  expand?: Expand60Enum[],
+  expand?: Expand60[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseTransaction>>
 ```
@@ -39637,7 +39474,7 @@ async cCSalePreviousTransaction(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `body` | [`V1TransactionsCcSalePrevTrxnRequest`](../../doc/models/v1-transactions-cc-sale-prev-trxn-request.md) | Body, Required | - |
-| `expand` | [`Expand60Enum[] \| undefined`](../../doc/models/expand-60-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand60[] \| undefined`](../../doc/models/expand-60.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -39655,13 +39492,11 @@ const body: V1TransactionsCcSalePrevTrxnRequest = {
   customData: { 'data1': 'custom1', 'data2': 'custom2' },
   customerId: 'customerid',
   description: 'some description',
-  iiasInd: IiasIndEnum.Enum1,
   imageFront: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   imageBack: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   installment: true,
   installmentNumber: 1,
   installmentCount: 1,
-  recurringFlag: RecurringFlagEnum.Yes,
   installmentCounter: 1,
   installmentTotal: 1,
   subscription: false,
@@ -39696,7 +39531,6 @@ const body: V1TransactionsCcSalePrevTrxnRequest = {
   autoDeclineCvvOverride: false,
   autoDeclineStreetOverride: false,
   autoDeclineZipOverride: false,
-  ebtType: EbtTypeEnum.FoodStamp,
   secureAuthData: 'vVwL7UNHCf8W8M2LAfvRChNHN7c%3D',
   secureProtocolVersion: 2,
   secureCryptogram: 'ZVVEVDJITHpTNE9yNlNHMUh0R0E=',
@@ -39706,7 +39540,6 @@ const body: V1TransactionsCcSalePrevTrxnRequest = {
   threeDsServerTransId: 'd65e93c3-35ab-41ba-b307-767bfc19eae',
   clerkId: '1234',
   voucherNumber: '1234',
-  initiationType: InitiationTypeEnum.M103,
   billPayment: true,
   delayCharge: true,
   deferredAuth: true,
@@ -39717,7 +39550,7 @@ const body: V1TransactionsCcSalePrevTrxnRequest = {
 };
 
 try {
-  const response = await transactionsCreditCardController.cCSalePreviousTransaction(body);
+  const response = await transactionsCreditCardController.ccSalePreviousTransaction(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -39736,7 +39569,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -40796,18 +40629,18 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# CC Sale - Swiped
+# CC Sale-Swiped
 
 Create a new swiped Credit Card sale transaction
 
 ```ts
-async cCSaleSwiped(
+async ccSaleSwiped(
   body: V1TransactionsCcSaleSwipedRequest,
-  expand?: Expand60Enum[],
+  expand?: Expand60[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseTransaction>>
 ```
@@ -40817,7 +40650,7 @@ async cCSaleSwiped(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `body` | [`V1TransactionsCcSaleSwipedRequest`](../../doc/models/v1-transactions-cc-sale-swiped-request.md) | Body, Required | - |
-| `expand` | [`Expand60Enum[] \| undefined`](../../doc/models/expand-60-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand60[] \| undefined`](../../doc/models/expand-60.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -40837,13 +40670,11 @@ const body: V1TransactionsCcSaleSwipedRequest = {
   customData: { 'data1': 'custom1', 'data2': 'custom2' },
   customerId: 'customerid',
   description: 'some description',
-  iiasInd: IiasIndEnum.Enum1,
   imageFront: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   imageBack: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   installment: true,
   installmentNumber: 1,
   installmentCount: 1,
-  recurringFlag: RecurringFlagEnum.Yes,
   installmentCounter: 1,
   installmentTotal: 1,
   subscription: false,
@@ -40877,7 +40708,6 @@ const body: V1TransactionsCcSaleSwipedRequest = {
   autoDeclineCvvOverride: false,
   autoDeclineStreetOverride: false,
   autoDeclineZipOverride: false,
-  ebtType: EbtTypeEnum.FoodStamp,
   secureAuthData: 'vVwL7UNHCf8W8M2LAfvRChNHN7c%3D',
   secureProtocolVersion: 2,
   secureCryptogram: 'ZVVEVDJITHpTNE9yNlNHMUh0R0E=',
@@ -40887,18 +40717,16 @@ const body: V1TransactionsCcSaleSwipedRequest = {
   threeDsServerTransId: 'd65e93c3-35ab-41ba-b307-767bfc19eae',
   clerkId: '1234',
   voucherNumber: '1234',
-  initiationType: InitiationTypeEnum.M103,
   billPayment: true,
   delayCharge: true,
   deferredAuth: true,
   ebtFoodEligibleAmount: 0,
   ebtCashEligibleAmount: 0,
-  entryModeId: EntryModeIdEnum.K,
   accountHolderName: 'smith',
 };
 
 try {
-  const response = await transactionsCreditCardController.cCSaleSwiped(body);
+  const response = await transactionsCreditCardController.ccSaleSwiped(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -40917,7 +40745,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -41977,18 +41805,18 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# CC Sale - Tap to Pay
+# CC Sale-Tap to Pay
 
 Create a new Tap To Pay Credit card sale transaction. Only supported on native iOS integrations.
 
 ```ts
-async cCSaleTapToPay(
+async ccSaleTapToPay(
   body: V1TransactionsCcSaleTaptopayRequest,
-  expand?: Expand60Enum[],
+  expand?: Expand60[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseTransaction>>
 ```
@@ -41998,7 +41826,7 @@ async cCSaleTapToPay(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `body` | [`V1TransactionsCcSaleTaptopayRequest`](../../doc/models/v1-transactions-cc-sale-taptopay-request.md) | Body, Required | - |
-| `expand` | [`Expand60Enum[] \| undefined`](../../doc/models/expand-60-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand60[] \| undefined`](../../doc/models/expand-60.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -42018,13 +41846,11 @@ const body: V1TransactionsCcSaleTaptopayRequest = {
   customData: { 'data1': 'custom1', 'data2': 'custom2' },
   customerId: 'customerid',
   description: 'some description',
-  iiasInd: IiasIndEnum.Enum1,
   imageFront: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   imageBack: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   installment: true,
   installmentNumber: 1,
   installmentCount: 1,
-  recurringFlag: RecurringFlagEnum.Yes,
   installmentCounter: 1,
   installmentTotal: 1,
   subscription: false,
@@ -42059,13 +41885,11 @@ const body: V1TransactionsCcSaleTaptopayRequest = {
   autoDeclineCvvOverride: false,
   autoDeclineStreetOverride: false,
   autoDeclineZipOverride: false,
-  ebtType: EbtTypeEnum.FoodStamp,
   secureCryptogram: 'ZVVEVDJITHpTNE9yNlNHMUh0R0E=',
   secureDirectoryServerTransactionId: 'd65e93c3-35ab-41ba-b307-767bfc19eae',
   terminalSerialNumber: '1234567890',
   clerkId: '1234',
   voucherNumber: '1234',
-  initiationType: InitiationTypeEnum.M103,
   billPayment: true,
   delayCharge: true,
   deferredAuth: true,
@@ -42074,7 +41898,7 @@ const body: V1TransactionsCcSaleTaptopayRequest = {
 };
 
 try {
-  const response = await transactionsCreditCardController.cCSaleTapToPay(body);
+  const response = await transactionsCreditCardController.ccSaleTapToPay(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -42093,7 +41917,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -43153,16 +42977,16 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# CC Sale - Terminal
+# CC Sale-Terminal
 
 Create a new Credit Card Sale for card present EMV transactions using any of the Certified terminals.
 
 ```ts
-async cCSaleTerminal(
+async ccSaleTerminal(
   body: V1TransactionsCcSaleTerminalRequest,
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseTransactionProcessing>>
@@ -43193,13 +43017,11 @@ const body: V1TransactionsCcSaleTerminalRequest = {
   customData: { 'data1': 'custom1', 'data2': 'custom2' },
   customerId: 'customerid',
   description: 'some description',
-  iiasInd: IiasIndEnum.Enum1,
   imageFront: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   imageBack: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   installment: true,
   installmentNumber: 1,
   installmentCount: 1,
-  recurringFlag: RecurringFlagEnum.Yes,
   installmentCounter: 1,
   installmentTotal: 1,
   subscription: false,
@@ -43231,7 +43053,6 @@ const body: V1TransactionsCcSaleTerminalRequest = {
   autoDeclineCvvOverride: false,
   autoDeclineStreetOverride: false,
   autoDeclineZipOverride: false,
-  ebtType: EbtTypeEnum.FoodStamp,
   secureAuthData: 'vVwL7UNHCf8W8M2LAfvRChNHN7c%3D',
   secureProtocolVersion: 2,
   secureCryptogram: 'ZVVEVDJITHpTNE9yNlNHMUh0R0E=',
@@ -43241,17 +43062,15 @@ const body: V1TransactionsCcSaleTerminalRequest = {
   threeDsServerTransId: 'd65e93c3-35ab-41ba-b307-767bfc19eae',
   clerkId: '1234',
   voucherNumber: '1234',
-  initiationType: InitiationTypeEnum.M103,
   billPayment: true,
   delayCharge: true,
   deferredAuth: true,
   ebtFoodEligibleAmount: 0,
   ebtCashEligibleAmount: 0,
-  eFormat: EFormatEnum.Magnesafe,
 };
 
 try {
-  const response = await transactionsCreditCardController.cCSaleTerminal(body);
+  const response = await transactionsCreditCardController.ccSaleTerminal(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -43270,7 +43089,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -43297,18 +43116,18 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# CC Sale - Ticket
+# CC Sale-Ticket
 
 Create a new Credit Card Sale using the Ticket_id obtained from the Elements form submission done event.
 
 ```ts
-async cCSaleTicket(
+async ccSaleTicket(
   body: V1TransactionsCcSaleTicketRequest,
-  expand?: Expand60Enum[],
+  expand?: Expand60[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseTransaction>>
 ```
@@ -43318,7 +43137,7 @@ async cCSaleTicket(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `body` | [`V1TransactionsCcSaleTicketRequest`](../../doc/models/v1-transactions-cc-sale-ticket-request.md) | Body, Required | - |
-| `expand` | [`Expand60Enum[] \| undefined`](../../doc/models/expand-60-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand60[] \| undefined`](../../doc/models/expand-60.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -43338,13 +43157,11 @@ const body: V1TransactionsCcSaleTicketRequest = {
   customData: { 'data1': 'custom1', 'data2': 'custom2' },
   customerId: 'customerid',
   description: 'some description',
-  iiasInd: IiasIndEnum.Enum1,
   imageFront: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   imageBack: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   installment: true,
   installmentNumber: 1,
   installmentCount: 1,
-  recurringFlag: RecurringFlagEnum.Yes,
   installmentCounter: 1,
   installmentTotal: 1,
   subscription: false,
@@ -43378,7 +43195,6 @@ const body: V1TransactionsCcSaleTicketRequest = {
   autoDeclineCvvOverride: false,
   autoDeclineStreetOverride: false,
   autoDeclineZipOverride: false,
-  ebtType: EbtTypeEnum.FoodStamp,
   secureAuthData: 'vVwL7UNHCf8W8M2LAfvRChNHN7c%3D',
   secureProtocolVersion: 2,
   secureCryptogram: 'ZVVEVDJITHpTNE9yNlNHMUh0R0E=',
@@ -43388,7 +43204,6 @@ const body: V1TransactionsCcSaleTicketRequest = {
   threeDsServerTransId: 'd65e93c3-35ab-41ba-b307-767bfc19eae',
   clerkId: '1234',
   voucherNumber: '1234',
-  initiationType: InitiationTypeEnum.M103,
   billPayment: true,
   delayCharge: true,
   deferredAuth: true,
@@ -43398,7 +43213,7 @@ const body: V1TransactionsCcSaleTicketRequest = {
 };
 
 try {
-  const response = await transactionsCreditCardController.cCSaleTicket(body);
+  const response = await transactionsCreditCardController.ccSaleTicket(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -43417,7 +43232,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -44477,18 +44292,18 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# CC Sale - Tokenized
+# CC Sale-Tokenized
 
 Create a new Credit Card Sale with a previously created token_id.
 
 ```ts
-async cCSaleTokenized(
+async ccSaleTokenized(
   body: V1TransactionsCcSaleTokenRequest,
-  expand?: Expand60Enum[],
+  expand?: Expand60[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseTransaction>>
 ```
@@ -44498,7 +44313,7 @@ async cCSaleTokenized(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `body` | [`V1TransactionsCcSaleTokenRequest`](../../doc/models/v1-transactions-cc-sale-token-request.md) | Body, Required | - |
-| `expand` | [`Expand60Enum[] \| undefined`](../../doc/models/expand-60-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand60[] \| undefined`](../../doc/models/expand-60.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -44517,13 +44332,11 @@ const body: V1TransactionsCcSaleTokenRequest = {
   customData: { 'data1': 'custom1', 'data2': 'custom2' },
   customerId: 'customerid',
   description: 'some description',
-  iiasInd: IiasIndEnum.Enum1,
   imageFront: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   imageBack: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   installment: true,
   installmentNumber: 1,
   installmentCount: 1,
-  recurringFlag: RecurringFlagEnum.Yes,
   installmentCounter: 1,
   installmentTotal: 1,
   subscription: false,
@@ -44557,7 +44370,6 @@ const body: V1TransactionsCcSaleTokenRequest = {
   autoDeclineCvvOverride: false,
   autoDeclineStreetOverride: false,
   autoDeclineZipOverride: false,
-  ebtType: EbtTypeEnum.FoodStamp,
   secureAuthData: 'vVwL7UNHCf8W8M2LAfvRChNHN7c%3D',
   secureProtocolVersion: 2,
   secureCryptogram: 'ZVVEVDJITHpTNE9yNlNHMUh0R0E=',
@@ -44567,7 +44379,6 @@ const body: V1TransactionsCcSaleTokenRequest = {
   threeDsServerTransId: 'd65e93c3-35ab-41ba-b307-767bfc19eae',
   clerkId: '1234',
   voucherNumber: '1234',
-  initiationType: InitiationTypeEnum.M103,
   billPayment: true,
   delayCharge: true,
   deferredAuth: true,
@@ -44578,7 +44389,7 @@ const body: V1TransactionsCcSaleTokenRequest = {
 };
 
 try {
-  const response = await transactionsCreditCardController.cCSaleTokenized(body);
+  const response = await transactionsCreditCardController.ccSaleTokenized(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -44597,7 +44408,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -45657,18 +45468,18 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# CC Sale - Wallet
+# CC Sale-Wallet
 
 Create a new Wallet Credit Card sale transaction
 
 ```ts
-async cCSaleWallet(
+async ccSaleWallet(
   body: V1TransactionsCcSaleWalletRequest,
-  expand?: Expand60Enum[],
+  expand?: Expand60[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseTransaction>>
 ```
@@ -45678,7 +45489,7 @@ async cCSaleWallet(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `body` | [`V1TransactionsCcSaleWalletRequest`](../../doc/models/v1-transactions-cc-sale-wallet-request.md) | Body, Required | - |
-| `expand` | [`Expand60Enum[] \| undefined`](../../doc/models/expand-60-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand60[] \| undefined`](../../doc/models/expand-60.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -45691,7 +45502,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 const body: V1TransactionsCcSaleWalletRequest = {
   transactionAmount: 1,
   walletData: 'wallet_data2',
-  walletProvider: WalletProviderEnum.GooglePay,
+  walletProvider: WalletProvider.GooglePay,
   checkinDate: '2021-12-01',
   checkoutDate: '2021-12-01',
   clerkNumber: 'AE1234',
@@ -45699,13 +45510,11 @@ const body: V1TransactionsCcSaleWalletRequest = {
   customData: { 'data1': 'custom1', 'data2': 'custom2' },
   customerId: 'customerid',
   description: 'some description',
-  iiasInd: IiasIndEnum.Enum1,
   imageFront: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   imageBack: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   installment: true,
   installmentNumber: 1,
   installmentCount: 1,
-  recurringFlag: RecurringFlagEnum.Yes,
   installmentCounter: 1,
   installmentTotal: 1,
   subscription: false,
@@ -45739,7 +45548,6 @@ const body: V1TransactionsCcSaleWalletRequest = {
   autoDeclineCvvOverride: false,
   autoDeclineStreetOverride: false,
   autoDeclineZipOverride: false,
-  ebtType: EbtTypeEnum.FoodStamp,
   secureAuthData: 'vVwL7UNHCf8W8M2LAfvRChNHN7c%3D',
   secureProtocolVersion: 2,
   secureCryptogram: 'ZVVEVDJITHpTNE9yNlNHMUh0R0E=',
@@ -45749,7 +45557,6 @@ const body: V1TransactionsCcSaleWalletRequest = {
   threeDsServerTransId: 'd65e93c3-35ab-41ba-b307-767bfc19eae',
   clerkId: '1234',
   voucherNumber: '1234',
-  initiationType: InitiationTypeEnum.M103,
   billPayment: true,
   delayCharge: true,
   deferredAuth: true,
@@ -45760,7 +45567,7 @@ const body: V1TransactionsCcSaleWalletRequest = {
 };
 
 try {
-  const response = await transactionsCreditCardController.cCSaleWallet(body);
+  const response = await transactionsCreditCardController.ccSaleWallet(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -45779,7 +45586,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -46839,6 +46646,6 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 

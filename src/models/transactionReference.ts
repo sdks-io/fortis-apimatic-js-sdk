@@ -5,12 +5,13 @@
  */
 
 import {
-  expandoObject,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 
 export interface TransactionReference {
@@ -32,10 +33,10 @@ export interface TransactionReference {
   createdTs?: number | null;
   /** User ID Created the register */
   createdUserId?: string | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const transactionReferenceSchema: Schema<TransactionReference> = expandoObject(
+export const transactionReferenceSchema: Schema<TransactionReference> = typedExpandoObject(
   {
     id: ['id', optional(string())],
     transactionId: ['transaction_id', optional(nullable(string()))],
@@ -55,5 +56,7 @@ export const transactionReferenceSchema: Schema<TransactionReference> = expandoO
     referenceType: ['reference_type', optional(nullable(string()))],
     createdTs: ['created_ts', optional(nullable(number()))],
     createdUserId: ['created_user_id', optional(nullable(string()))],
-  }
+  },
+  'additionalProperties',
+  optional(unknown())
 );

@@ -6,19 +6,16 @@
 
 import {
   array,
-  expandoObject,
   lazy,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
-import { BillingAddress, billingAddressSchema } from './billingAddress.js';
-import {
-  ReasonCodeIdEnum,
-  reasonCodeIdEnumSchema,
-} from './reasonCodeIdEnum.js';
+import { BillingAddress7, billingAddress7Schema } from './billingAddress7.js';
 
 export interface Data4 {
   /** Declined Recurring Transaction Id */
@@ -33,8 +30,7 @@ export interface Data4 {
   transactionAmount?: number;
   /** Description */
   description?: string;
-  /** Billing Address Object */
-  billingAddress?: BillingAddress;
+  billingAddress?: BillingAddress7;
   /** Tags */
   tags?: string[] | null;
   /** Id */
@@ -47,41 +43,41 @@ export interface Data4 {
   routing?: string | null;
   /** Status Id */
   statusId?: number;
-  /** Reason Code Id */
-  reasonCodeId?: ReasonCodeIdEnum | null;
+  reasonCodeId?: unknown;
   /** Type Id */
   typeId?: number;
   /** Created Time Stamp */
   createdTs?: number;
   /** User ID Created the register */
   createdUserId?: string;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
 export const data4Schema: Schema<Data4> = lazy(() =>
-  expandoObject({
-    declinedRecurringTransactionId: [
-      'declined_recurring_transaction_id',
-      optional(string()),
-    ],
-    accountNumber: ['account_number', optional(string())],
-    accountHolderName: ['account_holder_name', optional(nullable(string()))],
-    expDate: ['exp_date', optional(string())],
-    transactionAmount: ['transaction_amount', optional(number())],
-    description: ['description', optional(string())],
-    billingAddress: ['billing_address', optional(billingAddressSchema)],
-    tags: ['tags', optional(nullable(array(string())))],
-    id: ['id', optional(string())],
-    firstSix: ['first_six', optional(string())],
-    lastFour: ['last_four', optional(string())],
-    routing: ['routing', optional(nullable(string()))],
-    statusId: ['status_id', optional(number())],
-    reasonCodeId: [
-      'reason_code_id',
-      optional(nullable(reasonCodeIdEnumSchema)),
-    ],
-    typeId: ['type_id', optional(number())],
-    createdTs: ['created_ts', optional(number())],
-    createdUserId: ['created_user_id', optional(string())],
-  })
+  typedExpandoObject(
+    {
+      declinedRecurringTransactionId: [
+        'declined_recurring_transaction_id',
+        optional(string()),
+      ],
+      accountNumber: ['account_number', optional(string())],
+      accountHolderName: ['account_holder_name', optional(nullable(string()))],
+      expDate: ['exp_date', optional(string())],
+      transactionAmount: ['transaction_amount', optional(number())],
+      description: ['description', optional(string())],
+      billingAddress: ['billing_address', optional(billingAddress7Schema)],
+      tags: ['tags', optional(nullable(array(string())))],
+      id: ['id', optional(string())],
+      firstSix: ['first_six', optional(string())],
+      lastFour: ['last_four', optional(string())],
+      routing: ['routing', optional(nullable(string()))],
+      statusId: ['status_id', optional(number())],
+      reasonCodeId: ['reason_code_id', optional(unknown())],
+      typeId: ['type_id', optional(number())],
+      createdTs: ['created_ts', optional(number())],
+      createdUserId: ['created_user_id', optional(string())],
+    },
+    'additionalProperties',
+    optional(unknown())
+  )
 );

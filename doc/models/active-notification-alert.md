@@ -1,6 +1,8 @@
 
 # Active Notification Alert
 
+*This model accepts additional fields of type unknown.*
+
 ## Structure
 
 `ActiveNotificationAlert`
@@ -16,8 +18,8 @@
 | `userLocation` | `boolean \| undefined` | Optional | User Location |
 | `userContact` | `boolean \| undefined` | Optional | User Contact |
 | `includeChildren` | `boolean \| undefined` | Optional | Include Children |
-| `alertType` | [`AlertTypeEnum \| null \| undefined`](../../doc/models/alert-type-enum.md) | Optional | Alert Type |
-| `alertTypeId` | [`AlertTypeIdEnum \| null \| undefined`](../../doc/models/alert-type-id-enum.md) | Optional | Alert Type ID |
+| `alertType` | `unknown \| undefined` | Optional | - |
+| `alertTypeId` | `unknown \| undefined` | Optional | - |
 | `description` | `string \| null \| undefined` | Optional | Description<br><br>**Constraints**: *Maximum Length*: `32` |
 | `alertMessage` | `string \| null \| undefined` | Optional | Alert Message |
 | `id` | `string \| undefined` | Optional | Notification Alert ID<br><br>**Constraints**: *Pattern*: `^(([0-9a-fA-F\-]{24,36})\|(([0-9a-fA-F]{8})-(([0-9a-fA-F]{4}\-){3})([0-9a-fA-F]{12})))$` |
@@ -25,6 +27,7 @@
 | `modifiedTs` | `number \| undefined` | Optional | Modified Time Stamp |
 | `createdUserId` | `string \| null \| undefined` | Optional | User ID Created the register<br><br>**Constraints**: *Pattern*: `^(([0-9a-fA-F\-]{24,36})\|(([0-9a-fA-F]{8})-(([0-9a-fA-F]{4}\-){3})([0-9a-fA-F]{12})))$` |
 | `modifiedUserId` | `string \| null \| undefined` | Optional | Last User ID that updated the register<br><br>**Constraints**: *Pattern*: `^(([0-9a-fA-F\-]{24,36})\|(([0-9a-fA-F]{8})-(([0-9a-fA-F]{4}\-){3})([0-9a-fA-F]{12})))$` |
+| `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
 ## Example (as JSON)
 
@@ -36,14 +39,16 @@
   "user_location": true,
   "user_contact": true,
   "include_children": true,
-  "alert_type": 1,
-  "alert_type_id": 1,
   "id": "11e95f8ec39de8fbdb0a4f1a",
   "created_ts": 1422040992,
   "modified_ts": 1422040992,
   "created_user_id": "11e95f8ec39de8fbdb0a4f1a",
   "modified_user_id": "11e95f8ec39de8fbdb0a4f1a",
-  "location_api_id": "location_api_id4"
+  "location_api_id": "location_api_id4",
+  "exampleAdditionalProperty": {
+    "key1": "val1",
+    "key2": "val2"
+  }
 }
 ```
 

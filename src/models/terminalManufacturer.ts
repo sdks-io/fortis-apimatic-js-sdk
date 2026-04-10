@@ -5,21 +5,21 @@
  */
 
 import {
-  expandoObject,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
-import { IdtypeEnum, idtypeEnumSchema } from './idtypeEnum.js';
+import { Idtype, idtypeSchema } from './idtype.js';
 
 /** Terminal Manufacturer Information on `expand` */
 export interface TerminalManufacturer {
   /** Terminal Manufacturer Title */
   title?: string;
-  /** Terminal Manufacturer ID Type */
-  idtype?: IdtypeEnum;
+  idtype?: Idtype;
   /** Terminal Manufacture Code */
   code?: string;
   /** Created Time Stamp */
@@ -30,17 +30,19 @@ export interface TerminalManufacturer {
   createdUserId?: string | null;
   /** Last User ID that updated the register */
   modifiedUserId?: string | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const terminalManufacturerSchema: Schema<TerminalManufacturer> = expandoObject(
+export const terminalManufacturerSchema: Schema<TerminalManufacturer> = typedExpandoObject(
   {
     title: ['title', optional(string())],
-    idtype: ['idtype', optional(idtypeEnumSchema)],
+    idtype: ['idtype', optional(idtypeSchema)],
     code: ['code', optional(string())],
     createdTs: ['created_ts', optional(nullable(number()))],
     modifiedTs: ['modified_ts', optional(nullable(number()))],
     createdUserId: ['created_user_id', optional(nullable(string()))],
     modifiedUserId: ['modified_user_id', optional(nullable(string()))],
-  }
+  },
+  'additionalProperties',
+  optional(unknown())
 );

@@ -6,12 +6,13 @@
 
 import {
   boolean,
-  expandoObject,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 
 /** Quick Invoice Setting Information on `expand` */
@@ -34,10 +35,10 @@ export interface QuickInvoiceSetting {
   showCustomFields?: boolean;
   /** Quick Invoice Settings ID */
   id?: string;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const quickInvoiceSettingSchema: Schema<QuickInvoiceSetting> = expandoObject(
+export const quickInvoiceSettingSchema: Schema<QuickInvoiceSetting> = typedExpandoObject(
   {
     locationApiId: ['location_api_id', optional(nullable(string()))],
     locationId: ['location_id', optional(string())],
@@ -57,5 +58,7 @@ export const quickInvoiceSettingSchema: Schema<QuickInvoiceSetting> = expandoObj
     ],
     showCustomFields: ['show_custom_fields', optional(boolean())],
     id: ['id', optional(string())],
-  }
+  },
+  'additionalProperties',
+  optional(unknown())
 );

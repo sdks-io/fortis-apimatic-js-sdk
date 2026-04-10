@@ -1,12 +1,12 @@
 # 3 DS Authentication
 
 ```ts
-const m3DSAuthenticationController = new M3DSAuthenticationController(client);
+const m3DsAuthenticationController = new M3DsAuthenticationController(client);
 ```
 
 ## Class Name
 
-`M3DSAuthenticationController`
+`M3DsAuthenticationController`
 
 
 # 3 DS Authentication Request
@@ -14,10 +14,10 @@ const m3DSAuthenticationController = new M3DSAuthenticationController(client);
 Makes a 3DS Authentication request to authenticate a card or begin the challenge flow.  If a challenge is required, a POST should be made to acs_url using the value of base64_encoded_challenge_request for the value of "creq" using x-www-form-urlencoded for the challenge request to the ACS.
 
 ```ts
-async m3DSAuthenticationRequest(
+async m3DsAuthenticationRequest(
   body: V1MerchantThreedsecureAuthenticationRequest,
   requestOptions?: RequestOptions
-): Promise<ApiResponse<ResponseThreeDSAuthentication>>
+): Promise<ApiResponse<ResponseThreeDsAuthentication>>
 ```
 
 ## Parameters
@@ -29,33 +29,32 @@ async m3DSAuthenticationRequest(
 
 ## Response Type
 
-This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The `result` property of this instance returns the response data which is of type [`ResponseThreeDSAuthentication`](../../doc/models/response-three-ds-authentication.md).
+This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The `result` property of this instance returns the response data which is of type [`ResponseThreeDsAuthentication`](../../doc/models/response-three-ds-authentication.md).
 
 ## Example Usage
 
 ```ts
 const body: V1MerchantThreedsecureAuthenticationRequest = {
   productTransactionId: '11ee3860e2fc7f5ea67d36b3',
-  deviceChannel: DeviceChannelEnum.Enum02,
-  messageCategory: MessageCategoryEnum.Enum01,
+  deviceChannel: DeviceChannel.Enum02,
+  messageCategory: MessageCategory.Enum82,
   threeDsRequestor: {
-    threeDsRequestorAuthenticationInd: ThreeDsRequestorAuthenticationIndEnum.Enum01,
+    threeDsRequestorAuthenticationInd: ThreeDsRequestorAuthenticationInd.Enum90,
     threeDsRequestorChallengeInd: [
-      ThreeDsRequestorChallengeIndEnum.Enum03
+      ThreeDsRequestorChallengeInd.Enum03
     ],
   },
   cardholderAccount: {
     accountNumber: '5454545454545454',
-    schemeId: SchemeIdEnum.Visa,
+    schemeId: SchemeId.Visa,
     expireDate: '2508',
   },
-  preferredProtocolVersion: PreferredProtocolVersionEnum.Enum220,
   enforcePreferredProtocolVersion: true,
   threeDsCompInd: 'Y',
 };
 
 try {
-  const response = await m3DSAuthenticationController.m3DSAuthenticationRequest(body);
+  const response = await m3DsAuthenticationController.m3DsAuthenticationRequest(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -74,9 +73,9 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof ResponseError) {
+    if (error instanceof V1MerchantThreedsecureAuthentication400Error) {
       console.log(error.result);
-    } else if (error instanceof Response401tokenError) {
+    } else if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -108,7 +107,7 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 400 | Bad Request | [`ResponseError`](../../doc/models/response-error.md) |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 400 | Bad Request | [`V1MerchantThreedsecureAuthentication400Error`](../../doc/models/v1-merchant-threedsecure-authentication-400-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 

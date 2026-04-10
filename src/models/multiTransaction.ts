@@ -6,11 +6,12 @@
 
 import {
   array,
-  expandoObject,
   lazy,
   number,
   optional,
   Schema,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 import { MerchantList, merchantListSchema } from './merchantList.js';
 
@@ -25,13 +26,17 @@ export interface MultiTransaction {
   avValidityTime?: number;
   /** Number of times that the AV (Authentication Value) is valid. */
   avNumberUse?: number;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
 export const multiTransactionSchema: Schema<MultiTransaction> = lazy(() =>
-  expandoObject({
-    merchantList: ['merchant_list', array(merchantListSchema)],
-    avValidityTime: ['av_validity_time', optional(number())],
-    avNumberUse: ['av_number_use', optional(number())],
-  })
+  typedExpandoObject(
+    {
+      merchantList: ['merchant_list', array(merchantListSchema)],
+      avValidityTime: ['av_validity_time', optional(number())],
+      avNumberUse: ['av_number_use', optional(number())],
+    },
+    'additionalProperties',
+    optional(unknown())
+  )
 );

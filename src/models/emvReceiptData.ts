@@ -5,35 +5,40 @@
  */
 
 import {
-  expandoObject,
   nullable,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 
 /** This field is a read only field. This field will only be populated for EMV transactions and will contain proper JSON formatted data with some or all of the following fields: TC,TVR,AID,TSI,ATC,APPLAB,APPN,CVM */
 export interface EmvReceiptData {
   /** This field is a read only field. This field will only be populated for EMV transactions and will contain proper JSON formatted data with some or all of the following fields: TC,TVR,AID,TSI,ATC,APPLAB,APPN,CVM */
-  aID?: string | null;
+  aid?: string | null;
   /** This field is a read only field. This field will only be populated for EMV transactions and will contain proper JSON formatted data with some or all of the following fields: TC,TVR,AID,TSI,ATC,APPLAB,APPN,CVM */
-  aPPLAB?: string | null;
+  applab?: string | null;
   /** This field is a read only field. This field will only be populated for EMV transactions and will contain proper JSON formatted data with some or all of the following fields: TC,TVR,AID,TSI,ATC,APPLAB,APPN,CVM */
-  aPPN?: string | null;
+  appn?: string | null;
   /** This field is a read only field. This field will only be populated for EMV transactions and will contain proper JSON formatted data with some or all of the following fields: TC,TVR,AID,TSI,ATC,APPLAB,APPN,CVM */
-  cVM?: string | null;
+  cvm?: string | null;
   /** This field is a read only field. This field will only be populated for EMV transactions and will contain proper JSON formatted data with some or all of the following fields: TC,TVR,AID,TSI,ATC,APPLAB,APPN,CVM */
-  tSI?: string | null;
+  tsi?: string | null;
   /** This field is a read only field. This field will only be populated for EMV transactions and will contain proper JSON formatted data with some or all of the following fields: TC,TVR,AID,TSI,ATC,APPLAB,APPN,CVM */
-  tVR?: string | null;
-  [key: string]: unknown;
+  tvr?: string | null;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const emvReceiptDataSchema: Schema<EmvReceiptData> = expandoObject({
-  aID: ['AID', optional(nullable(string()))],
-  aPPLAB: ['APPLAB', optional(nullable(string()))],
-  aPPN: ['APPN', optional(nullable(string()))],
-  cVM: ['CVM', optional(nullable(string()))],
-  tSI: ['TSI', optional(nullable(string()))],
-  tVR: ['TVR', optional(nullable(string()))],
-});
+export const emvReceiptDataSchema: Schema<EmvReceiptData> = typedExpandoObject(
+  {
+    aid: ['AID', optional(nullable(string()))],
+    applab: ['APPLAB', optional(nullable(string()))],
+    appn: ['APPN', optional(nullable(string()))],
+    cvm: ['CVM', optional(nullable(string()))],
+    tsi: ['TSI', optional(nullable(string()))],
+    tvr: ['TVR', optional(nullable(string()))],
+  },
+  'additionalProperties',
+  optional(unknown())
+);

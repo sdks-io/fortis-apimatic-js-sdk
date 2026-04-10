@@ -5,7 +5,7 @@
  */
 
 import { ApiResponse, RequestOptions } from '../core.js';
-import { Expand60Enum, expand60EnumSchema } from '../models/expand60Enum.js';
+import { Expand60, expand60Schema } from '../models/expand60.js';
 import {
   ResponseTransaction,
   responseTransactionSchema,
@@ -36,7 +36,7 @@ import {
 } from '../models/v1TransactionsVoidRequest.js';
 import { array, optional, string } from '../schema.js';
 import { BaseController } from './baseController.js';
-import { Response401tokenError } from '../errors/response401tokenError.js';
+import { Response401TokenError } from '../errors/response401TokenError.js';
 import { Response412Error } from '../errors/response412Error.js';
 
 export class TransactionsUpdatesController extends BaseController {
@@ -44,26 +44,26 @@ export class TransactionsUpdatesController extends BaseController {
    * Void a transaction
    *
    * @param transactionId  Transaction ID
-   * @param expand         Most endpoints in the API have a way to retrieve extra data related to
-   *                                         the current record being retrieved. For example, if the API request is for
-   *                                         the accountvaults endpoint, and the end user also needs to know which
-   *                                         contact the token belongs to, this data can be returned in the
-   *                                         accountvaults endpoint request.
+   * @param expand         Most endpoints in the API have a way to retrieve extra data related to the
+   *                                     current record being retrieved. For example, if the API request is for the
+   *                                     accountvaults endpoint, and the end user also needs to know which contact the
+   *                                     token belongs to, this data can be returned in the accountvaults endpoint
+   *                                     request.
    * @return Response from the API call
    */
   async mVoid(
     transactionId: string,
-    expand?: Expand60Enum[],
+    expand?: Expand60[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseTransaction>> {
     const req = this.createRequest('PUT');
     const mapped = req.prepareArgs({
       transactionId: [transactionId, string()],
-      expand: [expand, optional(array(expand60EnumSchema))],
+      expand: [expand, optional(array(expand60Schema))],
     });
     req.query('expand', mapped.expand);
     req.appendTemplatePath`/v1/transactions/${mapped.transactionId}/void`;
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseTransactionSchema, requestOptions);
   }
@@ -81,23 +81,23 @@ export class TransactionsUpdatesController extends BaseController {
    *                                                           in the accountvaults endpoint request.
    * @return Response from the API call
    */
-  async void1(
+  async patchVoid(
     transactionId: string,
     body: V1TransactionsVoidRequest,
-    expand?: Expand60Enum[],
+    expand?: Expand60[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseTransaction>> {
     const req = this.createRequest('PATCH');
     const mapped = req.prepareArgs({
       transactionId: [transactionId, string()],
       body: [body, v1TransactionsVoidRequestSchema],
-      expand: [expand, optional(array(expand60EnumSchema))],
+      expand: [expand, optional(array(expand60Schema))],
     });
     req.header('Content-Type', 'application/json');
     req.query('expand', mapped.expand);
     req.json(mapped.body);
     req.appendTemplatePath`/v1/transactions/${mapped.transactionId}/void`;
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseTransactionSchema, requestOptions);
@@ -120,20 +120,20 @@ export class TransactionsUpdatesController extends BaseController {
   async authComplete(
     transactionId: string,
     body: V1TransactionsAuthCompleteRequest,
-    expand?: Expand60Enum[],
+    expand?: Expand60[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseTransaction>> {
     const req = this.createRequest('PATCH');
     const mapped = req.prepareArgs({
       transactionId: [transactionId, string()],
       body: [body, v1TransactionsAuthCompleteRequestSchema],
-      expand: [expand, optional(array(expand60EnumSchema))],
+      expand: [expand, optional(array(expand60Schema))],
     });
     req.header('Content-Type', 'application/json');
     req.query('expand', mapped.expand);
     req.json(mapped.body);
     req.appendTemplatePath`/v1/transactions/${mapped.transactionId}/auth-complete`;
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseTransactionSchema, requestOptions);
@@ -156,20 +156,20 @@ export class TransactionsUpdatesController extends BaseController {
   async authIncrement(
     transactionId: string,
     body: V1TransactionsAuthIncrementRequest,
-    expand?: Expand60Enum[],
+    expand?: Expand60[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseTransaction>> {
     const req = this.createRequest('PATCH');
     const mapped = req.prepareArgs({
       transactionId: [transactionId, string()],
       body: [body, v1TransactionsAuthIncrementRequestSchema],
-      expand: [expand, optional(array(expand60EnumSchema))],
+      expand: [expand, optional(array(expand60Schema))],
     });
     req.header('Content-Type', 'application/json');
     req.query('expand', mapped.expand);
     req.json(mapped.body);
     req.appendTemplatePath`/v1/transactions/${mapped.transactionId}/auth-increment`;
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseTransactionSchema, requestOptions);
@@ -193,20 +193,20 @@ export class TransactionsUpdatesController extends BaseController {
   async partialReversal(
     transactionId: string,
     body: V1TransactionsPartialReversalRequest,
-    expand?: Expand60Enum[],
+    expand?: Expand60[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseTransaction>> {
     const req = this.createRequest('PATCH');
     const mapped = req.prepareArgs({
       transactionId: [transactionId, string()],
       body: [body, v1TransactionsPartialReversalRequestSchema],
-      expand: [expand, optional(array(expand60EnumSchema))],
+      expand: [expand, optional(array(expand60Schema))],
     });
     req.header('Content-Type', 'application/json');
     req.query('expand', mapped.expand);
     req.json(mapped.body);
     req.appendTemplatePath`/v1/transactions/${mapped.transactionId}/partial-reversal`;
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseTransactionSchema, requestOptions);
@@ -228,20 +228,20 @@ export class TransactionsUpdatesController extends BaseController {
   async refundTransaction(
     transactionId: string,
     body: V1TransactionsRefundRequest,
-    expand?: Expand60Enum[],
+    expand?: Expand60[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseTransaction>> {
     const req = this.createRequest('PATCH');
     const mapped = req.prepareArgs({
       transactionId: [transactionId, string()],
       body: [body, v1TransactionsRefundRequestSchema],
-      expand: [expand, optional(array(expand60EnumSchema))],
+      expand: [expand, optional(array(expand60Schema))],
     });
     req.header('Content-Type', 'application/json');
     req.query('expand', mapped.expand);
     req.json(mapped.body);
     req.appendTemplatePath`/v1/transactions/${mapped.transactionId}/refund`;
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseTransactionSchema, requestOptions);
@@ -264,20 +264,20 @@ export class TransactionsUpdatesController extends BaseController {
   async tipAdjustment(
     transactionId: string,
     body: V1TransactionsTipAdjustRequest,
-    expand?: Expand60Enum[],
+    expand?: Expand60[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseTransaction>> {
     const req = this.createRequest('PATCH');
     const mapped = req.prepareArgs({
       transactionId: [transactionId, string()],
       body: [body, v1TransactionsTipAdjustRequestSchema],
-      expand: [expand, optional(array(expand60EnumSchema))],
+      expand: [expand, optional(array(expand60Schema))],
     });
     req.header('Content-Type', 'application/json');
     req.query('expand', mapped.expand);
     req.json(mapped.body);
     req.appendTemplatePath`/v1/transactions/${mapped.transactionId}/tip-adjust`;
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseTransactionSchema, requestOptions);

@@ -10,23 +10,23 @@ const quickInvoicesController = new QuickInvoicesController(client);
 
 ## Methods
 
-* [Create a New Quick Invoice](../../doc/controllers/quick-invoices.md#create-a-new-quick-invoice)
-* [List All Quick Invoices Related](../../doc/controllers/quick-invoices.md#list-all-quick-invoices-related)
+* [Createanewquickinvoice](../../doc/controllers/quick-invoices.md#createanewquickinvoice)
+* [Listallquickinvoicesrelated](../../doc/controllers/quick-invoices.md#listallquickinvoicesrelated)
 * [Resend](../../doc/controllers/quick-invoices.md#resend)
-* [Associate Transaction with Ouick Invoice](../../doc/controllers/quick-invoices.md#associate-transaction-with-ouick-invoice)
-* [Remove Transaction from Quick Invoice](../../doc/controllers/quick-invoices.md#remove-transaction-from-quick-invoice)
-* [Delete Quick Invoice](../../doc/controllers/quick-invoices.md#delete-quick-invoice)
-* [View Single Quick Invoice Record](../../doc/controllers/quick-invoices.md#view-single-quick-invoice-record)
-* [Update Quick Invoice](../../doc/controllers/quick-invoices.md#update-quick-invoice)
-* [Reopen Quick Invoice](../../doc/controllers/quick-invoices.md#reopen-quick-invoice)
+* [Associate Transactionwith Ouick Invoice](../../doc/controllers/quick-invoices.md#associate-transactionwith-ouick-invoice)
+* [Removetransactionfrom Quick Invoice](../../doc/controllers/quick-invoices.md#removetransactionfrom-quick-invoice)
+* [Deletequick Invoice](../../doc/controllers/quick-invoices.md#deletequick-invoice)
+* [Viewsinglequickinvoicerecord](../../doc/controllers/quick-invoices.md#viewsinglequickinvoicerecord)
+* [Updatequickinvoice](../../doc/controllers/quick-invoices.md#updatequickinvoice)
+* [Reopenquickinvoice](../../doc/controllers/quick-invoices.md#reopenquickinvoice)
 
 
-# Create a New Quick Invoice
+# Createanewquickinvoice
 
 ```ts
-async createANewQuickInvoice(
+async createanewquickinvoice(
   body: V1QuickInvoicesRequest,
-  expand?: Expand17Enum[],
+  expand?: Expand17[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseQuickInvoice>>
 ```
@@ -36,7 +36,7 @@ async createANewQuickInvoice(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `body` | [`V1QuickInvoicesRequest`](../../doc/models/v1-quick-invoices-request.md) | Body, Required | - |
-| `expand` | [`Expand17Enum[] \| undefined`](../../doc/models/expand-17-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand17[] \| undefined`](../../doc/models/expand-17.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -92,7 +92,7 @@ const body: V1QuickInvoicesRequest = {
 };
 
 try {
-  const response = await quickInvoicesController.createANewQuickInvoice(body);
+  const response = await quickInvoicesController.createanewquickinvoice(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -111,7 +111,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -872,21 +872,21 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# List All Quick Invoices Related
+# Listallquickinvoicesrelated
 
 ```ts
-async listAllQuickInvoicesRelated(
-  page?: Page,
+async listallquickinvoicesrelated(
+  page?: Page1,
   order?: Order21[],
   filterBy?: FilterBy[],
-  expand?: Expand17Enum[],
-  format?: Format1Enum,
+  expand?: Expand17[],
+  format?: Format1,
   typeahead?: string,
-  fields?: Field41Enum[],
+  fields?: Field41[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseQuickInvoicesCollection>>
 ```
@@ -895,13 +895,13 @@ async listAllQuickInvoicesRelated(
 
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
-| `page` | [`Page \| undefined`](../../doc/models/page.md) | Query, Optional | Use this field to specify paginate your results, by using page size and number. You can use one of the following methods:<br><br>> /endpoint?page={ "number": 1, "size": 50 }<br>> <br>> /endpoint?page[number]=1&page[size]=50 |
+| `page` | [`Page1 \| undefined`](../../doc/models/page-1.md) | Query, Optional | Use this field to specify paginate your results, by using page size and number. You can use one of the following methods:<br><br>> /endpoint?page={ "number": 1, "size": 50 }<br>> <br>> /endpoint?page[number]=1&page[size]=50 |
 | `order` | [`Order21[] \| undefined`](../../doc/models/order-21.md) | Query, Optional | Criteria used in query string parameters to order results.  Most fields from the endpoint results can be used as a `key`.  Unsupported fields or operators will return a `412`.  Must be encoded, or use syntax that does not require encoding.<br><br>> /endpoint?order[0][key]=created_ts&order[0][operator]=asc<br>> <br>> /endpoint?order=[{ "key": "created_ts", "operator": "asc"}]<br>> <br>> /endpoint?order=[{ "key": "balance", "operator": "desc"},{ "key": "created_ts", "operator": "asc"}]<br><br>**Constraints**: *Minimum Items*: `1` |
 | `filterBy` | [`FilterBy[] \| undefined`](../../doc/models/filter-by.md) | Query, Optional | Filter criteria that can be used in query string parameters.  Most fields from the endpoint results can be used as a `key`.  Unsupported fields or operators will return a `412`. Must be encoded, or use syntax that does not require encoding.<br><br>> ?filter_by[0][key]=first_name&filter_by[0][operator]==&filter_by[0][value]=Steve<br>> <br>> /endpoint?filter_by=[{ "key": "first_name", "operator": "=", "value": "Fred" }]<br>> <br>> /endpoint?filter_by=[{ "key": "account_type", "operator": "=", "value": "VISA" }]<br>> <br>> /endpoint?filter_by=[{ "key": "created_ts", "operator": ">=", "value": "946702799" }, { "key": "created_ts", "operator": "<=", value: "1695061891" }]<br>> <br>> /endpoint?filter_by=[{ "key": "last_name", "operator": "IN", "value": "Williams,Brown,Allman" }]<br><br>**Constraints**: *Minimum Items*: `1` |
-| `expand` | [`Expand17Enum[] \| undefined`](../../doc/models/expand-17-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
-| `format` | [`Format1Enum \| undefined`](../../doc/models/format-1-enum.md) | Query, Optional | Reporting format, valid values: csv, tsv |
+| `expand` | [`Expand17[] \| undefined`](../../doc/models/expand-17.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
+| `format` | [`Format1 \| undefined`](../../doc/models/format-1.md) | Query, Optional | Reporting format, valid values: csv, tsv |
 | `typeahead` | `string \| undefined` | Query, Optional | You can use any `field_name` from this endpoint results to order the list using the value provided as filter for the same `field_name`. It will be ordered using the following rules: 1) Exact match, 2) Starts with, 3) Contains.<br><br>> /endpoint?filter={ "field_name": "Value" }&_typeahead=field_name |
-| `fields` | [`Field41Enum[] \| undefined`](../../doc/models/field-41-enum.md) | Query, Optional | You can use any `field_name` from this endpoint results to filter the list of fields returned on the response. |
+| `fields` | [`Field41[] \| undefined`](../../doc/models/field-41.md) | Query, Optional | You can use any `field_name` from this endpoint results to filter the list of fields returned on the response. |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -911,7 +911,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 ## Example Usage
 
 ```ts
-const page: Page = {
+const page: Page1 = {
   number: 1,
   size: 50,
 };
@@ -919,20 +919,20 @@ const page: Page = {
 const order: Order21[] = [
   {
     key: 'first_name',
-    operator: OperatorEnum.Asc,
+    operator: Operator.Asc,
   }
 ];
 
 const filterBy: FilterBy[] = [
   {
     key: 'first_name',
-    operator: Operator1Enum.Enum1,
+    operator: Operator1.Enum1,
     value: 'Fred',
   }
 ];
 
 try {
-  const response = await quickInvoicesController.listAllQuickInvoicesRelated(
+  const response = await quickInvoicesController.listallquickinvoicesrelated(
     page,
     order,
     filterBy
@@ -955,7 +955,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     }
   }
@@ -1739,7 +1739,7 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 
 
 # Resend
@@ -1748,8 +1748,8 @@ try {
 async resend(
   quickInvoiceId: string,
   expand?: string[],
-  email?: EmailEnum,
-  sms?: SmsEnum,
+  email?: Email,
+  sms?: Sms,
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseQuickInvoiceResend>>
 ```
@@ -1760,8 +1760,8 @@ async resend(
 |  --- | --- | --- | --- |
 | `quickInvoiceId` | `string` | Template, Required | Quick Invoice ID<br><br>**Constraints**: *Pattern*: `^(([0-9a-fA-F\-]{24,36})\|(([0-9a-fA-F]{8})-(([0-9a-fA-F]{4}\-){3})([0-9a-fA-F]{12})))$` |
 | `expand` | `string[] \| undefined` | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
-| `email` | [`EmailEnum \| undefined`](../../doc/models/email-enum.md) | Query, Optional | Resend Email |
-| `sms` | [`SmsEnum \| undefined`](../../doc/models/sms-enum.md) | Query, Optional | Resend SMS |
+| `email` | [`Email \| undefined`](../../doc/models/email.md) | Query, Optional | Resend Email |
+| `sms` | [`Sms \| undefined`](../../doc/models/sms.md) | Query, Optional | Resend SMS |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -1793,7 +1793,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     }
   }
@@ -1820,13 +1820,13 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 
 
-# Associate Transaction with Ouick Invoice
+# Associate Transactionwith Ouick Invoice
 
 ```ts
-async associateTransactionWithOuickInvoice(
+async associateTransactionwithOuickInvoice(
   quickInvoiceId: string,
   body: V1QuickInvoicesTransactionRequest,
   requestOptions?: RequestOptions
@@ -1855,7 +1855,7 @@ const body: V1QuickInvoicesTransactionRequest = {
 };
 
 try {
-  const response = await quickInvoicesController.associateTransactionWithOuickInvoice(
+  const response = await quickInvoicesController.associateTransactionwithOuickInvoice(
     quickInvoiceId,
     body
   );
@@ -1877,7 +1877,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -2638,14 +2638,14 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# Remove Transaction from Quick Invoice
+# Removetransactionfrom Quick Invoice
 
 ```ts
-async removeTransactionFromQuickInvoice(
+async removetransactionfromQuickInvoice(
   quickInvoiceId: string,
   body: V1QuickInvoicesTransactionRequest,
   requestOptions?: RequestOptions
@@ -2674,7 +2674,7 @@ const body: V1QuickInvoicesTransactionRequest = {
 };
 
 try {
-  const response = await quickInvoicesController.removeTransactionFromQuickInvoice(
+  const response = await quickInvoicesController.removetransactionfromQuickInvoice(
     quickInvoiceId,
     body
   );
@@ -2696,7 +2696,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -3457,14 +3457,14 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# Delete Quick Invoice
+# Deletequick Invoice
 
 ```ts
-async deleteQuickInvoice(
+async deletequickInvoice(
   quickInvoiceId: string,
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseQuickInvoice>>
@@ -3487,7 +3487,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 const quickInvoiceId = '11e95f8ec39de8fbdb0a4f1a';
 
 try {
-  const response = await quickInvoicesController.deleteQuickInvoice(quickInvoiceId);
+  const response = await quickInvoicesController.deletequickInvoice(quickInvoiceId);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -3506,7 +3506,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     }
   }
@@ -4265,16 +4265,16 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 
 
-# View Single Quick Invoice Record
+# Viewsinglequickinvoicerecord
 
 ```ts
-async viewSingleQuickInvoiceRecord(
+async viewsinglequickinvoicerecord(
   quickInvoiceId: string,
-  expand?: Expand17Enum[],
-  fields?: Field41Enum[],
+  expand?: Expand17[],
+  fields?: Field41[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseQuickInvoice>>
 ```
@@ -4284,8 +4284,8 @@ async viewSingleQuickInvoiceRecord(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `quickInvoiceId` | `string` | Template, Required | Quick Invoice ID<br><br>**Constraints**: *Pattern*: `^(([0-9a-fA-F\-]{24,36})\|(([0-9a-fA-F]{8})-(([0-9a-fA-F]{4}\-){3})([0-9a-fA-F]{12})))$` |
-| `expand` | [`Expand17Enum[] \| undefined`](../../doc/models/expand-17-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
-| `fields` | [`Field41Enum[] \| undefined`](../../doc/models/field-41-enum.md) | Query, Optional | You can use any `field_name` from this endpoint results to filter the list of fields returned on the response. |
+| `expand` | [`Expand17[] \| undefined`](../../doc/models/expand-17.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
+| `fields` | [`Field41[] \| undefined`](../../doc/models/field-41.md) | Query, Optional | You can use any `field_name` from this endpoint results to filter the list of fields returned on the response. |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -4298,7 +4298,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 const quickInvoiceId = '11e95f8ec39de8fbdb0a4f1a';
 
 try {
-  const response = await quickInvoicesController.viewSingleQuickInvoiceRecord(quickInvoiceId);
+  const response = await quickInvoicesController.viewsinglequickinvoicerecord(quickInvoiceId);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -4317,7 +4317,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     }
   }
@@ -5076,19 +5076,19 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 
 
-# Update Quick Invoice
+# Updatequickinvoice
 
 NOTE: A quick invoice can not be updated if it is already closed.
 Once a partial payment is made, the item list should not be editable.
 
 ```ts
-async updateQuickInvoice(
+async updatequickinvoice(
   quickInvoiceId: string,
   body: V1QuickInvoicesRequest1,
-  expand?: Expand17Enum[],
+  expand?: Expand17[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseQuickInvoice>>
 ```
@@ -5099,7 +5099,7 @@ async updateQuickInvoice(
 |  --- | --- | --- | --- |
 | `quickInvoiceId` | `string` | Template, Required | Quick Invoice ID<br><br>**Constraints**: *Pattern*: `^(([0-9a-fA-F\-]{24,36})\|(([0-9a-fA-F]{8})-(([0-9a-fA-F]{4}\-){3})([0-9a-fA-F]{12})))$` |
 | `body` | [`V1QuickInvoicesRequest1`](../../doc/models/v1-quick-invoices-request-1.md) | Body, Required | - |
-| `expand` | [`Expand17Enum[] \| undefined`](../../doc/models/expand-17-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand17[] \| undefined`](../../doc/models/expand-17.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -5151,7 +5151,7 @@ const body: V1QuickInvoicesRequest1 = {
 };
 
 try {
-  const response = await quickInvoicesController.updateQuickInvoice(
+  const response = await quickInvoicesController.updatequickinvoice(
     quickInvoiceId,
     body
   );
@@ -5173,7 +5173,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -5934,14 +5934,14 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# Reopen Quick Invoice
+# Reopenquickinvoice
 
 ```ts
-async reopenQuickInvoice(
+async reopenquickinvoice(
   quickInvoiceId: string,
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseQuickInvoice>>
@@ -5964,7 +5964,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 const quickInvoiceId = '11e95f8ec39de8fbdb0a4f1a';
 
 try {
-  const response = await quickInvoicesController.reopenQuickInvoice(quickInvoiceId);
+  const response = await quickInvoicesController.reopenquickinvoice(quickInvoiceId);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -5983,7 +5983,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     }
   }
@@ -6742,5 +6742,5 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 

@@ -5,12 +5,13 @@
  */
 
 import {
-  expandoObject,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 
 /** Type Information on `expand` */
@@ -19,10 +20,14 @@ export interface Type112 {
   id?: number | null;
   /** Title */
   title?: string;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const type112Schema: Schema<Type112> = expandoObject({
-  id: ['id', optional(nullable(number()))],
-  title: ['title', optional(string())],
-});
+export const type112Schema: Schema<Type112> = typedExpandoObject(
+  {
+    id: ['id', optional(nullable(number()))],
+    title: ['title', optional(string())],
+  },
+  'additionalProperties',
+  optional(unknown())
+);

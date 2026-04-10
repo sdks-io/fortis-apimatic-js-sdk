@@ -7,22 +7,18 @@
 import {
   array,
   boolean,
-  expandoObject,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
   unknown,
 } from '../schema.js';
 import {
-  ContactUserDefaultEntryPageEnum,
-  contactUserDefaultEntryPageEnumSchema,
-} from './contactUserDefaultEntryPageEnum.js';
-import {
-  RegistrationFieldEnum,
-  registrationFieldEnumSchema,
-} from './registrationFieldEnum.js';
+  RegistrationField,
+  registrationFieldSchema,
+} from './registrationField.js';
 
 /** Branding domain array */
 export interface BrandingDomain {
@@ -41,7 +37,7 @@ export interface BrandingDomain {
   /** Allow Contact Login. */
   allowContactLogin?: boolean;
   /** Registration Fields */
-  registrationFields?: RegistrationFieldEnum[];
+  registrationFields?: RegistrationField[];
   /** Company Name. */
   companyName?: string | null;
   /** Nav Color. */
@@ -80,8 +76,7 @@ export interface BrandingDomain {
   customTheme?: string | null;
   /** Custom CSS */
   customCss?: string | null;
-  /** Contact User Default Entry Page */
-  contactUserDefaultEntryPage?: ContactUserDefaultEntryPageEnum | null;
+  contactUserDefaultEntryPage?: unknown;
   /** Contact User Default Auth Role */
   contactUserDefaultAuthRoles?: unknown[];
   /** Custom Stylesheet URL */
@@ -92,59 +87,75 @@ export interface BrandingDomain {
   createdTs?: number;
   /** Modified Time Stamp */
   modifiedTs?: number;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const brandingDomainSchema: Schema<BrandingDomain> = expandoObject({
-  url: ['url', optional(string())],
-  title: ['title', optional(string())],
-  logo: ['logo', optional(nullable(string()))],
-  supportEmail: ['support_email', optional(nullable(string()))],
-  allowContactSignup: ['allow_contact_signup', optional(boolean())],
-  allowContactRegistration: ['allow_contact_registration', optional(boolean())],
-  allowContactLogin: ['allow_contact_login', optional(boolean())],
-  registrationFields: [
-    'registration_fields',
-    optional(array(registrationFieldEnumSchema)),
-  ],
-  companyName: ['company_name', optional(nullable(string()))],
-  navColor: ['nav_color', optional(nullable(string()))],
-  buttonPrimaryColor: ['button_primary_color', optional(nullable(string()))],
-  logoBackgroundColor: ['logo_background_color', optional(nullable(string()))],
-  iconBackgroundColor: ['icon_background_color', optional(nullable(string()))],
-  menuTextBackgroundColor: [
-    'menu_text_background_color',
-    optional(nullable(string())),
-  ],
-  menuTextColor: ['menu_text_color', optional(nullable(string()))],
-  rightMenuBackgroundColor: [
-    'right_menu_background_color',
-    optional(nullable(string())),
-  ],
-  rightMenuTextColor: ['right_menu_text_color', optional(nullable(string()))],
-  buttonPrimaryTextColor: [
-    'button_primary_text_color',
-    optional(nullable(string())),
-  ],
-  navLogo: ['nav_logo', optional(nullable(string()))],
-  favIcon: ['fav_icon', optional(nullable(string()))],
-  aesKey: ['aes_key', optional(nullable(string()))],
-  helpText: ['help_text', optional(nullable(string()))],
-  emailReplyTo: ['email_reply_to', optional(nullable(string()))],
-  email: ['email', optional(nullable(string()))],
-  customJavascript: ['custom_javascript', optional(nullable(string()))],
-  customTheme: ['custom_theme', optional(nullable(string()))],
-  customCss: ['custom_css', optional(nullable(string()))],
-  contactUserDefaultEntryPage: [
-    'contact_user_default_entry_page',
-    optional(nullable(contactUserDefaultEntryPageEnumSchema)),
-  ],
-  contactUserDefaultAuthRoles: [
-    'contact_user_default_auth_roles',
-    optional(array(unknown())),
-  ],
-  customStylesheetUrl: ['custom_stylesheet_url', optional(nullable(string()))],
-  id: ['id', optional(string())],
-  createdTs: ['created_ts', optional(number())],
-  modifiedTs: ['modified_ts', optional(number())],
-});
+export const brandingDomainSchema: Schema<BrandingDomain> = typedExpandoObject(
+  {
+    url: ['url', optional(string())],
+    title: ['title', optional(string())],
+    logo: ['logo', optional(nullable(string()))],
+    supportEmail: ['support_email', optional(nullable(string()))],
+    allowContactSignup: ['allow_contact_signup', optional(boolean())],
+    allowContactRegistration: [
+      'allow_contact_registration',
+      optional(boolean()),
+    ],
+    allowContactLogin: ['allow_contact_login', optional(boolean())],
+    registrationFields: [
+      'registration_fields',
+      optional(array(registrationFieldSchema)),
+    ],
+    companyName: ['company_name', optional(nullable(string()))],
+    navColor: ['nav_color', optional(nullable(string()))],
+    buttonPrimaryColor: ['button_primary_color', optional(nullable(string()))],
+    logoBackgroundColor: [
+      'logo_background_color',
+      optional(nullable(string())),
+    ],
+    iconBackgroundColor: [
+      'icon_background_color',
+      optional(nullable(string())),
+    ],
+    menuTextBackgroundColor: [
+      'menu_text_background_color',
+      optional(nullable(string())),
+    ],
+    menuTextColor: ['menu_text_color', optional(nullable(string()))],
+    rightMenuBackgroundColor: [
+      'right_menu_background_color',
+      optional(nullable(string())),
+    ],
+    rightMenuTextColor: ['right_menu_text_color', optional(nullable(string()))],
+    buttonPrimaryTextColor: [
+      'button_primary_text_color',
+      optional(nullable(string())),
+    ],
+    navLogo: ['nav_logo', optional(nullable(string()))],
+    favIcon: ['fav_icon', optional(nullable(string()))],
+    aesKey: ['aes_key', optional(nullable(string()))],
+    helpText: ['help_text', optional(nullable(string()))],
+    emailReplyTo: ['email_reply_to', optional(nullable(string()))],
+    email: ['email', optional(nullable(string()))],
+    customJavascript: ['custom_javascript', optional(nullable(string()))],
+    customTheme: ['custom_theme', optional(nullable(string()))],
+    customCss: ['custom_css', optional(nullable(string()))],
+    contactUserDefaultEntryPage: [
+      'contact_user_default_entry_page',
+      optional(unknown()),
+    ],
+    contactUserDefaultAuthRoles: [
+      'contact_user_default_auth_roles',
+      optional(array(unknown())),
+    ],
+    customStylesheetUrl: [
+      'custom_stylesheet_url',
+      optional(nullable(string())),
+    ],
+    id: ['id', optional(string())],
+    createdTs: ['created_ts', optional(number())],
+    modifiedTs: ['modified_ts', optional(number())],
+  },
+  'additionalProperties',
+  optional(unknown())
+);

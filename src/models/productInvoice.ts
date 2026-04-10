@@ -6,12 +6,13 @@
 
 import {
   boolean,
-  expandoObject,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 
 /** Product Invoice Information on `expand` */
@@ -64,41 +65,48 @@ export interface ProductInvoice {
   createdUserId?: string | null;
   /** Last User ID that updated the register */
   modifiedUserId?: string | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const productInvoiceSchema: Schema<ProductInvoice> = expandoObject({
-  title: ['title', optional(string())],
-  quoteNumberFormat: ['quote_number_format', optional(nullable(string()))],
-  quoteNumberStart: ['quote_number_start', optional(nullable(number()))],
-  quoteNumberIncrement: [
-    'quote_number_increment',
-    optional(nullable(number())),
-  ],
-  quoteNumberCurrent: ['quote_number_current', optional(nullable(number()))],
-  invoiceNumberFormat: ['invoice_number_format', optional(nullable(string()))],
-  invoiceNumberStart: ['invoice_number_start', optional(nullable(number()))],
-  invoiceNumberIncrement: [
-    'invoice_number_increment',
-    optional(nullable(number())),
-  ],
-  invoiceNumberCurrent: [
-    'invoice_number_current',
-    optional(nullable(number())),
-  ],
-  taxRate: ['tax_rate', optional(number())],
-  taxFee: ['tax_fee', optional(nullable(number()))],
-  monthlyFee: ['monthly_fee', optional(nullable(number()))],
-  perInvoiceFee: ['per_invoice_fee', optional(number())],
-  perQuoteFee: ['per_quote_fee', optional(number())],
-  requirePayInFull: ['require_pay_in_full', optional(boolean())],
-  selectable: ['selectable', optional(nullable(number()))],
-  reportable: ['reportable', optional(nullable(number()))],
-  portfolioId: ['portfolio_id', optional(nullable(string()))],
-  locationId: ['location_id', optional(string())],
-  id: ['id', optional(string())],
-  createdTs: ['created_ts', optional(number())],
-  modifiedTs: ['modified_ts', optional(number())],
-  createdUserId: ['created_user_id', optional(nullable(string()))],
-  modifiedUserId: ['modified_user_id', optional(nullable(string()))],
-});
+export const productInvoiceSchema: Schema<ProductInvoice> = typedExpandoObject(
+  {
+    title: ['title', optional(string())],
+    quoteNumberFormat: ['quote_number_format', optional(nullable(string()))],
+    quoteNumberStart: ['quote_number_start', optional(nullable(number()))],
+    quoteNumberIncrement: [
+      'quote_number_increment',
+      optional(nullable(number())),
+    ],
+    quoteNumberCurrent: ['quote_number_current', optional(nullable(number()))],
+    invoiceNumberFormat: [
+      'invoice_number_format',
+      optional(nullable(string())),
+    ],
+    invoiceNumberStart: ['invoice_number_start', optional(nullable(number()))],
+    invoiceNumberIncrement: [
+      'invoice_number_increment',
+      optional(nullable(number())),
+    ],
+    invoiceNumberCurrent: [
+      'invoice_number_current',
+      optional(nullable(number())),
+    ],
+    taxRate: ['tax_rate', optional(number())],
+    taxFee: ['tax_fee', optional(nullable(number()))],
+    monthlyFee: ['monthly_fee', optional(nullable(number()))],
+    perInvoiceFee: ['per_invoice_fee', optional(number())],
+    perQuoteFee: ['per_quote_fee', optional(number())],
+    requirePayInFull: ['require_pay_in_full', optional(boolean())],
+    selectable: ['selectable', optional(nullable(number()))],
+    reportable: ['reportable', optional(nullable(number()))],
+    portfolioId: ['portfolio_id', optional(nullable(string()))],
+    locationId: ['location_id', optional(string())],
+    id: ['id', optional(string())],
+    createdTs: ['created_ts', optional(number())],
+    modifiedTs: ['modified_ts', optional(number())],
+    createdUserId: ['created_user_id', optional(nullable(string()))],
+    modifiedUserId: ['modified_user_id', optional(nullable(string()))],
+  },
+  'additionalProperties',
+  optional(unknown())
+);

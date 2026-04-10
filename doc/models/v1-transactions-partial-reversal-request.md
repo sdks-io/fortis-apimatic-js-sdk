@@ -1,6 +1,8 @@
 
 # V1 Transactions Partial Reversal Request
 
+*This model accepts additional fields of type unknown.*
+
 ## Structure
 
 `V1TransactionsPartialReversalRequest`
@@ -10,7 +12,7 @@
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `additionalAmounts` | [`AdditionalAmount[] \| undefined`](../../doc/models/additional-amount.md) | Optional | Additional amounts |
-| `billingAddress` | [`BillingAddress1 \| undefined`](../../doc/models/billing-address-1.md) | Optional | Billing Address Object |
+| `billingAddress` | [`BillingAddress2 \| undefined`](../../doc/models/billing-address-2.md) | Optional | - |
 | `checkinDate` | `string \| null \| undefined` | Optional | Checkin Date - The time difference between checkin_date and checkout_date must be less than or equal to 99 days. NOTE: if checkin_date is in the future, set the advance_deposit to 1<br><br>> Required if merchant industry type is lodging.<br><br>**Constraints**: *Maximum Length*: `10`, *Pattern*: `^[\d]{4}-[\d]{2}-[\d]{2}$` |
 | `checkoutDate` | `string \| null \| undefined` | Optional | Checkout Date - The time difference between checkin_date and checkout_date must be less than or equal to 99 days.<br><br>> Required if merchant industry type is lodging.<br><br>**Constraints**: *Maximum Length*: `10`, *Pattern*: `^[\d]{4}-[\d]{2}-[\d]{2}$` |
 | `clerkNumber` | `string \| null \| undefined` | Optional | Clerk or Employee Identifier<br><br>**Constraints**: *Maximum Length*: `16` |
@@ -19,14 +21,14 @@
 | `customData` | `unknown \| undefined` | Optional | A field that allows custom JSON to be entered to store extra data. |
 | `customerId` | `string \| null \| undefined` | Optional | Can be used by Merchants to identify Contacts in our system by an ID from another system.<br><br>**Constraints**: *Maximum Length*: `64` |
 | `description` | `string \| null \| undefined` | Optional | Description<br><br>**Constraints**: *Minimum Length*: `1`, *Maximum Length*: `64` |
-| `identityVerification` | [`IdentityVerification \| undefined`](../../doc/models/identity-verification.md) | Optional | Identity Verification |
-| `iiasInd` | [`IiasIndEnum \| null \| undefined`](../../doc/models/iias-ind-enum.md) | Optional | Possible values are '0', '1','2' |
+| `identityVerification` | [`IdentityVerification1 \| undefined`](../../doc/models/identity-verification-1.md) | Optional | - |
+| `iiasInd` | `unknown \| undefined` | Optional | - |
 | `imageFront` | `string \| null \| undefined` | Optional | A base64 encoded string for the image.  Used with Check21 ACH transactions. |
 | `imageBack` | `string \| null \| undefined` | Optional | A base64 encoded string for the image.  Used with Check21 ACH transactions. |
 | `installment` | `boolean \| undefined` | Optional | Flag that is allowed to be passed on card not present industries to signify the transaction is a fixed installment plan transaction. |
 | `installmentNumber` | `number \| null \| undefined` | Optional | If this is a fixed installment plan and installment field is being passed as 1, then this field must have a vlue of 1-999 specifying the current installment number that is running.<br><br>**Constraints**: `>= 1`, `<= 999` |
 | `installmentCount` | `number \| null \| undefined` | Optional | If this is a fixed installment plan and installment field is being passed as 1, then this field must have a vlue of 1-999 specifying the total number of installments on the plan. This number must be grater than or equal to installment_number.<br><br>**Constraints**: `>= 1`, `<= 999` |
-| `recurringFlag` | [`RecurringFlagEnum \| null \| undefined`](../../doc/models/recurring-flag-enum.md) | Optional | Recurring Flag |
+| `recurringFlag` | `unknown \| undefined` | Optional | - |
 | `installmentCounter` | `number \| null \| undefined` | Optional | Installment Counter<br><br>**Constraints**: `>= 1`, `<= 999` |
 | `installmentTotal` | `number \| null \| undefined` | Optional | Installment Total<br><br>**Constraints**: `>= 1`, `<= 999` |
 | `subscription` | `boolean \| undefined` | Optional | Subscription |
@@ -62,7 +64,8 @@
 | `autoDeclineCvvOverride` | `boolean \| undefined` | Optional | Auto Decline CVV Override |
 | `autoDeclineStreetOverride` | `boolean \| undefined` | Optional | Auto Decline Street Override |
 | `autoDeclineZipOverride` | `boolean \| undefined` | Optional | Auto Decline Zip Override |
-| `ebtType` | [`EbtTypeEnum \| null \| undefined`](../../doc/models/ebt-type-enum.md) | Optional | EBT Type |
+| `ebtType` | `unknown \| undefined` | Optional | - |
+| `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
 ## Example (as JSON)
 
@@ -78,13 +81,11 @@
   },
   "customer_id": "customerid",
   "description": "some description",
-  "iias_ind": 1,
   "image_front": "U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=",
   "image_back": "U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=",
   "installment": true,
   "installment_number": 1,
   "installment_count": 1,
-  "recurring_flag": "yes",
   "installment_counter": 1,
   "installment_total": 1,
   "subscription": false,
@@ -119,13 +120,22 @@
   "auto_decline_cvv_override": false,
   "auto_decline_street_override": false,
   "auto_decline_zip_override": false,
-  "ebt_type": "food_stamp",
   "additional_amounts": [
     {
-      "type": "cashback",
+      "type": {
+        "key1": "val1",
+        "key2": "val2"
+      },
       "amount": 6,
-      "account_type": "cash_benefit",
-      "currency": 154.64
+      "account_type": {
+        "key1": "val1",
+        "key2": "val2"
+      },
+      "currency": 154.64,
+      "exampleAdditionalProperty": {
+        "key1": "val1",
+        "key2": "val2"
+      }
     }
   ],
   "billing_address": {
@@ -133,7 +143,15 @@
     "state": "state6",
     "postal_code": "postal_code0",
     "street": "street8",
-    "phone": "phone2"
+    "phone": "phone2",
+    "exampleAdditionalProperty": {
+      "key1": "val1",
+      "key2": "val2"
+    }
+  },
+  "exampleAdditionalProperty": {
+    "key1": "val1",
+    "key2": "val2"
   }
 }
 ```

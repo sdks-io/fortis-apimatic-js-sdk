@@ -5,24 +5,20 @@
  */
 
 import {
-  expandoObject,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
-import { ResourceEnum, resourceEnumSchema } from './resourceEnum.js';
+import { Resource, resourceSchema } from './resource.js';
 
 export interface List12 {
   /** Signature */
   signature?: string;
-  /**
-   * Resource
-   * >Recurring, Transaction, AccountVault, DeviceTerm
-   * >
-   */
-  resource?: ResourceEnum;
+  resource?: Resource;
   /** Resource ID */
   resourceId?: string;
   /** Signature ID */
@@ -33,15 +29,19 @@ export interface List12 {
   modifiedTs?: number;
   /** Raw Signature Information on `expand` */
   rawSignature?: string | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const list12Schema: Schema<List12> = expandoObject({
-  signature: ['signature', optional(string())],
-  resource: ['resource', optional(resourceEnumSchema)],
-  resourceId: ['resource_id', optional(string())],
-  id: ['id', optional(string())],
-  createdTs: ['created_ts', optional(number())],
-  modifiedTs: ['modified_ts', optional(number())],
-  rawSignature: ['raw_signature', optional(nullable(string()))],
-});
+export const list12Schema: Schema<List12> = typedExpandoObject(
+  {
+    signature: ['signature', optional(string())],
+    resource: ['resource', optional(resourceSchema)],
+    resourceId: ['resource_id', optional(string())],
+    id: ['id', optional(string())],
+    createdTs: ['created_ts', optional(number())],
+    modifiedTs: ['modified_ts', optional(number())],
+    rawSignature: ['raw_signature', optional(nullable(string()))],
+  },
+  'additionalProperties',
+  optional(unknown())
+);

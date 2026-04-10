@@ -6,11 +6,12 @@
 
 import {
   boolean,
-  expandoObject,
   nullable,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 
 export interface Addon {
@@ -26,14 +27,18 @@ export interface Addon {
   userSetupUrl?: string | null;
   /** Encrypt URL Params */
   encryptUrlParams?: boolean;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const addonSchema: Schema<Addon> = expandoObject({
-  title: ['title', optional(string())],
-  secret: ['secret', optional(string())],
-  iframeUrl: ['iframe_url', optional(string())],
-  locationSetupUrl: ['location_setup_url', optional(nullable(string()))],
-  userSetupUrl: ['user_setup_url', optional(nullable(string()))],
-  encryptUrlParams: ['encrypt_url_params', optional(boolean())],
-});
+export const addonSchema: Schema<Addon> = typedExpandoObject(
+  {
+    title: ['title', optional(string())],
+    secret: ['secret', optional(string())],
+    iframeUrl: ['iframe_url', optional(string())],
+    locationSetupUrl: ['location_setup_url', optional(nullable(string()))],
+    userSetupUrl: ['user_setup_url', optional(nullable(string()))],
+    encryptUrlParams: ['encrypt_url_params', optional(boolean())],
+  },
+  'additionalProperties',
+  optional(unknown())
+);

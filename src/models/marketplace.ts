@@ -5,12 +5,13 @@
  */
 
 import {
-  expandoObject,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 
 export interface Marketplace {
@@ -28,15 +29,19 @@ export interface Marketplace {
   createdTs?: number | null;
   /** User ID Created the register */
   createdUserId?: string | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const marketplaceSchema: Schema<Marketplace> = expandoObject({
-  locationId: ['location_id', optional(string())],
-  marketplaceId: ['marketplace_id', optional(string())],
-  locationApiId: ['location_api_id', optional(nullable(string()))],
-  userId: ['user_id', optional(nullable(string()))],
-  id: ['id', optional(string())],
-  createdTs: ['created_ts', optional(nullable(number()))],
-  createdUserId: ['created_user_id', optional(nullable(string()))],
-});
+export const marketplaceSchema: Schema<Marketplace> = typedExpandoObject(
+  {
+    locationId: ['location_id', optional(string())],
+    marketplaceId: ['marketplace_id', optional(string())],
+    locationApiId: ['location_api_id', optional(nullable(string()))],
+    userId: ['user_id', optional(nullable(string()))],
+    id: ['id', optional(string())],
+    createdTs: ['created_ts', optional(nullable(number()))],
+    createdUserId: ['created_user_id', optional(nullable(string()))],
+  },
+  'additionalProperties',
+  optional(unknown())
+);

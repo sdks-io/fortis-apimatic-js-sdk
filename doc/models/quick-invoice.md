@@ -3,6 +3,8 @@
 
 Quick Invoice Information on `expand`
 
+*This model accepts additional fields of type unknown.*
+
 ## Structure
 
 `QuickInvoice`
@@ -33,8 +35,8 @@ Quick Invoice Information on `expand`
 | `itemFooter` | `string \| null \| undefined` | Optional | Item footer<br><br>**Constraints**: *Maximum Length*: `250` |
 | `amountDue` | `number \| null \| undefined` | Optional | Amount Due |
 | `notificationEmail` | `string \| null \| undefined` | Optional | Notification email<br><br>**Constraints**: *Maximum Length*: `640` |
-| `statusId` | [`StatusIdEnum \| null \| undefined`](../../doc/models/status-id-enum.md) | Optional | (DEPRECATED) Status Id |
-| `statusCode` | [`StatusCode14Enum \| null \| undefined`](../../doc/models/status-code-14-enum.md) | Optional | Status Code |
+| `statusId` | `unknown \| undefined` | Optional | - |
+| `statusCode` | `unknown \| undefined` | Optional | - |
 | `note` | `string \| null \| undefined` | Optional | Note<br><br>**Constraints**: *Maximum Length*: `200` |
 | `notificationDaysBeforeDueDate` | `number \| null \| undefined` | Optional | Notification days before due date<br><br>**Constraints**: `>= 0`, `<= 99` |
 | `notificationDaysAfterDueDate` | `number \| null \| undefined` | Optional | Notification days after due date<br><br>**Constraints**: `>= 0`, `<= 99` |
@@ -58,6 +60,7 @@ Quick Invoice Information on `expand`
 | `active` | `boolean \| undefined` | Optional | Active status |
 | `paymentStatusId` | `number \| null \| undefined` | Optional | Payment Status Id<br><br>**Constraints**: `>= 1`, `<= 3` |
 | `isActive` | `boolean \| undefined` | Optional | Register is active |
+| `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
 ## Example (as JSON)
 
@@ -84,8 +87,6 @@ Quick Invoice Information on `expand`
   "item_footer": "Thank you",
   "amount_due": 245.36,
   "notification_email": "email@domain.com",
-  "status_id": 1,
-  "status_code": 1,
   "note": "some note",
   "notification_days_before_due_date": 3,
   "notification_days_after_due_date": 7,
@@ -106,7 +107,11 @@ Quick Invoice Information on `expand`
   "modified_user_id": "11e95f8ec39de8fbdb0a4f1a",
   "active": true,
   "payment_status_id": 1,
-  "is_active": true
+  "is_active": true,
+  "exampleAdditionalProperty": {
+    "key1": "val1",
+    "key2": "val2"
+  }
 }
 ```
 

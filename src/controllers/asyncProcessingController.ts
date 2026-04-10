@@ -11,7 +11,7 @@ import {
 } from '../models/responseAsyncStatus.js';
 import { string } from '../schema.js';
 import { BaseController } from './baseController.js';
-import { Response401tokenError } from '../errors/response401tokenError.js';
+import { Response401TokenError } from '../errors/response401TokenError.js';
 
 export class AsyncProcessingController extends BaseController {
   /**
@@ -28,7 +28,7 @@ export class AsyncProcessingController extends BaseController {
     const req = this.createRequest('GET');
     const mapped = req.prepareArgs({ statusCode: [statusCode, string()] });
     req.appendTemplatePath`/v1/async/status/${mapped.statusCode}`;
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseAsyncStatusSchema, requestOptions);
   }

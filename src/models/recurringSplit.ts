@@ -5,12 +5,13 @@
  */
 
 import {
-  expandoObject,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 
 export interface RecurringSplit {
@@ -24,13 +25,17 @@ export interface RecurringSplit {
   createdTs?: number;
   /** User ID Created the register */
   createdUserId?: string | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const recurringSplitSchema: Schema<RecurringSplit> = expandoObject({
-  contactId: ['contact_id', optional(nullable(string()))],
-  amount: ['amount', optional(nullable(string()))],
-  id: ['id', optional(string())],
-  createdTs: ['created_ts', optional(number())],
-  createdUserId: ['created_user_id', optional(nullable(string()))],
-});
+export const recurringSplitSchema: Schema<RecurringSplit> = typedExpandoObject(
+  {
+    contactId: ['contact_id', optional(nullable(string()))],
+    amount: ['amount', optional(nullable(string()))],
+    id: ['id', optional(string())],
+    createdTs: ['created_ts', optional(number())],
+    createdUserId: ['created_user_id', optional(nullable(string()))],
+  },
+  'additionalProperties',
+  optional(unknown())
+);

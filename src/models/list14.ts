@@ -7,40 +7,37 @@
 import {
   array,
   boolean,
-  expandoObject,
   lazy,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 import { Changelog, changelogSchema } from './changelog.js';
+import { Location18, location18Schema } from './location18.js';
 import {
-  CommunicationTypeEnum,
-  communicationTypeEnumSchema,
-} from './communicationTypeEnum.js';
-import { CreatedUser, createdUserSchema } from './createdUser.js';
-import { Location, locationSchema } from './location.js';
+  TerminalApplication1,
+  terminalApplication1Schema,
+} from './terminalApplication1.js';
+import { TerminalCvm1, terminalCvm1Schema } from './terminalCvm1.js';
 import {
-  TerminalApplication,
-  terminalApplicationSchema,
-} from './terminalApplication.js';
-import { TerminalCvm, terminalCvmSchema } from './terminalCvm.js';
+  TerminalManufacturer1,
+  terminalManufacturer1Schema,
+} from './terminalManufacturer1.js';
 import {
-  TerminalManufacturer,
-  terminalManufacturerSchema,
-} from './terminalManufacturer.js';
-import {
-  TerminalManufacturerCodeEnum,
-  terminalManufacturerCodeEnumSchema,
-} from './terminalManufacturerCodeEnum.js';
+  TerminalManufacturerCode,
+  terminalManufacturerCodeSchema,
+} from './terminalManufacturerCode.js';
 import { TerminalRouter, terminalRouterSchema } from './terminalRouter.js';
 import {
-  TerminalTimeouts,
-  terminalTimeoutsSchema,
-} from './terminalTimeouts.js';
-import { TipPercents, tipPercentsSchema } from './tipPercents.js';
+  TerminalTimeouts1,
+  terminalTimeouts1Schema,
+} from './terminalTimeouts1.js';
+import { TipPercents1, tipPercents1Schema } from './tipPercents1.js';
+import { User9, user9Schema } from './user9.js';
 
 export interface List14 {
   /** Location ID */
@@ -51,12 +48,7 @@ export interface List14 {
   terminalApplicationId?: string;
   /** Terminal CVM ID */
   terminalCvmId?: string | null;
-  /**
-   * Terminal Manufacturer Code
-   * >
-   * >
-   */
-  terminalManufacturerCode?: TerminalManufacturerCodeEnum;
+  terminalManufacturerCode?: TerminalManufacturerCode;
   /** Terminal Name */
   title?: string;
   /** Terminal MAC Address */
@@ -69,16 +61,8 @@ export interface List14 {
   serialNumber?: string;
   /** Terminal Number */
   terminalNumber?: string;
-  /**
-   * The following options outlines some configurable timeout values that can be used to customize the experience at the terminal for the cardholder.
-   * >These timeouts are specific to Ingenico devices only.
-   * >
-   * >These timeouts are specific to Ingenico devices only.
-   * >
-   */
-  terminalTimeouts?: TerminalTimeouts;
-  /** A JSON of tip percents the JSON MUST contain only these three fields: percent_1, percent_2, percent_3 */
-  tipPercents?: TipPercents;
+  terminalTimeouts?: TerminalTimeouts1;
+  tipPercents?: TipPercents1;
   /** Location Api ID */
   locationApiId?: string | null;
   /** Terminal Api ID */
@@ -127,8 +111,7 @@ export interface List14 {
   tipEnable?: boolean;
   /** Validated Decryption */
   validatedDecryption?: boolean;
-  /** Communication Type */
-  communicationType?: CommunicationTypeEnum | null;
+  communicationType?: unknown;
   /** Active */
   active?: boolean;
   /** Terminal ID */
@@ -143,97 +126,96 @@ export interface List14 {
   createdUserId?: string;
   /** Last User ID that updated the register */
   modifiedUserId?: string;
-  /** Location Information on `expand` */
-  location?: Location;
-  /** User Information on `expand` */
-  createdUser?: CreatedUser;
-  /** Terminal Application Information on `expand` */
-  terminalApplication?: TerminalApplication;
+  location?: Location18;
+  createdUser?: User9;
+  terminalApplication?: TerminalApplication1;
   /** Changelog Information on `expand` */
   changelogs?: Changelog[];
   /** Terminal Router Information on `expand` */
   terminalRouters?: TerminalRouter[];
   /** Has Terminal Router Information on `expand` */
   hasTerminalRouters?: boolean;
-  /** Terminal Cvm Information on `expand` */
-  terminalCvm?: TerminalCvm;
-  /** Terminal Manufacturer Information on `expand` */
-  terminalManufacturer?: TerminalManufacturer;
-  [key: string]: unknown;
+  terminalCvm?: TerminalCvm1;
+  terminalManufacturer?: TerminalManufacturer1;
+  additionalProperties?: Record<string, unknown>;
 }
 
 export const list14Schema: Schema<List14> = lazy(() =>
-  expandoObject({
-    locationId: ['location_id', optional(string())],
-    defaultProductTransactionId: [
-      'default_product_transaction_id',
-      optional(nullable(string())),
-    ],
-    terminalApplicationId: ['terminal_application_id', optional(string())],
-    terminalCvmId: ['terminal_cvm_id', optional(nullable(string()))],
-    terminalManufacturerCode: [
-      'terminal_manufacturer_code',
-      optional(terminalManufacturerCodeEnumSchema),
-    ],
-    title: ['title', optional(string())],
-    macAddress: ['mac_address', optional(nullable(string()))],
-    localIpAddress: ['local_ip_address', optional(string())],
-    port: ['port', optional(number())],
-    serialNumber: ['serial_number', optional(string())],
-    terminalNumber: ['terminal_number', optional(string())],
-    terminalTimeouts: ['terminal_timeouts', optional(terminalTimeoutsSchema)],
-    tipPercents: ['tip_percents', optional(tipPercentsSchema)],
-    locationApiId: ['location_api_id', optional(nullable(string()))],
-    terminalApiId: ['terminal_api_id', optional(nullable(string()))],
-    headerLine1: ['header_line_1', optional(nullable(string()))],
-    headerLine2: ['header_line_2', optional(nullable(string()))],
-    headerLine3: ['header_line_3', optional(nullable(string()))],
-    headerLine4: ['header_line_4', optional(nullable(string()))],
-    headerLine5: ['header_line_5', optional(nullable(string()))],
-    trailerLine1: ['trailer_line_1', optional(nullable(string()))],
-    trailerLine2: ['trailer_line_2', optional(nullable(string()))],
-    trailerLine3: ['trailer_line_3', optional(nullable(string()))],
-    trailerLine4: ['trailer_line_4', optional(nullable(string()))],
-    trailerLine5: ['trailer_line_5', optional(nullable(string()))],
-    defaultCheckin: ['default_checkin', optional(nullable(string()))],
-    defaultCheckout: ['default_checkout', optional(nullable(string()))],
-    defaultRoomRate: ['default_room_rate', optional(nullable(number()))],
-    defaultRoomNumber: ['default_room_number', optional(nullable(string()))],
-    debit: ['debit', optional(boolean())],
-    emv: ['emv', optional(boolean())],
-    cashbackEnable: ['cashback_enable', optional(boolean())],
-    printEnable: ['print_enable', optional(boolean())],
-    sigCaptureEnable: ['sig_capture_enable', optional(boolean())],
-    isProvisioned: ['is_provisioned', optional(boolean())],
-    tipEnable: ['tip_enable', optional(boolean())],
-    validatedDecryption: ['validated_decryption', optional(boolean())],
-    communicationType: [
-      'communication_type',
-      optional(nullable(communicationTypeEnumSchema)),
-    ],
-    active: ['active', optional(boolean())],
-    id: ['id', optional(string())],
-    createdTs: ['created_ts', optional(number())],
-    modifiedTs: ['modified_ts', optional(number())],
-    lastRegistrationTs: ['last_registration_ts', optional(number())],
-    createdUserId: ['created_user_id', optional(string())],
-    modifiedUserId: ['modified_user_id', optional(string())],
-    location: ['location', optional(locationSchema)],
-    createdUser: ['created_user', optional(createdUserSchema)],
-    terminalApplication: [
-      'terminal_application',
-      optional(terminalApplicationSchema),
-    ],
-    changelogs: ['changelogs', optional(array(changelogSchema))],
-    terminalRouters: [
-      'terminal_routers',
-      optional(array(terminalRouterSchema)),
-    ],
-    hasTerminalRouters: ['has_terminal_routers', optional(boolean())],
-    terminalCvm: ['terminal_cvm', optional(terminalCvmSchema)],
-    terminalManufacturer: [
-      'terminal_manufacturer',
-      optional(terminalManufacturerSchema),
-    ],
-  })
+  typedExpandoObject(
+    {
+      locationId: ['location_id', optional(string())],
+      defaultProductTransactionId: [
+        'default_product_transaction_id',
+        optional(nullable(string())),
+      ],
+      terminalApplicationId: ['terminal_application_id', optional(string())],
+      terminalCvmId: ['terminal_cvm_id', optional(nullable(string()))],
+      terminalManufacturerCode: [
+        'terminal_manufacturer_code',
+        optional(terminalManufacturerCodeSchema),
+      ],
+      title: ['title', optional(string())],
+      macAddress: ['mac_address', optional(nullable(string()))],
+      localIpAddress: ['local_ip_address', optional(string())],
+      port: ['port', optional(number())],
+      serialNumber: ['serial_number', optional(string())],
+      terminalNumber: ['terminal_number', optional(string())],
+      terminalTimeouts: [
+        'terminal_timeouts',
+        optional(terminalTimeouts1Schema),
+      ],
+      tipPercents: ['tip_percents', optional(tipPercents1Schema)],
+      locationApiId: ['location_api_id', optional(nullable(string()))],
+      terminalApiId: ['terminal_api_id', optional(nullable(string()))],
+      headerLine1: ['header_line_1', optional(nullable(string()))],
+      headerLine2: ['header_line_2', optional(nullable(string()))],
+      headerLine3: ['header_line_3', optional(nullable(string()))],
+      headerLine4: ['header_line_4', optional(nullable(string()))],
+      headerLine5: ['header_line_5', optional(nullable(string()))],
+      trailerLine1: ['trailer_line_1', optional(nullable(string()))],
+      trailerLine2: ['trailer_line_2', optional(nullable(string()))],
+      trailerLine3: ['trailer_line_3', optional(nullable(string()))],
+      trailerLine4: ['trailer_line_4', optional(nullable(string()))],
+      trailerLine5: ['trailer_line_5', optional(nullable(string()))],
+      defaultCheckin: ['default_checkin', optional(nullable(string()))],
+      defaultCheckout: ['default_checkout', optional(nullable(string()))],
+      defaultRoomRate: ['default_room_rate', optional(nullable(number()))],
+      defaultRoomNumber: ['default_room_number', optional(nullable(string()))],
+      debit: ['debit', optional(boolean())],
+      emv: ['emv', optional(boolean())],
+      cashbackEnable: ['cashback_enable', optional(boolean())],
+      printEnable: ['print_enable', optional(boolean())],
+      sigCaptureEnable: ['sig_capture_enable', optional(boolean())],
+      isProvisioned: ['is_provisioned', optional(boolean())],
+      tipEnable: ['tip_enable', optional(boolean())],
+      validatedDecryption: ['validated_decryption', optional(boolean())],
+      communicationType: ['communication_type', optional(unknown())],
+      active: ['active', optional(boolean())],
+      id: ['id', optional(string())],
+      createdTs: ['created_ts', optional(number())],
+      modifiedTs: ['modified_ts', optional(number())],
+      lastRegistrationTs: ['last_registration_ts', optional(number())],
+      createdUserId: ['created_user_id', optional(string())],
+      modifiedUserId: ['modified_user_id', optional(string())],
+      location: ['location', optional(location18Schema)],
+      createdUser: ['created_user', optional(user9Schema)],
+      terminalApplication: [
+        'terminal_application',
+        optional(terminalApplication1Schema),
+      ],
+      changelogs: ['changelogs', optional(array(changelogSchema))],
+      terminalRouters: [
+        'terminal_routers',
+        optional(array(terminalRouterSchema)),
+      ],
+      hasTerminalRouters: ['has_terminal_routers', optional(boolean())],
+      terminalCvm: ['terminal_cvm', optional(terminalCvm1Schema)],
+      terminalManufacturer: [
+        'terminal_manufacturer',
+        optional(terminalManufacturer1Schema),
+      ],
+    },
+    'additionalProperties',
+    optional(unknown())
+  )
 );

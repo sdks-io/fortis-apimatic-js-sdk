@@ -6,12 +6,13 @@
 
 import {
   boolean,
-  expandoObject,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 
 /** Array of merchant owners. */
@@ -58,25 +59,29 @@ export interface Owner {
    * >
    */
   isSigner: boolean;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const ownerSchema: Schema<Owner> = expandoObject({
-  firstName: ['first_name', string()],
-  lastName: ['last_name', string()],
-  middleName: ['middle_name', optional(nullable(string()))],
-  title: ['title', string()],
-  dateOfBirth: ['date_of_birth', string()],
-  addressLine1: ['address_line_1', string()],
-  addressLine2: ['address_line_2', string()],
-  city: ['city', string()],
-  stateProvince: ['state_province', string()],
-  postalCode: ['postal_code', string()],
-  countryCode: ['country_code', string()],
-  ssn: ['ssn', string()],
-  ownershipPercent: ['ownership_percent', number()],
-  phoneNumber: ['phone_number', string()],
-  emailAddress: ['email_address', string()],
-  isController: ['is_controller', boolean()],
-  isSigner: ['is_signer', boolean()],
-});
+export const ownerSchema: Schema<Owner> = typedExpandoObject(
+  {
+    firstName: ['first_name', string()],
+    lastName: ['last_name', string()],
+    middleName: ['middle_name', optional(nullable(string()))],
+    title: ['title', string()],
+    dateOfBirth: ['date_of_birth', string()],
+    addressLine1: ['address_line_1', string()],
+    addressLine2: ['address_line_2', string()],
+    city: ['city', string()],
+    stateProvince: ['state_province', string()],
+    postalCode: ['postal_code', string()],
+    countryCode: ['country_code', string()],
+    ssn: ['ssn', string()],
+    ownershipPercent: ['ownership_percent', number()],
+    phoneNumber: ['phone_number', string()],
+    emailAddress: ['email_address', string()],
+    isController: ['is_controller', boolean()],
+    isSigner: ['is_signer', boolean()],
+  },
+  'additionalProperties',
+  optional(unknown())
+);

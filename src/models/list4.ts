@@ -7,20 +7,21 @@
 import {
   array,
   boolean,
-  expandoObject,
   lazy,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 import { Changelog, changelogSchema } from './changelog.js';
-import { CreatedUser, createdUserSchema } from './createdUser.js';
-import { Location, locationSchema } from './location.js';
-import { ReasonCode, reasonCodeSchema } from './reasonCode.js';
-import { Signature, signatureSchema } from './signature.js';
-import { Terminal, terminalSchema } from './terminal.js';
+import { Location18, location18Schema } from './location18.js';
+import { ReasonCode1, reasonCode1Schema } from './reasonCode1.js';
+import { Signature1, signature1Schema } from './signature1.js';
+import { Terminal2, terminal2Schema } from './terminal2.js';
+import { User9, user9Schema } from './user9.js';
 
 export interface List4 {
   /** Location ID */
@@ -37,44 +38,43 @@ export interface List4 {
   id?: string;
   /** Reason code ID */
   reasonCodeId?: number;
-  /** Signature Information on `expand` */
-  signature?: Signature;
+  signature?: Signature1;
   /** Created Time Stamp */
   createdTs?: number;
   /** Modified Time Stamp */
   modifiedTs?: number;
   /** System generated id for user who created record */
   createdUserId?: string;
-  /** User Information on `expand` */
-  createdUser?: CreatedUser;
-  /** Location Information on `expand` */
-  location?: Location;
-  /** Terminal Information on `expand` */
-  terminal?: Terminal;
+  createdUser?: User9;
+  location?: Location18;
+  terminal?: Terminal2;
   /** Changelog Information on `expand` */
   changelogs?: Changelog[];
-  /** Reason Code Information on `expand` */
-  reasonCode?: ReasonCode;
-  [key: string]: unknown;
+  reasonCode?: ReasonCode1;
+  additionalProperties?: Record<string, unknown>;
 }
 
 export const list4Schema: Schema<List4> = lazy(() =>
-  expandoObject({
-    locationId: ['location_id', optional(string())],
-    terminalId: ['terminal_id', optional(string())],
-    requireSignature: ['require_signature', optional(boolean())],
-    deviceTermApiId: ['device_term_api_id', optional(nullable(string()))],
-    termsConditions: ['terms_conditions', optional(string())],
-    id: ['id', optional(string())],
-    reasonCodeId: ['reason_code_id', optional(number())],
-    signature: ['signature', optional(signatureSchema)],
-    createdTs: ['created_ts', optional(number())],
-    modifiedTs: ['modified_ts', optional(number())],
-    createdUserId: ['created_user_id', optional(string())],
-    createdUser: ['created_user', optional(createdUserSchema)],
-    location: ['location', optional(locationSchema)],
-    terminal: ['terminal', optional(terminalSchema)],
-    changelogs: ['changelogs', optional(array(changelogSchema))],
-    reasonCode: ['reason_code', optional(reasonCodeSchema)],
-  })
+  typedExpandoObject(
+    {
+      locationId: ['location_id', optional(string())],
+      terminalId: ['terminal_id', optional(string())],
+      requireSignature: ['require_signature', optional(boolean())],
+      deviceTermApiId: ['device_term_api_id', optional(nullable(string()))],
+      termsConditions: ['terms_conditions', optional(string())],
+      id: ['id', optional(string())],
+      reasonCodeId: ['reason_code_id', optional(number())],
+      signature: ['signature', optional(signature1Schema)],
+      createdTs: ['created_ts', optional(number())],
+      modifiedTs: ['modified_ts', optional(number())],
+      createdUserId: ['created_user_id', optional(string())],
+      createdUser: ['created_user', optional(user9Schema)],
+      location: ['location', optional(location18Schema)],
+      terminal: ['terminal', optional(terminal2Schema)],
+      changelogs: ['changelogs', optional(array(changelogSchema))],
+      reasonCode: ['reason_code', optional(reasonCode1Schema)],
+    },
+    'additionalProperties',
+    optional(unknown())
+  )
 );

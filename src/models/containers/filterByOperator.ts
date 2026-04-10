@@ -5,22 +5,22 @@
  */
 
 import { isMappedValueValidForSchema, oneOf, Schema } from '../../schema.js';
-import { Operator1Enum, operator1EnumSchema } from '../operator1Enum.js';
+import { Operator1, operator1Schema } from '../operator1.js';
 
 /** This is a container type for one-of types. */
-export type FilterByOperator = Operator1Enum;
+export type FilterByOperator = Operator1;
 
 export const filterByOperatorSchema: Schema<FilterByOperator> = oneOf([
-  operator1EnumSchema,
+  operator1Schema,
 ]);
 
 export namespace FilterByOperator {
   /**
-   * Validation method to narrow down union type to Operator1Enum type case.
+   * Validation method to narrow down union type to Operator1 type case.
    *
    * This is Operator1 case.
    */
-  export function isOperator1Enum(value: unknown): value is Operator1Enum {
-    return isMappedValueValidForSchema(value, operator1EnumSchema);
+  export function isOperator1(value: unknown): value is Operator1 {
+    return isMappedValueValidForSchema(value, operator1Schema);
   }
 }

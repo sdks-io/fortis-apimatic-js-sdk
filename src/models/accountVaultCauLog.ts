@@ -5,12 +5,13 @@
  */
 
 import {
-  expandoObject,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 
 export interface AccountVaultCauLog {
@@ -24,10 +25,10 @@ export interface AccountVaultCauLog {
   createdTs?: number | null;
   /** User ID Created the register */
   createdUserId?: string | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const accountVaultCauLogSchema: Schema<AccountVaultCauLog> = expandoObject(
+export const accountVaultCauLogSchema: Schema<AccountVaultCauLog> = typedExpandoObject(
   {
     id: ['id', optional(string())],
     productTransactionId: [
@@ -37,5 +38,7 @@ export const accountVaultCauLogSchema: Schema<AccountVaultCauLog> = expandoObjec
     accountVaultId: ['account_vault_id', optional(nullable(string()))],
     createdTs: ['created_ts', optional(nullable(number()))],
     createdUserId: ['created_user_id', optional(nullable(string()))],
-  }
+  },
+  'additionalProperties',
+  optional(unknown())
 );

@@ -6,20 +6,20 @@
 
 import { ApiResponse, RequestOptions } from '../core.js';
 import {
-  ListAllMerchantDepositsKeyword,
-  listAllMerchantDepositsKeywordSchema,
-} from '../models/containers/listAllMerchantDepositsKeyword.js';
+  ListallMerchantDepositsKeyword,
+  listallMerchantDepositsKeywordSchema,
+} from '../models/containers/listallMerchantDepositsKeyword.js';
 import {
   ViewSingleMerchantDepositKeyword,
   viewSingleMerchantDepositKeywordSchema,
 } from '../models/containers/viewSingleMerchantDepositKeyword.js';
-import { Expand15Enum, expand15EnumSchema } from '../models/expand15Enum.js';
-import { Field37Enum, field37EnumSchema } from '../models/field37Enum.js';
-import { Field38Enum, field38EnumSchema } from '../models/field38Enum.js';
+import { Expand15, expand15Schema } from '../models/expand15.js';
+import { Field37, field37Schema } from '../models/field37.js';
+import { Field38, field38Schema } from '../models/field38.js';
 import { FilterBy, filterBySchema } from '../models/filterBy.js';
-import { Format1Enum, format1EnumSchema } from '../models/format1Enum.js';
+import { Format1, format1Schema } from '../models/format1.js';
 import { Order21, order21Schema } from '../models/order21.js';
-import { Page, pageSchema } from '../models/page.js';
+import { Page1, page1Schema } from '../models/page1.js';
 import {
   ResponseMerchantDeposit,
   responseMerchantDepositSchema,
@@ -30,7 +30,7 @@ import {
 } from '../models/responseMerchantDepositsCollection.js';
 import { array, optional, string } from '../schema.js';
 import { BaseController } from './baseController.js';
-import { Response401tokenError } from '../errors/response401tokenError.js';
+import { Response401TokenError } from '../errors/response401TokenError.js';
 
 export class MerchantDepositsController extends BaseController {
   /**
@@ -83,26 +83,26 @@ export class MerchantDepositsController extends BaseController {
    */
   async viewSingleMerchantDeposit(
     depositId: string,
-    page?: Page,
+    page?: Page1,
     order?: Order21[],
     filterBy?: FilterBy[],
-    expand?: Expand15Enum[],
-    format?: Format1Enum,
+    expand?: Expand15[],
+    format?: Format1,
     typeahead?: string,
-    fields?: Field37Enum[],
+    fields?: Field37[],
     keyword?: ViewSingleMerchantDepositKeyword,
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseMerchantDeposit>> {
     const req = this.createRequest('GET');
     const mapped = req.prepareArgs({
       depositId: [depositId, string()],
-      page: [page, optional(pageSchema)],
+      page: [page, optional(page1Schema)],
       order: [order, optional(array(order21Schema))],
       filterBy: [filterBy, optional(array(filterBySchema))],
-      expand: [expand, optional(array(expand15EnumSchema))],
-      format: [format, optional(format1EnumSchema)],
+      expand: [expand, optional(array(expand15Schema))],
+      format: [format, optional(format1Schema)],
       typeahead: [typeahead, optional(string())],
-      fields: [fields, optional(array(field37EnumSchema))],
+      fields: [fields, optional(array(field37Schema))],
       keyword: [keyword, optional(viewSingleMerchantDepositKeywordSchema)],
     });
     req.query('page', mapped.page);
@@ -114,7 +114,7 @@ export class MerchantDepositsController extends BaseController {
     req.query('fields', mapped.fields);
     req.query('keyword', mapped.keyword);
     req.appendTemplatePath`/v1/merchants/deposits/${mapped.depositId}`;
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.authenticate([
       { developerId: true, accessToken: true },
       { userId: true, userApiKey: true, developerId: true },
@@ -166,27 +166,27 @@ export class MerchantDepositsController extends BaseController {
    *                                                     endpoint results. You can not specify the fields that are used.
    * @return Response from the API call
    */
-  async listAllMerchantDeposits(
-    page?: Page,
+  async listallMerchantDeposits(
+    page?: Page1,
     order?: Order21[],
     filterBy?: FilterBy[],
-    expand?: Expand15Enum[],
-    format?: Format1Enum,
+    expand?: Expand15[],
+    format?: Format1,
     typeahead?: string,
-    fields?: Field38Enum[],
-    keyword?: ListAllMerchantDepositsKeyword,
+    fields?: Field38[],
+    keyword?: ListallMerchantDepositsKeyword,
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseMerchantDepositsCollection>> {
     const req = this.createRequest('GET', '/v1/merchants/deposits');
     const mapped = req.prepareArgs({
-      page: [page, optional(pageSchema)],
+      page: [page, optional(page1Schema)],
       order: [order, optional(array(order21Schema))],
       filterBy: [filterBy, optional(array(filterBySchema))],
-      expand: [expand, optional(array(expand15EnumSchema))],
-      format: [format, optional(format1EnumSchema)],
+      expand: [expand, optional(array(expand15Schema))],
+      format: [format, optional(format1Schema)],
       typeahead: [typeahead, optional(string())],
-      fields: [fields, optional(array(field38EnumSchema))],
-      keyword: [keyword, optional(listAllMerchantDepositsKeywordSchema)],
+      fields: [fields, optional(array(field38Schema))],
+      keyword: [keyword, optional(listallMerchantDepositsKeywordSchema)],
     });
     req.query('page', mapped.page);
     req.query('order', mapped.order);
@@ -196,7 +196,7 @@ export class MerchantDepositsController extends BaseController {
     req.query('_typeahead', mapped.typeahead);
     req.query('fields', mapped.fields);
     req.query('keyword', mapped.keyword);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.authenticate([
       { developerId: true, accessToken: true },
       { userId: true, userApiKey: true, developerId: true },

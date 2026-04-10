@@ -5,20 +5,19 @@
  */
 
 import {
-  expandoObject,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
-import { DebitCreditEnum, debitCreditEnumSchema } from './debitCreditEnum.js';
 
 export interface LineItem {
   /** Tax identification number of the merchant that reported the alternate tax amount. */
   alternateTaxId?: string | null;
-  /** Indicator used to reflect debit (D) or credit (C) transaction. Allowed values: “D”, “C”. */
-  debitCredit?: DebitCreditEnum | null;
+  debitCredit?: unknown;
   /** Description of the item. */
   description?: string;
   /** Total discount amount applied against the line item total ,Can accept Two (2) decimal places. */
@@ -49,23 +48,27 @@ export interface LineItem {
   commodityCode?: string | null;
   /** Used if city or multiple county taxes need to be broken out separately ,Can accept Two (2) decimal places. */
   otherTaxAmount?: number | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const lineItemSchema: Schema<LineItem> = expandoObject({
-  alternateTaxId: ['alternate_tax_id', optional(nullable(string()))],
-  debitCredit: ['debit_credit', optional(nullable(debitCreditEnumSchema))],
-  description: ['description', optional(string())],
-  discountAmount: ['discount_amount', optional(nullable(number()))],
-  discountRate: ['discount_rate', optional(nullable(number()))],
-  productCode: ['product_code', optional(string())],
-  quantity: ['quantity', optional(nullable(number()))],
-  taxAmount: ['tax_amount', optional(nullable(number()))],
-  taxRate: ['tax_rate', optional(nullable(number()))],
-  taxTypeApplied: ['tax_type_applied', optional(nullable(string()))],
-  taxTypeId: ['tax_type_id', optional(nullable(string()))],
-  unitCode: ['unit_code', optional(string())],
-  unitCost: ['unit_cost', optional(number())],
-  commodityCode: ['commodity_code', optional(nullable(string()))],
-  otherTaxAmount: ['other_tax_amount', optional(nullable(number()))],
-});
+export const lineItemSchema: Schema<LineItem> = typedExpandoObject(
+  {
+    alternateTaxId: ['alternate_tax_id', optional(nullable(string()))],
+    debitCredit: ['debit_credit', optional(unknown())],
+    description: ['description', optional(string())],
+    discountAmount: ['discount_amount', optional(nullable(number()))],
+    discountRate: ['discount_rate', optional(nullable(number()))],
+    productCode: ['product_code', optional(string())],
+    quantity: ['quantity', optional(nullable(number()))],
+    taxAmount: ['tax_amount', optional(nullable(number()))],
+    taxRate: ['tax_rate', optional(nullable(number()))],
+    taxTypeApplied: ['tax_type_applied', optional(nullable(string()))],
+    taxTypeId: ['tax_type_id', optional(nullable(string()))],
+    unitCode: ['unit_code', optional(string())],
+    unitCost: ['unit_cost', optional(number())],
+    commodityCode: ['commodity_code', optional(nullable(string()))],
+    otherTaxAmount: ['other_tax_amount', optional(nullable(number()))],
+  },
+  'additionalProperties',
+  optional(unknown())
+);

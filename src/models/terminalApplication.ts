@@ -6,12 +6,13 @@
 
 import {
   boolean,
-  expandoObject,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 
 /** Terminal Application Information on `expand` */
@@ -44,10 +45,10 @@ export interface TerminalApplication {
   modifiedTs?: number | null;
   /** User ID Created the register */
   createdUserId?: string | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const terminalApplicationSchema: Schema<TerminalApplication> = expandoObject(
+export const terminalApplicationSchema: Schema<TerminalApplication> = typedExpandoObject(
   {
     standalone: ['standalone', optional(boolean())],
     emvCapable: ['emv_capable', optional(boolean())],
@@ -63,5 +64,7 @@ export const terminalApplicationSchema: Schema<TerminalApplication> = expandoObj
     createdTs: ['created_ts', optional(nullable(number()))],
     modifiedTs: ['modified_ts', optional(nullable(number()))],
     createdUserId: ['created_user_id', optional(nullable(string()))],
-  }
+  },
+  'additionalProperties',
+  optional(unknown())
 );

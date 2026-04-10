@@ -1,6 +1,8 @@
 
 # Response Location Info
 
+*This model accepts additional fields of type unknown.*
+
 ## Structure
 
 `ResponseLocationInfo`
@@ -9,8 +11,9 @@
 
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
-| `type` | [`Type44Enum \| undefined`](../../doc/models/type-44-enum.md) | Optional | Resource Type<br><br>**Default**: `Type44Enum.LocationInfo` |
+| `type` | [`Type44 \| undefined`](../../doc/models/type-44.md) | Optional | - |
 | `data` | [`Data11 \| undefined`](../../doc/models/data-11.md) | Optional | - |
+| `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
 ## Example (as JSON)
 
@@ -26,9 +29,24 @@
       "city": "city6",
       "state": "state2",
       "postal_code": "postal_code8",
-      "country": "US",
-      "street": "street6"
+      "country": {
+        "key1": "val1",
+        "key2": "val2"
+      },
+      "street": "street6",
+      "exampleAdditionalProperty": {
+        "key1": "val1",
+        "key2": "val2"
+      }
+    },
+    "exampleAdditionalProperty": {
+      "key1": "val1",
+      "key2": "val2"
     }
+  },
+  "exampleAdditionalProperty": {
+    "key1": "val1",
+    "key2": "val2"
   }
 }
 ```

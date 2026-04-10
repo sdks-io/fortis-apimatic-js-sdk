@@ -1,12 +1,12 @@
 # Transactions-EBT Card
 
 ```ts
-const transactionsEBTCardController = new TransactionsEBTCardController(client);
+const transactionsEbtCardController = new TransactionsEbtCardController(client);
 ```
 
 ## Class Name
 
-`TransactionsEBTCardController`
+`TransactionsEbtCardController`
 
 ## Methods
 
@@ -19,9 +19,9 @@ const transactionsEBTCardController = new TransactionsEBTCardController(client);
 Create a new keyed EBT voucher clear refund transaction
 
 ```ts
-async eBTVoucherClearRefund(
+async ebtVoucherClearRefund(
   body: V1TransactionsEbtVoucherClearRefundKeyedRequest,
-  expand?: Expand60Enum[],
+  expand?: Expand60[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseTransaction>>
 ```
@@ -31,7 +31,7 @@ async eBTVoucherClearRefund(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `body` | [`V1TransactionsEbtVoucherClearRefundKeyedRequest`](../../doc/models/v1-transactions-ebt-voucher-clear-refund-keyed-request.md) | Body, Required | - |
-| `expand` | [`Expand60Enum[] \| undefined`](../../doc/models/expand-60-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand60[] \| undefined`](../../doc/models/expand-60.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -52,13 +52,11 @@ const body: V1TransactionsEbtVoucherClearRefundKeyedRequest = {
   customData: { 'data1': 'custom1', 'data2': 'custom2' },
   customerId: 'customerid',
   description: 'some description',
-  iiasInd: IiasIndEnum.Enum1,
   imageFront: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   imageBack: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   installment: true,
   installmentNumber: 1,
   installmentCount: 1,
-  recurringFlag: RecurringFlagEnum.Yes,
   installmentCounter: 1,
   installmentTotal: 1,
   subscription: false,
@@ -93,7 +91,6 @@ const body: V1TransactionsEbtVoucherClearRefundKeyedRequest = {
   autoDeclineCvvOverride: false,
   autoDeclineStreetOverride: false,
   autoDeclineZipOverride: false,
-  ebtType: EbtTypeEnum.FoodStamp,
   secureAuthData: 'vVwL7UNHCf8W8M2LAfvRChNHN7c%3D',
   secureProtocolVersion: 2,
   secureCryptogram: 'ZVVEVDJITHpTNE9yNlNHMUh0R0E=',
@@ -103,21 +100,19 @@ const body: V1TransactionsEbtVoucherClearRefundKeyedRequest = {
   threeDsServerTransId: 'd65e93c3-35ab-41ba-b307-767bfc19eae',
   clerkId: '1234',
   voucherNumber: '1234',
-  initiationType: InitiationTypeEnum.M103,
   billPayment: true,
   delayCharge: true,
   deferredAuth: true,
   ebtFoodEligibleAmount: 0,
   ebtCashEligibleAmount: 0,
   accountHolderName: 'smith',
-  entryModeId: EntryModeIdEnum.K,
   trackData: 'T051904524T 741025349520O 8520748520963',
   pin: '1234',
   ksn: '1234',
 };
 
 try {
-  const response = await transactionsEBTCardController.eBTVoucherClearRefund(body);
+  const response = await transactionsEbtCardController.ebtVoucherClearRefund(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -136,7 +131,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -1196,7 +1191,7 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
@@ -1205,9 +1200,9 @@ try {
 Create a new keyed EBT voucher clear sale transaction
 
 ```ts
-async eBTVoucherClearSale(
+async ebtVoucherClearSale(
   body: V1TransactionsEbtVoucherClearSaleKeyedRequest,
-  expand?: Expand60Enum[],
+  expand?: Expand60[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseTransaction>>
 ```
@@ -1217,7 +1212,7 @@ async eBTVoucherClearSale(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `body` | [`V1TransactionsEbtVoucherClearSaleKeyedRequest`](../../doc/models/v1-transactions-ebt-voucher-clear-sale-keyed-request.md) | Body, Required | - |
-| `expand` | [`Expand60Enum[] \| undefined`](../../doc/models/expand-60-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand60[] \| undefined`](../../doc/models/expand-60.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -1238,13 +1233,11 @@ const body: V1TransactionsEbtVoucherClearSaleKeyedRequest = {
   customData: { 'data1': 'custom1', 'data2': 'custom2' },
   customerId: 'customerid',
   description: 'some description',
-  iiasInd: IiasIndEnum.Enum1,
   imageFront: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   imageBack: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   installment: true,
   installmentNumber: 1,
   installmentCount: 1,
-  recurringFlag: RecurringFlagEnum.Yes,
   installmentCounter: 1,
   installmentTotal: 1,
   subscription: false,
@@ -1279,7 +1272,6 @@ const body: V1TransactionsEbtVoucherClearSaleKeyedRequest = {
   autoDeclineCvvOverride: false,
   autoDeclineStreetOverride: false,
   autoDeclineZipOverride: false,
-  ebtType: EbtTypeEnum.FoodStamp,
   secureAuthData: 'vVwL7UNHCf8W8M2LAfvRChNHN7c%3D',
   secureProtocolVersion: 2,
   secureCryptogram: 'ZVVEVDJITHpTNE9yNlNHMUh0R0E=',
@@ -1289,21 +1281,19 @@ const body: V1TransactionsEbtVoucherClearSaleKeyedRequest = {
   threeDsServerTransId: 'd65e93c3-35ab-41ba-b307-767bfc19eae',
   clerkId: '1234',
   voucherNumber: '1234',
-  initiationType: InitiationTypeEnum.M103,
   billPayment: true,
   delayCharge: true,
   deferredAuth: true,
   ebtFoodEligibleAmount: 0,
   ebtCashEligibleAmount: 0,
   accountHolderName: 'smith',
-  entryModeId: EntryModeIdEnum.K,
   trackData: 'T051904524T 741025349520O 8520748520963',
   pin: '1234',
   ksn: '1234',
 };
 
 try {
-  const response = await transactionsEBTCardController.eBTVoucherClearSale(body);
+  const response = await transactionsEbtCardController.ebtVoucherClearSale(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -1322,7 +1312,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -2382,6 +2372,6 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 

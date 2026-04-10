@@ -11,7 +11,7 @@ import {
 } from '../models/responsePaymentCardReaderToken.js';
 import { string } from '../schema.js';
 import { BaseController } from './baseController.js';
-import { Response401tokenError } from '../errors/response401tokenError.js';
+import { Response401TokenError } from '../errors/response401TokenError.js';
 
 export class PaymentCardReaderTokenController extends BaseController {
   /**
@@ -29,7 +29,7 @@ export class PaymentCardReaderTokenController extends BaseController {
       productTransactionId: [productTransactionId, string()],
     });
     req.query('product_transaction_id', mapped.productTransactionId);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responsePaymentCardReaderTokenSchema, requestOptions);
   }

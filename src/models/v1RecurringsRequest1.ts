@@ -7,22 +7,14 @@
 import {
   array,
   boolean,
-  expandoObject,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
-import {
-  IntervalTypeEnum,
-  intervalTypeEnumSchema,
-} from './intervalTypeEnum.js';
-import {
-  PaymentMethod1Enum,
-  paymentMethod1EnumSchema,
-} from './paymentMethod1Enum.js';
-import { StatusEnum, statusEnumSchema } from './statusEnum.js';
 
 export interface V1RecurringsRequest1 {
   /** Next Run Date */
@@ -41,14 +33,12 @@ export interface V1RecurringsRequest1 {
   installmentTotalCount?: number | null;
   /** Interval */
   interval?: number | null;
-  /** Interval Type */
-  intervalType?: IntervalTypeEnum | null;
+  intervalType?: unknown;
   /** Location ID */
   locationId?: string | null;
   /** Notification Days */
   notificationDays?: number | null;
-  /** Payment Method */
-  paymentMethod?: PaymentMethod1Enum | null;
+  paymentMethod?: unknown;
   /** Product Transaction ID */
   productTransactionId?: string | null;
   /** Recurring ID */
@@ -57,8 +47,7 @@ export interface V1RecurringsRequest1 {
   recurringApiId?: string | null;
   /** Start date */
   startDate?: string | null;
-  /** Status */
-  status?: StatusEnum | null;
+  status?: unknown;
   /** Transaction amount */
   transactionAmount?: number | null;
   /** Terms Agree */
@@ -79,10 +68,10 @@ export interface V1RecurringsRequest1 {
   secondaryAmount?: number | null;
   /** Contact ID */
   contactId?: string | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const v1RecurringsRequest1Schema: Schema<V1RecurringsRequest1> = expandoObject(
+export const v1RecurringsRequest1Schema: Schema<V1RecurringsRequest1> = typedExpandoObject(
   {
     nextRunDate: ['next_run_date', optional(nullable(string()))],
     accountVaultId: ['account_vault_id', optional(nullable(string()))],
@@ -95,13 +84,10 @@ export const v1RecurringsRequest1Schema: Schema<V1RecurringsRequest1> = expandoO
       optional(nullable(number())),
     ],
     interval: ['interval', optional(nullable(number()))],
-    intervalType: ['interval_type', optional(nullable(intervalTypeEnumSchema))],
+    intervalType: ['interval_type', optional(unknown())],
     locationId: ['location_id', optional(nullable(string()))],
     notificationDays: ['notification_days', optional(nullable(number()))],
-    paymentMethod: [
-      'payment_method',
-      optional(nullable(paymentMethod1EnumSchema)),
-    ],
+    paymentMethod: ['payment_method', optional(unknown())],
     productTransactionId: [
       'product_transaction_id',
       optional(nullable(string())),
@@ -109,7 +95,7 @@ export const v1RecurringsRequest1Schema: Schema<V1RecurringsRequest1> = expandoO
     recurringId: ['recurring_id', optional(nullable(string()))],
     recurringApiId: ['recurring_api_id', optional(nullable(string()))],
     startDate: ['start_date', optional(nullable(string()))],
-    status: ['status', optional(nullable(statusEnumSchema))],
+    status: ['status', optional(unknown())],
     transactionAmount: ['transaction_amount', optional(nullable(number()))],
     termsAgree: ['terms_agree', optional(boolean())],
     termsAgreeIp: ['terms_agree_ip', optional(nullable(string()))],
@@ -120,5 +106,7 @@ export const v1RecurringsRequest1Schema: Schema<V1RecurringsRequest1> = expandoO
     tags: ['tags', optional(nullable(array(string())))],
     secondaryAmount: ['secondary_amount', optional(nullable(number()))],
     contactId: ['contact_id', optional(nullable(string()))],
-  }
+  },
+  'additionalProperties',
+  optional(unknown())
 );

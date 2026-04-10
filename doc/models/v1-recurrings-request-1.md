@@ -1,6 +1,8 @@
 
 # V1 Recurrings Request 1
 
+*This model accepts additional fields of type unknown.*
+
 ## Structure
 
 `V1RecurringsRequest1`
@@ -17,15 +19,15 @@
 | `endDate` | `string \| null \| undefined` | Optional | End date<br><br>**Constraints**: *Maximum Length*: `10`, *Pattern*: `^[\d]{4}-[\d]{2}-[\d]{2}$` |
 | `installmentTotalCount` | `number \| null \| undefined` | Optional | Installment Total Count<br><br>**Constraints**: `>= 1`, `<= 999` |
 | `interval` | `number \| null \| undefined` | Optional | Interval<br><br>**Constraints**: `>= 0`, `<= 365` |
-| `intervalType` | [`IntervalTypeEnum \| null \| undefined`](../../doc/models/interval-type-enum.md) | Optional | Interval Type |
+| `intervalType` | `unknown \| undefined` | Optional | - |
 | `locationId` | `string \| null \| undefined` | Optional | Location ID<br><br>**Constraints**: *Pattern*: `^(([0-9a-fA-F\-]{24,36})\|(([0-9a-fA-F]{8})-(([0-9a-fA-F]{4}\-){3})([0-9a-fA-F]{12})))$` |
 | `notificationDays` | `number \| null \| undefined` | Optional | Notification Days<br><br>**Constraints**: `>= 0`, `<= 365` |
-| `paymentMethod` | [`PaymentMethod1Enum \| null \| undefined`](../../doc/models/payment-method-1-enum.md) | Optional | Payment Method |
+| `paymentMethod` | `unknown \| undefined` | Optional | - |
 | `productTransactionId` | `string \| null \| undefined` | Optional | Product Transaction ID<br><br>**Constraints**: *Pattern*: `^(([0-9a-fA-F\-]{24,36})\|(([0-9a-fA-F]{8})-(([0-9a-fA-F]{4}\-){3})([0-9a-fA-F]{12})))$` |
 | `recurringId` | `string \| null \| undefined` | Optional | Recurring ID<br><br>**Constraints**: *Pattern*: `^(([0-9a-fA-F\-]{24,36})\|(([0-9a-fA-F]{8})-(([0-9a-fA-F]{4}\-){3})([0-9a-fA-F]{12})))$` |
 | `recurringApiId` | `string \| null \| undefined` | Optional | Recurring Api ID<br><br>**Constraints**: *Maximum Length*: `64` |
 | `startDate` | `string \| null \| undefined` | Optional | Start date<br><br>**Constraints**: *Maximum Length*: `10`, *Pattern*: `^[\d]{4}-[\d]{2}-[\d]{2}$` |
-| `status` | [`StatusEnum \| null \| undefined`](../../doc/models/status-enum.md) | Optional | Status |
+| `status` | `unknown \| undefined` | Optional | - |
 | `transactionAmount` | `number \| null \| undefined` | Optional | Transaction amount |
 | `termsAgree` | `boolean \| undefined` | Optional | Terms Agree |
 | `termsAgreeIp` | `string \| null \| undefined` | Optional | Terms Agree Ip |
@@ -36,6 +38,7 @@
 | `tags` | `string[] \| null \| undefined` | Optional | Tags |
 | `secondaryAmount` | `number \| null \| undefined` | Optional | Retained Amount |
 | `contactId` | `string \| null \| undefined` | Optional | Contact ID<br><br>**Constraints**: *Pattern*: `^(([0-9a-fA-F\-]{24,36})\|(([0-9a-fA-F]{8})-(([0-9a-fA-F]{4}\-){3})([0-9a-fA-F]{12})))$` |
+| `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
 ## Example (as JSON)
 
@@ -49,15 +52,12 @@
   "end_date": "2021-12-01",
   "installment_total_count": 20,
   "interval": 1,
-  "interval_type": "d",
   "location_id": "11e95f8ec39de8fbdb0a4f1a",
   "notification_days": 2,
-  "payment_method": "cc",
   "product_transaction_id": "11e95f8ec39de8fbdb0a4f1a",
   "recurring_id": "11e95f8ec39de8fbdb0a4f1a",
   "recurring_api_id": "recurring1234abcd",
   "start_date": "2021-12-01",
-  "status": "active",
   "transaction_amount": 300,
   "terms_agree": true,
   "terms_agree_ip": "192.168.0.10",
@@ -65,7 +65,11 @@
   "recurring_c2": "recurring custom data 2",
   "recurring_c3": "recurring custom data 3",
   "send_to_proc_as_recur": true,
-  "contact_id": "11e95f8ec39de8fbdb0a4f1a"
+  "contact_id": "11e95f8ec39de8fbdb0a4f1a",
+  "exampleAdditionalProperty": {
+    "key1": "val1",
+    "key2": "val2"
+  }
 }
 ```
 

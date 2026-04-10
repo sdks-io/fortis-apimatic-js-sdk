@@ -7,157 +7,93 @@
 import {
   array,
   boolean,
-  expandoObject,
   lazy,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
-import { AchSecCodeEnum, achSecCodeEnumSchema } from './achSecCodeEnum.js';
-import { ActionEnum, actionEnumSchema } from './actionEnum.js';
-import {
-  V1ElementsTransactionIntentionRequestAllowPartialAuthorizationOverride,
-  v1ElementsTransactionIntentionRequestAllowPartialAuthorizationOverrideSchema,
-} from './containers/v1ElementsTransactionIntentionRequestAllowPartialAuthorizationOverride.js';
-import {
-  V1ElementsTransactionIntentionRequestAutoDeclineCvvOverride,
-  v1ElementsTransactionIntentionRequestAutoDeclineCvvOverrideSchema,
-} from './containers/v1ElementsTransactionIntentionRequestAutoDeclineCvvOverride.js';
-import {
-  V1ElementsTransactionIntentionRequestAutoDeclineStreetOverride,
-  v1ElementsTransactionIntentionRequestAutoDeclineStreetOverrideSchema,
-} from './containers/v1ElementsTransactionIntentionRequestAutoDeclineStreetOverride.js';
-import {
-  V1ElementsTransactionIntentionRequestAutoDeclineZipOverride,
-  v1ElementsTransactionIntentionRequestAutoDeclineZipOverrideSchema,
-} from './containers/v1ElementsTransactionIntentionRequestAutoDeclineZipOverride.js';
-import {
-  V1ElementsTransactionIntentionRequestBankFundedOnlyOverride,
-  v1ElementsTransactionIntentionRequestBankFundedOnlyOverrideSchema,
-} from './containers/v1ElementsTransactionIntentionRequestBankFundedOnlyOverride.js';
-import {
-  V1ElementsTransactionIntentionRequestSaveAccount,
-  v1ElementsTransactionIntentionRequestSaveAccountSchema,
-} from './containers/v1ElementsTransactionIntentionRequestSaveAccount.js';
-import {
-  V1ElementsTransactionIntentionRequestSaveAccountTitle,
-  v1ElementsTransactionIntentionRequestSaveAccountTitleSchema,
-} from './containers/v1ElementsTransactionIntentionRequestSaveAccountTitle.js';
-import {
-  V1ElementsTransactionIntentionRequestSecondaryAmount,
-  v1ElementsTransactionIntentionRequestSecondaryAmountSchema,
-} from './containers/v1ElementsTransactionIntentionRequestSecondaryAmount.js';
-import {
-  V1ElementsTransactionIntentionRequestTaxAmount,
-  v1ElementsTransactionIntentionRequestTaxAmountSchema,
-} from './containers/v1ElementsTransactionIntentionRequestTaxAmount.js';
-import {
-  V1ElementsTransactionIntentionRequestTitle,
-  v1ElementsTransactionIntentionRequestTitleSchema,
-} from './containers/v1ElementsTransactionIntentionRequestTitle.js';
 import { Method50, method50Schema } from './method50.js';
 
 export interface V1ElementsTransactionIntentionRequest {
-  /** The transaction action to be performed with the transaction intention. `sale`, `auth-only`, `avs-only`, `tokenization`. */
-  action?: ActionEnum | null;
+  action?: unknown;
   digitalWalletsOnly?: boolean;
   /** By default the system will try to offer all the availables payment methods from your account. However, if you need to display only cc or ach only use the corresponding product transaction id. */
   methods?: Method50[];
   /** The total transaction amount to be charged with the transaction intention. Allowed on the actions: `sale`, `auth-only`, `refund` */
   amount?: number;
   /** Amount of Sales Tax. If supplied, this amount should be already included in the transaction amount. Allowed on the actions: `sale`, `auth-only`, `refund` */
-  taxAmount?: V1ElementsTransactionIntentionRequestTaxAmount;
+  taxAmount?: number;
   /** secondary_amount is used as a mechanism for partners to collect platform or SaAs fees at a transaction level. This field is intended for use with ISV integrations not standalone merchant integrations. Allowed on the actions: `sale`, `auth-only`. */
-  secondaryAmount?: V1ElementsTransactionIntentionRequestSecondaryAmount;
+  secondaryAmount?: number;
   /** Location ID */
   locationId?: string | null;
   /** Contact ID */
   contactId?: string | null;
   /** Specifies to tokenize card/bank information within the transaction. Allowed on the actions: `sale`, `auth-only`, `avs-only`, `refund`. Do not include with `tokeniation` action. */
-  saveAccount?: V1ElementsTransactionIntentionRequestSaveAccount;
+  saveAccount?: boolean;
   /** Specifies to tokenize card/bank information within the transaction. Allowed on the actions: `sale`, `auth-only`, `avs-only`, `refund`. Do not include with `tokeniation` action. */
-  saveAccountTitle?: V1ElementsTransactionIntentionRequestSaveAccountTitle;
+  saveAccountTitle?: string;
   /** A title for the token. */
-  title?: V1ElementsTransactionIntentionRequestTitle;
-  /** SEC code for the transaction if it's an ACH transaction. */
-  achSecCode?: AchSecCodeEnum | null;
+  title?: string;
+  achSecCode?: unknown;
   /** Bank Funded Only Override. Force the use of a bank funded debit card on debit repayment type transactions. */
-  bankFundedOnlyOverride?: V1ElementsTransactionIntentionRequestBankFundedOnlyOverride;
+  bankFundedOnlyOverride?: boolean;
   /** Allow partial Authorization Override. Must have Fortis approval for production access. */
-  allowPartialAuthorizationOverride?: V1ElementsTransactionIntentionRequestAllowPartialAuthorizationOverride;
+  allowPartialAuthorizationOverride?: boolean;
   /** Auto Decline Cvv Override */
-  autoDeclineCvvOverride?: V1ElementsTransactionIntentionRequestAutoDeclineCvvOverride;
+  autoDeclineCvvOverride?: boolean;
   /** Auto Decline Street Override */
-  autoDeclineStreetOverride?: V1ElementsTransactionIntentionRequestAutoDeclineStreetOverride;
+  autoDeclineStreetOverride?: boolean;
   /** Auto Decline Zip Override */
-  autoDeclineZipOverride?: V1ElementsTransactionIntentionRequestAutoDeclineZipOverride;
+  autoDeclineZipOverride?: boolean;
   /** A custom text message that displays after the payment is processed. */
   message?: string | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
 export const v1ElementsTransactionIntentionRequestSchema: Schema<V1ElementsTransactionIntentionRequest> = lazy(
   () =>
-    expandoObject({
-      action: ['action', optional(nullable(actionEnumSchema))],
-      digitalWalletsOnly: ['digitalWalletsOnly', optional(boolean())],
-      methods: ['methods', optional(array(method50Schema))],
-      amount: ['amount', optional(number())],
-      taxAmount: [
-        'tax_amount',
-        optional(v1ElementsTransactionIntentionRequestTaxAmountSchema),
-      ],
-      secondaryAmount: [
-        'secondary_amount',
-        optional(v1ElementsTransactionIntentionRequestSecondaryAmountSchema),
-      ],
-      locationId: ['location_id', optional(nullable(string()))],
-      contactId: ['contact_id', optional(nullable(string()))],
-      saveAccount: [
-        'save_account',
-        optional(v1ElementsTransactionIntentionRequestSaveAccountSchema),
-      ],
-      saveAccountTitle: [
-        'save_account_title',
-        optional(v1ElementsTransactionIntentionRequestSaveAccountTitleSchema),
-      ],
-      title: [
-        'title',
-        optional(v1ElementsTransactionIntentionRequestTitleSchema),
-      ],
-      achSecCode: ['ach_sec_code', optional(nullable(achSecCodeEnumSchema))],
-      bankFundedOnlyOverride: [
-        'bank_funded_only_override',
-        optional(
-          v1ElementsTransactionIntentionRequestBankFundedOnlyOverrideSchema
-        ),
-      ],
-      allowPartialAuthorizationOverride: [
-        'allow_partial_authorization_override',
-        optional(
-          v1ElementsTransactionIntentionRequestAllowPartialAuthorizationOverrideSchema
-        ),
-      ],
-      autoDeclineCvvOverride: [
-        'auto_decline_cvv_override',
-        optional(
-          v1ElementsTransactionIntentionRequestAutoDeclineCvvOverrideSchema
-        ),
-      ],
-      autoDeclineStreetOverride: [
-        'auto_decline_street_override',
-        optional(
-          v1ElementsTransactionIntentionRequestAutoDeclineStreetOverrideSchema
-        ),
-      ],
-      autoDeclineZipOverride: [
-        'auto_decline_zip_override',
-        optional(
-          v1ElementsTransactionIntentionRequestAutoDeclineZipOverrideSchema
-        ),
-      ],
-      message: ['message', optional(nullable(string()))],
-    })
+    typedExpandoObject(
+      {
+        action: ['action', optional(unknown())],
+        digitalWalletsOnly: ['digitalWalletsOnly', optional(boolean())],
+        methods: ['methods', optional(array(method50Schema))],
+        amount: ['amount', optional(number())],
+        taxAmount: ['tax_amount', optional(number())],
+        secondaryAmount: ['secondary_amount', optional(number())],
+        locationId: ['location_id', optional(nullable(string()))],
+        contactId: ['contact_id', optional(nullable(string()))],
+        saveAccount: ['save_account', optional(boolean())],
+        saveAccountTitle: ['save_account_title', optional(string())],
+        title: ['title', optional(string())],
+        achSecCode: ['ach_sec_code', optional(unknown())],
+        bankFundedOnlyOverride: [
+          'bank_funded_only_override',
+          optional(boolean()),
+        ],
+        allowPartialAuthorizationOverride: [
+          'allow_partial_authorization_override',
+          optional(boolean()),
+        ],
+        autoDeclineCvvOverride: [
+          'auto_decline_cvv_override',
+          optional(boolean()),
+        ],
+        autoDeclineStreetOverride: [
+          'auto_decline_street_override',
+          optional(boolean()),
+        ],
+        autoDeclineZipOverride: [
+          'auto_decline_zip_override',
+          optional(boolean()),
+        ],
+        message: ['message', optional(nullable(string()))],
+      },
+      'additionalProperties',
+      optional(unknown())
+    )
 );

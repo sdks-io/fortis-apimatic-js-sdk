@@ -10,19 +10,19 @@ const declinedRecurringTransactionsController = new DeclinedRecurringTransaction
 
 ## Methods
 
-* [Get One Declined Recurring Transaction](../../doc/controllers/declined-recurring-transactions.md#get-one-declined-recurring-transaction)
-* [List All Declined Recurring Transactions](../../doc/controllers/declined-recurring-transactions.md#list-all-declined-recurring-transactions)
-* [Create a Payment](../../doc/controllers/declined-recurring-transactions.md#create-a-payment)
-* [Rerun the Transaction](../../doc/controllers/declined-recurring-transactions.md#rerun-the-transaction)
-* [Resend the Transaction](../../doc/controllers/declined-recurring-transactions.md#resend-the-transaction)
+* [Getone Declined Recurring Transaction](../../doc/controllers/declined-recurring-transactions.md#getone-declined-recurring-transaction)
+* [Listall Declined Recurring Transactions](../../doc/controllers/declined-recurring-transactions.md#listall-declined-recurring-transactions)
+* [Createapayment](../../doc/controllers/declined-recurring-transactions.md#createapayment)
+* [Rerunthetransaction](../../doc/controllers/declined-recurring-transactions.md#rerunthetransaction)
+* [Resendthetransaction](../../doc/controllers/declined-recurring-transactions.md#resendthetransaction)
 
 
-# Get One Declined Recurring Transaction
+# Getone Declined Recurring Transaction
 
 ```ts
-async getOneDeclinedRecurringTransaction(
+async getoneDeclinedRecurringTransaction(
   declinedRecurringTransactionId: string,
-  expand?: Expand5Enum[],
+  expand?: Expand5[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseDeclinedRecurringTransaction>>
 ```
@@ -32,7 +32,7 @@ async getOneDeclinedRecurringTransaction(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `declinedRecurringTransactionId` | `string` | Template, Required | Id<br><br>**Constraints**: *Pattern*: `^(([0-9a-fA-F\-]{24,36})\|(([0-9a-fA-F]{8})-(([0-9a-fA-F]{4}\-){3})([0-9a-fA-F]{12})))$` |
-| `expand` | [`Expand5Enum[] \| undefined`](../../doc/models/expand-5-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand5[] \| undefined`](../../doc/models/expand-5.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -45,7 +45,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 const declinedRecurringTransactionId = '11e95f8ec39de8fbdb0a4f1a';
 
 try {
-  const response = await declinedRecurringTransactionsController.getOneDeclinedRecurringTransaction(declinedRecurringTransactionId);
+  const response = await declinedRecurringTransactionsController.getoneDeclinedRecurringTransaction(declinedRecurringTransactionId);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -64,7 +64,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     }
   }
@@ -92,20 +92,20 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 
 
-# List All Declined Recurring Transactions
+# Listall Declined Recurring Transactions
 
 ```ts
-async listAllDeclinedRecurringTransactions(
-  page?: Page,
+async listallDeclinedRecurringTransactions(
+  page?: Page1,
   order?: Order21[],
   filterBy?: FilterBy[],
-  expand?: Expand5Enum[],
-  format?: Format1Enum,
+  expand?: Expand5[],
+  format?: Format1,
   typeahead?: string,
-  fields?: Field30Enum[],
+  fields?: Field30[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseDeclinedRecurringTransactionsCollection>>
 ```
@@ -114,13 +114,13 @@ async listAllDeclinedRecurringTransactions(
 
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
-| `page` | [`Page \| undefined`](../../doc/models/page.md) | Query, Optional | Use this field to specify paginate your results, by using page size and number. You can use one of the following methods:<br><br>> /endpoint?page={ "number": 1, "size": 50 }<br>> <br>> /endpoint?page[number]=1&page[size]=50 |
+| `page` | [`Page1 \| undefined`](../../doc/models/page-1.md) | Query, Optional | Use this field to specify paginate your results, by using page size and number. You can use one of the following methods:<br><br>> /endpoint?page={ "number": 1, "size": 50 }<br>> <br>> /endpoint?page[number]=1&page[size]=50 |
 | `order` | [`Order21[] \| undefined`](../../doc/models/order-21.md) | Query, Optional | Criteria used in query string parameters to order results.  Most fields from the endpoint results can be used as a `key`.  Unsupported fields or operators will return a `412`.  Must be encoded, or use syntax that does not require encoding.<br><br>> /endpoint?order[0][key]=created_ts&order[0][operator]=asc<br>> <br>> /endpoint?order=[{ "key": "created_ts", "operator": "asc"}]<br>> <br>> /endpoint?order=[{ "key": "balance", "operator": "desc"},{ "key": "created_ts", "operator": "asc"}]<br><br>**Constraints**: *Minimum Items*: `1` |
 | `filterBy` | [`FilterBy[] \| undefined`](../../doc/models/filter-by.md) | Query, Optional | Filter criteria that can be used in query string parameters.  Most fields from the endpoint results can be used as a `key`.  Unsupported fields or operators will return a `412`. Must be encoded, or use syntax that does not require encoding.<br><br>> ?filter_by[0][key]=first_name&filter_by[0][operator]==&filter_by[0][value]=Steve<br>> <br>> /endpoint?filter_by=[{ "key": "first_name", "operator": "=", "value": "Fred" }]<br>> <br>> /endpoint?filter_by=[{ "key": "account_type", "operator": "=", "value": "VISA" }]<br>> <br>> /endpoint?filter_by=[{ "key": "created_ts", "operator": ">=", "value": "946702799" }, { "key": "created_ts", "operator": "<=", value: "1695061891" }]<br>> <br>> /endpoint?filter_by=[{ "key": "last_name", "operator": "IN", "value": "Williams,Brown,Allman" }]<br><br>**Constraints**: *Minimum Items*: `1` |
-| `expand` | [`Expand5Enum[] \| undefined`](../../doc/models/expand-5-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
-| `format` | [`Format1Enum \| undefined`](../../doc/models/format-1-enum.md) | Query, Optional | Reporting format, valid values: csv, tsv |
+| `expand` | [`Expand5[] \| undefined`](../../doc/models/expand-5.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
+| `format` | [`Format1 \| undefined`](../../doc/models/format-1.md) | Query, Optional | Reporting format, valid values: csv, tsv |
 | `typeahead` | `string \| undefined` | Query, Optional | You can use any `field_name` from this endpoint results to order the list using the value provided as filter for the same `field_name`. It will be ordered using the following rules: 1) Exact match, 2) Starts with, 3) Contains.<br><br>> /endpoint?filter={ "field_name": "Value" }&_typeahead=field_name |
-| `fields` | [`Field30Enum[] \| undefined`](../../doc/models/field-30-enum.md) | Query, Optional | You can use any `field_name` from this endpoint results to filter the list of fields returned on the response. |
+| `fields` | [`Field30[] \| undefined`](../../doc/models/field-30.md) | Query, Optional | You can use any `field_name` from this endpoint results to filter the list of fields returned on the response. |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -130,7 +130,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 ## Example Usage
 
 ```ts
-const page: Page = {
+const page: Page1 = {
   number: 1,
   size: 50,
 };
@@ -138,20 +138,20 @@ const page: Page = {
 const order: Order21[] = [
   {
     key: 'first_name',
-    operator: OperatorEnum.Asc,
+    operator: Operator.Asc,
   }
 ];
 
 const filterBy: FilterBy[] = [
   {
     key: 'first_name',
-    operator: Operator1Enum.Enum1,
+    operator: Operator1.Enum1,
     value: 'Fred',
   }
 ];
 
 try {
-  const response = await declinedRecurringTransactionsController.listAllDeclinedRecurringTransactions(
+  const response = await declinedRecurringTransactionsController.listallDeclinedRecurringTransactions(
     page,
     order,
     filterBy
@@ -174,7 +174,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     }
   }
@@ -227,13 +227,13 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 
 
-# Create a Payment
+# Createapayment
 
 ```ts
-async createAPayment(
+async createapayment(
   body: V1DeclinedRecurringTransactionPaymentsRequest,
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseDeclinedRecurringTransactionPayment>>
@@ -266,7 +266,7 @@ const body: V1DeclinedRecurringTransactionPaymentsRequest = {
 };
 
 try {
-  const response = await declinedRecurringTransactionsController.createAPayment(body);
+  const response = await declinedRecurringTransactionsController.createapayment(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -285,7 +285,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -331,16 +331,16 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# Rerun the Transaction
+# Rerunthetransaction
 
 ```ts
-async rerunTheTransaction(
+async rerunthetransaction(
   declinedRecurringTransactionId: string,
-  expand?: Expand5Enum[],
+  expand?: Expand5[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseDeclinedRecurringTransaction>>
 ```
@@ -350,7 +350,7 @@ async rerunTheTransaction(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `declinedRecurringTransactionId` | `string` | Template, Required | Id<br><br>**Constraints**: *Pattern*: `^(([0-9a-fA-F\-]{24,36})\|(([0-9a-fA-F]{8})-(([0-9a-fA-F]{4}\-){3})([0-9a-fA-F]{12})))$` |
-| `expand` | [`Expand5Enum[] \| undefined`](../../doc/models/expand-5-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand5[] \| undefined`](../../doc/models/expand-5.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -363,7 +363,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 const declinedRecurringTransactionId = '11e95f8ec39de8fbdb0a4f1a';
 
 try {
-  const response = await declinedRecurringTransactionsController.rerunTheTransaction(declinedRecurringTransactionId);
+  const response = await declinedRecurringTransactionsController.rerunthetransaction(declinedRecurringTransactionId);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -382,7 +382,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     }
   }
@@ -410,13 +410,13 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 
 
-# Resend the Transaction
+# Resendthetransaction
 
 ```ts
-async resendTheTransaction(
+async resendthetransaction(
   declinedRecurringTransactionId: string,
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseDeclinedRecurringTransactionResend>>
@@ -439,7 +439,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 const declinedRecurringTransactionId = '11e95f8ec39de8fbdb0a4f1a';
 
 try {
-  const response = await declinedRecurringTransactionsController.resendTheTransaction(declinedRecurringTransactionId);
+  const response = await declinedRecurringTransactionsController.resendthetransaction(declinedRecurringTransactionId);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -458,7 +458,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     }
   }
@@ -482,5 +482,5 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 

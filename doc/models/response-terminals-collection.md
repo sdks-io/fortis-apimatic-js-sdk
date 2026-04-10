@@ -1,6 +1,8 @@
 
 # Response Terminals Collection
 
+*This model accepts additional fields of type unknown.*
+
 ## Structure
 
 `ResponseTerminalsCollection`
@@ -9,11 +11,12 @@
 
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
-| `type` | [`Type83Enum \| undefined`](../../doc/models/type-83-enum.md) | Optional | Resource Type<br><br>**Default**: `Type83Enum.TerminalsCollection` |
+| `type` | [`Type83 \| undefined`](../../doc/models/type-83.md) | Optional | - |
 | `list` | [`List14[] \| undefined`](../../doc/models/list-14.md) | Optional | Resource Members |
-| `links` | [`Links \| undefined`](../../doc/models/links.md) | Optional | Pagination page links |
-| `pagination` | [`Pagination \| undefined`](../../doc/models/pagination.md) | Optional | Pagination info |
-| `sort` | [`Sort \| undefined`](../../doc/models/sort.md) | Optional | Sort information used on the results |
+| `links` | [`Links1 \| undefined`](../../doc/models/links-1.md) | Optional | - |
+| `pagination` | [`Pagination1 \| undefined`](../../doc/models/pagination-1.md) | Optional | - |
+| `sort` | [`Sort1 \| undefined`](../../doc/models/sort-1.md) | Optional | - |
+| `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
 ## Example (as JSON)
 
@@ -26,21 +29,33 @@
       "default_product_transaction_id": "default_product_transaction_id8",
       "terminal_application_id": "terminal_application_id2",
       "terminal_cvm_id": "terminal_cvm_id8",
-      "terminal_manufacturer_code": "4"
+      "terminal_manufacturer_code": "4",
+      "exampleAdditionalProperty": {
+        "key1": "val1",
+        "key2": "val2"
+      }
     },
     {
       "location_id": "location_id6",
       "default_product_transaction_id": "default_product_transaction_id8",
       "terminal_application_id": "terminal_application_id2",
       "terminal_cvm_id": "terminal_cvm_id8",
-      "terminal_manufacturer_code": "4"
+      "terminal_manufacturer_code": "4",
+      "exampleAdditionalProperty": {
+        "key1": "val1",
+        "key2": "val2"
+      }
     },
     {
       "location_id": "location_id6",
       "default_product_transaction_id": "default_product_transaction_id8",
       "terminal_application_id": "terminal_application_id2",
       "terminal_cvm_id": "terminal_cvm_id8",
-      "terminal_manufacturer_code": "4"
+      "terminal_manufacturer_code": "4",
+      "exampleAdditionalProperty": {
+        "key1": "val1",
+        "key2": "val2"
+      }
     }
   ],
   "links": {
@@ -48,31 +63,59 @@
     "first": "first0",
     "previous": "previous2",
     "next": "next2",
-    "last": "last4"
+    "last": "last4",
+    "exampleAdditionalProperty": {
+      "key1": "val1",
+      "key2": "val2"
+    }
   },
   "pagination": {
     "type": "Pagination",
     "total_count": 100,
     "page_count": 212,
     "page_number": 28,
-    "page_size": 6
+    "page_size": 6,
+    "exampleAdditionalProperty": {
+      "key1": "val1",
+      "key2": "val2"
+    }
   },
   "sort": {
     "type": "Sorting",
     "fields": [
       {
         "field": "field2",
-        "order": "asc"
+        "order": "asc",
+        "exampleAdditionalProperty": {
+          "key1": "val1",
+          "key2": "val2"
+        }
       },
       {
         "field": "field2",
-        "order": "asc"
+        "order": "asc",
+        "exampleAdditionalProperty": {
+          "key1": "val1",
+          "key2": "val2"
+        }
       },
       {
         "field": "field2",
-        "order": "asc"
+        "order": "asc",
+        "exampleAdditionalProperty": {
+          "key1": "val1",
+          "key2": "val2"
+        }
       }
-    ]
+    ],
+    "exampleAdditionalProperty": {
+      "key1": "val1",
+      "key2": "val2"
+    }
+  },
+  "exampleAdditionalProperty": {
+    "key1": "val1",
+    "key2": "val2"
   }
 }
 ```

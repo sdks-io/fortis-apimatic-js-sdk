@@ -6,29 +6,26 @@
 
 import {
   boolean,
-  expandoObject,
   lazy,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
-import { AchSecCode3Enum, achSecCode3EnumSchema } from './achSecCode3Enum.js';
-import { BillingAddress, billingAddressSchema } from './billingAddress.js';
+import { BillingAddress7, billingAddress7Schema } from './billingAddress7.js';
 import {
-  CauSummaryStatusIdEnum,
-  cauSummaryStatusIdEnumSchema,
-} from './cauSummaryStatusIdEnum.js';
+  CauSummaryStatusId,
+  cauSummaryStatusIdSchema,
+} from './cauSummaryStatusId.js';
 import {
-  IdentityVerification2,
-  identityVerification2Schema,
-} from './identityVerification2.js';
+  IdentityVerification5,
+  identityVerification5Schema,
+} from './identityVerification5.js';
 import { Joi4, joi4Schema } from './joi4.js';
-import {
-  PaymentMethod16Enum,
-  paymentMethod16EnumSchema,
-} from './paymentMethod16Enum.js';
+import { PaymentMethod16, paymentMethod16Schema } from './paymentMethod16.js';
 
 /** Token Information on `expand` */
 export interface AccountVault {
@@ -62,16 +59,13 @@ export interface AccountVault {
   tokenC2?: string | null;
   /** Custom field 3 for API users to store custom data */
   tokenC3?: string | null;
-  /** SEC code for the account */
-  achSecCode?: AchSecCode3Enum | null;
-  /** Billing Address Object */
-  billingAddress?: BillingAddress;
+  achSecCode?: unknown;
+  billingAddress?: BillingAddress7;
   /** Used to associate the Token with a Contact. */
   contactId?: string | null;
   /** Used to store a customer identification number. */
   customerId?: string | null;
-  /** Identity verification */
-  identityVerification?: IdentityVerification2;
+  identityVerification?: IdentityVerification5;
   /** A valid Location Id associated with the Contact for this Token */
   locationId?: string;
   /** Can be used to pull payment info from a previous token api id. */
@@ -121,8 +115,7 @@ export interface AccountVault {
   accountType?: string;
   /** Register is Active */
   active?: boolean;
-  /** CAU Summary Status ID. */
-  cauSummaryStatusId?: CauSummaryStatusIdEnum;
+  cauSummaryStatusId?: CauSummaryStatusId;
   /** Created Time Stamp */
   createdTs?: number;
   /** E Serial Number */
@@ -145,8 +138,7 @@ export interface AccountVault {
   lastFour?: string;
   /** Modified Time Stamp */
   modifiedTs?: number;
-  /** Must be provided as either 'cc' or 'ach'. */
-  paymentMethod?: PaymentMethod16Enum;
+  paymentMethod?: PaymentMethod16;
   /** A valid ticket that was created to store the token. */
   ticket?: string | null;
   /** Track Data from a magnetic card swipe. */
@@ -159,91 +151,98 @@ export interface AccountVault {
   cardBin?: string | null;
   /** Required for ACH. The Routing Number for the bank account being used. */
   routingNumber?: string | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
 export const accountVaultSchema: Schema<AccountVault> = lazy(() =>
-  expandoObject({
-    accountHolderName: ['account_holder_name', optional(nullable(string()))],
-    accountVaultApiId: ['account_vault_api_id', optional(nullable(string()))],
-    tokenApiId: ['token_api_id', optional(nullable(string()))],
-    accountvaultC1: ['accountvault_c1', optional(nullable(string()))],
-    accountvaultC2: ['accountvault_c2', optional(nullable(string()))],
-    accountvaultC3: ['accountvault_c3', optional(nullable(string()))],
-    tokenC1: ['token_c1', optional(nullable(string()))],
-    tokenC2: ['token_c2', optional(nullable(string()))],
-    tokenC3: ['token_c3', optional(nullable(string()))],
-    achSecCode: ['ach_sec_code', optional(nullable(achSecCode3EnumSchema))],
-    billingAddress: ['billing_address', optional(billingAddressSchema)],
-    contactId: ['contact_id', optional(nullable(string()))],
-    customerId: ['customer_id', optional(nullable(string()))],
-    identityVerification: [
-      'identity_verification',
-      optional(identityVerification2Schema),
-    ],
-    locationId: ['location_id', optional(string())],
-    previousAccountVaultApiId: [
-      'previous_account_vault_api_id',
-      optional(nullable(string())),
-    ],
-    previousTokenApiId: ['previous_token_api_id', optional(nullable(string()))],
-    previousAccountVaultId: [
-      'previous_account_vault_id',
-      optional(nullable(string())),
-    ],
-    previousTokenId: ['previous_token_id', optional(nullable(string()))],
-    previousTransactionId: [
-      'previous_transaction_id',
-      optional(nullable(string())),
-    ],
-    accountNumber: ['account_number', optional(nullable(string()))],
-    termsAgree: ['terms_agree', optional(boolean())],
-    termsAgreeIp: ['terms_agree_ip', optional(nullable(string()))],
-    title: ['title', optional(nullable(string()))],
-    tokenImportId: ['token_import_id', optional(nullable(string()))],
-    secureDirectoryServerTransactionId: [
-      'secure_directory_server_transaction_id',
-      optional(nullable(string())),
-    ],
-    secureProtocolVersion: [
-      'secure_protocol_version',
-      optional(nullable(number())),
-    ],
-    secureAuthData: ['secure_auth_data', optional(nullable(string()))],
-    secureCollectionIndicator: [
-      'secure_collection_indicator',
-      optional(nullable(number())),
-    ],
-    threeDsServerTransId: [
-      'three_ds_server_trans_id',
-      optional(nullable(string())),
-    ],
-    acsTransactionId: ['acs_transaction_id', optional(nullable(string()))],
-    joi: ['_joi', optional(joi4Schema)],
-    id: ['id', optional(string())],
-    accountType: ['account_type', optional(string())],
-    active: ['active', optional(boolean())],
-    cauSummaryStatusId: [
-      'cau_summary_status_id',
-      optional(cauSummaryStatusIdEnumSchema),
-    ],
-    createdTs: ['created_ts', optional(number())],
-    eSerialNumber: ['e_serial_number', optional(nullable(string()))],
-    eTrackData: ['e_track_data', optional(nullable(string()))],
-    eFormat: ['e_format', optional(nullable(string()))],
-    eKeyedData: ['e_keyed_data', optional(nullable(string()))],
-    expiringInMonths: ['expiring_in_months', optional(nullable(number()))],
-    expDate: ['exp_date', optional(nullable(string()))],
-    firstSix: ['first_six', optional(string())],
-    hasRecurring: ['has_recurring', optional(boolean())],
-    lastFour: ['last_four', optional(string())],
-    modifiedTs: ['modified_ts', optional(number())],
-    paymentMethod: ['payment_method', optional(paymentMethod16EnumSchema)],
-    ticket: ['ticket', optional(nullable(string()))],
-    trackData: ['track_data', optional(nullable(string()))],
-    createdUserId: ['created_user_id', optional(nullable(string()))],
-    cauLastUpdatedTs: ['cau_last_updated_ts', optional(nullable(number()))],
-    cardBin: ['card_bin', optional(nullable(string()))],
-    routingNumber: ['routing_number', optional(nullable(string()))],
-  })
+  typedExpandoObject(
+    {
+      accountHolderName: ['account_holder_name', optional(nullable(string()))],
+      accountVaultApiId: ['account_vault_api_id', optional(nullable(string()))],
+      tokenApiId: ['token_api_id', optional(nullable(string()))],
+      accountvaultC1: ['accountvault_c1', optional(nullable(string()))],
+      accountvaultC2: ['accountvault_c2', optional(nullable(string()))],
+      accountvaultC3: ['accountvault_c3', optional(nullable(string()))],
+      tokenC1: ['token_c1', optional(nullable(string()))],
+      tokenC2: ['token_c2', optional(nullable(string()))],
+      tokenC3: ['token_c3', optional(nullable(string()))],
+      achSecCode: ['ach_sec_code', optional(unknown())],
+      billingAddress: ['billing_address', optional(billingAddress7Schema)],
+      contactId: ['contact_id', optional(nullable(string()))],
+      customerId: ['customer_id', optional(nullable(string()))],
+      identityVerification: [
+        'identity_verification',
+        optional(identityVerification5Schema),
+      ],
+      locationId: ['location_id', optional(string())],
+      previousAccountVaultApiId: [
+        'previous_account_vault_api_id',
+        optional(nullable(string())),
+      ],
+      previousTokenApiId: [
+        'previous_token_api_id',
+        optional(nullable(string())),
+      ],
+      previousAccountVaultId: [
+        'previous_account_vault_id',
+        optional(nullable(string())),
+      ],
+      previousTokenId: ['previous_token_id', optional(nullable(string()))],
+      previousTransactionId: [
+        'previous_transaction_id',
+        optional(nullable(string())),
+      ],
+      accountNumber: ['account_number', optional(nullable(string()))],
+      termsAgree: ['terms_agree', optional(boolean())],
+      termsAgreeIp: ['terms_agree_ip', optional(nullable(string()))],
+      title: ['title', optional(nullable(string()))],
+      tokenImportId: ['token_import_id', optional(nullable(string()))],
+      secureDirectoryServerTransactionId: [
+        'secure_directory_server_transaction_id',
+        optional(nullable(string())),
+      ],
+      secureProtocolVersion: [
+        'secure_protocol_version',
+        optional(nullable(number())),
+      ],
+      secureAuthData: ['secure_auth_data', optional(nullable(string()))],
+      secureCollectionIndicator: [
+        'secure_collection_indicator',
+        optional(nullable(number())),
+      ],
+      threeDsServerTransId: [
+        'three_ds_server_trans_id',
+        optional(nullable(string())),
+      ],
+      acsTransactionId: ['acs_transaction_id', optional(nullable(string()))],
+      joi: ['_joi', optional(joi4Schema)],
+      id: ['id', optional(string())],
+      accountType: ['account_type', optional(string())],
+      active: ['active', optional(boolean())],
+      cauSummaryStatusId: [
+        'cau_summary_status_id',
+        optional(cauSummaryStatusIdSchema),
+      ],
+      createdTs: ['created_ts', optional(number())],
+      eSerialNumber: ['e_serial_number', optional(nullable(string()))],
+      eTrackData: ['e_track_data', optional(nullable(string()))],
+      eFormat: ['e_format', optional(nullable(string()))],
+      eKeyedData: ['e_keyed_data', optional(nullable(string()))],
+      expiringInMonths: ['expiring_in_months', optional(nullable(number()))],
+      expDate: ['exp_date', optional(nullable(string()))],
+      firstSix: ['first_six', optional(string())],
+      hasRecurring: ['has_recurring', optional(boolean())],
+      lastFour: ['last_four', optional(string())],
+      modifiedTs: ['modified_ts', optional(number())],
+      paymentMethod: ['payment_method', optional(paymentMethod16Schema)],
+      ticket: ['ticket', optional(nullable(string()))],
+      trackData: ['track_data', optional(nullable(string()))],
+      createdUserId: ['created_user_id', optional(nullable(string()))],
+      cauLastUpdatedTs: ['cau_last_updated_ts', optional(nullable(number()))],
+      cardBin: ['card_bin', optional(nullable(string()))],
+      routingNumber: ['routing_number', optional(nullable(string()))],
+    },
+    'additionalProperties',
+    optional(unknown())
+  )
 );

@@ -6,19 +6,16 @@
 
 import {
   boolean,
-  expandoObject,
   lazy,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
-import { Address, addressSchema } from './address.js';
-import {
-  UpdateIfExistsEnum,
-  updateIfExistsEnumSchema,
-} from './updateIfExistsEnum.js';
+import { Address4, address4Schema } from './address4.js';
 
 /** Parent Information on `expand` */
 export interface Parent {
@@ -36,8 +33,7 @@ export interface Parent {
   cellPhone?: string | null;
   /** Balance */
   balance?: number | null;
-  /** Address of contact */
-  address?: Address;
+  address?: Address4;
   /** Company Name */
   companyName?: string | null;
   /** Header Message */
@@ -60,8 +56,7 @@ export interface Parent {
   cellPhoneCountryCode?: string | null;
   /** Header Message Type */
   headerMessageType?: number;
-  /** Update If Exists */
-  updateIfExists?: UpdateIfExistsEnum | null;
+  updateIfExists?: unknown;
   /** Custom field 1 for api users to store custom data */
   contactC1?: string | null;
   /** Custom field 2 for api users to store custom data */
@@ -84,53 +79,54 @@ export interface Parent {
   active?: boolean;
   /** User ID Created the register */
   createdUserId?: string | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
 export const parentSchema: Schema<Parent> = lazy(() =>
-  expandoObject({
-    locationId: ['location_id', optional(string())],
-    accountNumber: ['account_number', optional(nullable(string()))],
-    contactApiId: ['contact_api_id', optional(nullable(string()))],
-    firstName: ['first_name', optional(nullable(string()))],
-    lastName: ['last_name', optional(string())],
-    cellPhone: ['cell_phone', optional(nullable(string()))],
-    balance: ['balance', optional(nullable(number()))],
-    address: ['address', optional(addressSchema)],
-    companyName: ['company_name', optional(nullable(string()))],
-    headerMessage: ['header_message', optional(nullable(string()))],
-    dateOfBirth: ['date_of_birth', optional(nullable(string()))],
-    emailTrxReceipt: ['email_trx_receipt', optional(boolean())],
-    homePhone: ['home_phone', optional(nullable(string()))],
-    officePhone: ['office_phone', optional(nullable(string()))],
-    officePhoneExt: ['office_phone_ext', optional(nullable(string()))],
-    homePhoneCountryCode: [
-      'home_phone_country_code',
-      optional(nullable(string())),
-    ],
-    officePhoneCountryCode: [
-      'office_phone_country_code',
-      optional(nullable(string())),
-    ],
-    cellPhoneCountryCode: [
-      'cell_phone_country_code',
-      optional(nullable(string())),
-    ],
-    headerMessageType: ['header_message_type', optional(number())],
-    updateIfExists: [
-      'update_if_exists',
-      optional(nullable(updateIfExistsEnumSchema)),
-    ],
-    contactC1: ['contact_c1', optional(nullable(string()))],
-    contactC2: ['contact_c2', optional(nullable(string()))],
-    contactC3: ['contact_c3', optional(nullable(string()))],
-    parentId: ['parent_id', optional(nullable(string()))],
-    email: ['email', optional(nullable(string()))],
-    tokenImportId: ['token_import_id', optional(nullable(string()))],
-    id: ['id', optional(string())],
-    createdTs: ['created_ts', optional(number())],
-    modifiedTs: ['modified_ts', optional(number())],
-    active: ['active', optional(boolean())],
-    createdUserId: ['created_user_id', optional(nullable(string()))],
-  })
+  typedExpandoObject(
+    {
+      locationId: ['location_id', optional(string())],
+      accountNumber: ['account_number', optional(nullable(string()))],
+      contactApiId: ['contact_api_id', optional(nullable(string()))],
+      firstName: ['first_name', optional(nullable(string()))],
+      lastName: ['last_name', optional(string())],
+      cellPhone: ['cell_phone', optional(nullable(string()))],
+      balance: ['balance', optional(nullable(number()))],
+      address: ['address', optional(address4Schema)],
+      companyName: ['company_name', optional(nullable(string()))],
+      headerMessage: ['header_message', optional(nullable(string()))],
+      dateOfBirth: ['date_of_birth', optional(nullable(string()))],
+      emailTrxReceipt: ['email_trx_receipt', optional(boolean())],
+      homePhone: ['home_phone', optional(nullable(string()))],
+      officePhone: ['office_phone', optional(nullable(string()))],
+      officePhoneExt: ['office_phone_ext', optional(nullable(string()))],
+      homePhoneCountryCode: [
+        'home_phone_country_code',
+        optional(nullable(string())),
+      ],
+      officePhoneCountryCode: [
+        'office_phone_country_code',
+        optional(nullable(string())),
+      ],
+      cellPhoneCountryCode: [
+        'cell_phone_country_code',
+        optional(nullable(string())),
+      ],
+      headerMessageType: ['header_message_type', optional(number())],
+      updateIfExists: ['update_if_exists', optional(unknown())],
+      contactC1: ['contact_c1', optional(nullable(string()))],
+      contactC2: ['contact_c2', optional(nullable(string()))],
+      contactC3: ['contact_c3', optional(nullable(string()))],
+      parentId: ['parent_id', optional(nullable(string()))],
+      email: ['email', optional(nullable(string()))],
+      tokenImportId: ['token_import_id', optional(nullable(string()))],
+      id: ['id', optional(string())],
+      createdTs: ['created_ts', optional(number())],
+      modifiedTs: ['modified_ts', optional(number())],
+      active: ['active', optional(boolean())],
+      createdUserId: ['created_user_id', optional(nullable(string()))],
+    },
+    'additionalProperties',
+    optional(unknown())
+  )
 );

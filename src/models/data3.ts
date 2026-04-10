@@ -5,14 +5,15 @@
  */
 
 import {
-  expandoObject,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
-import { Status3Enum, status3EnumSchema } from './status3Enum.js';
+import { Status3, status3Schema } from './status3.js';
 
 export interface Data3 {
   /** Id */
@@ -21,8 +22,7 @@ export interface Data3 {
   declinedTransactionId?: string | null;
   /** Payment Transaction Id */
   paymentTransactionId?: string | null;
-  /** Status */
-  status?: Status3Enum;
+  status?: Status3;
   /** Recurring Id */
   recurringId?: string | null;
   /** Created Time Stamp */
@@ -33,23 +33,27 @@ export interface Data3 {
   modifiedTs?: number | null;
   /** Last User ID that updated the register */
   modifiedUserId?: string | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const data3Schema: Schema<Data3> = expandoObject({
-  id: ['id', optional(string())],
-  declinedTransactionId: [
-    'declined_transaction_id',
-    optional(nullable(string())),
-  ],
-  paymentTransactionId: [
-    'payment_transaction_id',
-    optional(nullable(string())),
-  ],
-  status: ['status', optional(status3EnumSchema)],
-  recurringId: ['recurring_id', optional(nullable(string()))],
-  createdTs: ['created_ts', optional(nullable(number()))],
-  createdUserId: ['created_user_id', optional(nullable(string()))],
-  modifiedTs: ['modified_ts', optional(nullable(number()))],
-  modifiedUserId: ['modified_user_id', optional(nullable(string()))],
-});
+export const data3Schema: Schema<Data3> = typedExpandoObject(
+  {
+    id: ['id', optional(string())],
+    declinedTransactionId: [
+      'declined_transaction_id',
+      optional(nullable(string())),
+    ],
+    paymentTransactionId: [
+      'payment_transaction_id',
+      optional(nullable(string())),
+    ],
+    status: ['status', optional(status3Schema)],
+    recurringId: ['recurring_id', optional(nullable(string()))],
+    createdTs: ['created_ts', optional(nullable(number()))],
+    createdUserId: ['created_user_id', optional(nullable(string()))],
+    modifiedTs: ['modified_ts', optional(nullable(number()))],
+    modifiedUserId: ['modified_user_id', optional(nullable(string()))],
+  },
+  'additionalProperties',
+  optional(unknown())
+);

@@ -5,12 +5,13 @@
  */
 
 import {
-  expandoObject,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 
 export interface ItemList5 {
@@ -18,10 +19,14 @@ export interface ItemList5 {
   name?: string | null;
   /** Item's Amount */
   amount?: number | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const itemList5Schema: Schema<ItemList5> = expandoObject({
-  name: ['name', optional(nullable(string()))],
-  amount: ['amount', optional(nullable(number()))],
-});
+export const itemList5Schema: Schema<ItemList5> = typedExpandoObject(
+  {
+    name: ['name', optional(nullable(string()))],
+    amount: ['amount', optional(nullable(number()))],
+  },
+  'additionalProperties',
+  optional(unknown())
+);

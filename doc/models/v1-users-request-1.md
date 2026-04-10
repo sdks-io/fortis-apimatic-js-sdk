@@ -1,6 +1,8 @@
 
 # V1 Users Request 1
 
+*This model accepts additional fields of type unknown.*
+
 ## Structure
 
 `V1UsersRequest1`
@@ -28,20 +30,21 @@
 | `requiresNewPassword` | `string \| null \| undefined` | Optional | Requires New Password<br><br>**Constraints**: *Maximum Length*: `1` |
 | `termsConditionCode` | `string \| null \| undefined` | Optional | Terms Condition (This field is required when updating your own password). |
 | `tz` | `string \| null \| undefined` | Optional | Time zone<br><br>**Constraints**: *Maximum Length*: `30` |
-| `uiPrefs` | [`UiPrefs \| undefined`](../../doc/models/ui-prefs.md) | Optional | Ui Prefs |
+| `uiPrefs` | [`UiPrefs1 \| undefined`](../../doc/models/ui-prefs-1.md) | Optional | - |
 | `username` | `string \| null \| undefined` | Optional | Username<br><br>**Constraints**: *Minimum Length*: `2`, *Maximum Length*: `64` |
 | `userApiKey` | `string \| null \| undefined` | Optional | User Api Key<br><br>**Constraints**: *Minimum Length*: `16`, *Maximum Length*: `64` |
 | `userHashKey` | `string \| null \| undefined` | Optional | User Hash Key<br><br>**Constraints**: *Minimum Length*: `24`, *Maximum Length*: `36` |
-| `userTypeCode` | [`UserTypeCodeEnum \| null \| undefined`](../../doc/models/user-type-code-enum.md) | Optional | User Type |
+| `userTypeCode` | `unknown \| undefined` | Optional | - |
 | `password` | `string \| null \| undefined` | Optional | Password<br><br>**Constraints**: *Minimum Length*: `8`, *Maximum Length*: `128`, *Pattern*: ``^(?=.*[`!@#$%^&*()_+\-=\[\]{};':"\\\|,.<>\/?~])(?=.*[0-9])(?=.*[a-zA-Z]).*$`` |
 | `zip` | `string \| null \| undefined` | Optional | Zip<br><br>**Constraints**: *Minimum Length*: `3`, *Maximum Length*: `10`, *Pattern*: `^[a-zA-Z0-9\-\s]+$` |
 | `locationId` | `string \| null \| undefined` | Optional | Location ID<br><br>**Constraints**: *Pattern*: `^(([0-9a-fA-F\-]{24,36})\|(([0-9a-fA-F]{8})-(([0-9a-fA-F]{4}\-){3})([0-9a-fA-F]{12})))$` |
 | `contactApiId` | `string \| null \| undefined` | Optional | ContactApi Id |
 | `primaryLocationApiId` | `string \| null \| undefined` | Optional | Primary LocationApi ID |
-| `statusCode` | [`StatusCodeEnum \| null \| undefined`](../../doc/models/status-code-enum.md) | Optional | Status Code |
+| `statusCode` | `unknown \| undefined` | Optional | - |
 | `apiOnly` | `boolean \| undefined` | Optional | API Only |
 | `isInvitation` | `boolean \| undefined` | Optional | Is Invitation |
-| `address` | [`Address2 \| undefined`](../../doc/models/address-2.md) | Optional | Address |
+| `address` | [`Address3 \| undefined`](../../doc/models/address-3.md) | Optional | - |
+| `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
 ## Example (as JSON)
 
@@ -67,12 +70,14 @@
   "tz": "America/New_York",
   "username": "{user_name}",
   "user_api_key": "234bas8dfn8238f923w2",
-  "user_type_code": 100,
   "zip": "48375",
   "location_id": "11e95f8ec39de8fbdb0a4f1a",
-  "status_code": 1,
   "api_only": false,
-  "is_invitation": false
+  "is_invitation": false,
+  "exampleAdditionalProperty": {
+    "key1": "val1",
+    "key2": "val2"
+  }
 }
 ```
 

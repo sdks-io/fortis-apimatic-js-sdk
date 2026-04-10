@@ -6,12 +6,13 @@
 
 import {
   boolean,
-  expandoObject,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 
 /** Product Token array (legacy) */
@@ -36,10 +37,10 @@ export interface ProductAccountvault {
   createdUserId?: string | null;
   /** Last User ID that updated the register */
   modifiedUserId?: string | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const productAccountvaultSchema: Schema<ProductAccountvault> = expandoObject(
+export const productAccountvaultSchema: Schema<ProductAccountvault> = typedExpandoObject(
   {
     title: ['title', optional(string())],
     locationId: ['location_id', optional(string())],
@@ -51,5 +52,7 @@ export const productAccountvaultSchema: Schema<ProductAccountvault> = expandoObj
     modifiedTs: ['modified_ts', optional(number())],
     createdUserId: ['created_user_id', optional(nullable(string()))],
     modifiedUserId: ['modified_user_id', optional(nullable(string()))],
-  }
+  },
+  'additionalProperties',
+  optional(unknown())
 );

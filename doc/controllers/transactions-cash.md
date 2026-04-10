@@ -48,13 +48,11 @@ const body: V1TransactionsCashRefundRequest = {
   customData: { 'data1': 'custom1', 'data2': 'custom2' },
   customerId: 'customerid',
   description: 'some description',
-  iiasInd: IiasIndEnum.Enum1,
   imageFront: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   imageBack: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   installment: true,
   installmentNumber: 1,
   installmentCount: 1,
-  recurringFlag: RecurringFlagEnum.Yes,
   installmentCounter: 1,
   installmentTotal: 1,
   subscription: false,
@@ -88,7 +86,6 @@ const body: V1TransactionsCashRefundRequest = {
   autoDeclineCvvOverride: false,
   autoDeclineStreetOverride: false,
   autoDeclineZipOverride: false,
-  ebtType: EbtTypeEnum.FoodStamp,
   previousTransactionId: '11e95f8ec39de8fbdb0a4f1a',
   accountHolderName: 'smith',
 };
@@ -113,7 +110,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -1173,7 +1170,7 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
@@ -1211,13 +1208,11 @@ const body: V1TransactionsCashSaleRequest = {
   customData: { 'data1': 'custom1', 'data2': 'custom2' },
   customerId: 'customerid',
   description: 'some description',
-  iiasInd: IiasIndEnum.Enum1,
   imageFront: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   imageBack: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   installment: true,
   installmentNumber: 1,
   installmentCount: 1,
-  recurringFlag: RecurringFlagEnum.Yes,
   installmentCounter: 1,
   installmentTotal: 1,
   subscription: false,
@@ -1251,7 +1246,6 @@ const body: V1TransactionsCashSaleRequest = {
   autoDeclineCvvOverride: false,
   autoDeclineStreetOverride: false,
   autoDeclineZipOverride: false,
-  ebtType: EbtTypeEnum.FoodStamp,
   accountHolderName: 'smith',
 };
 
@@ -1275,7 +1269,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -2335,6 +2329,6 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 

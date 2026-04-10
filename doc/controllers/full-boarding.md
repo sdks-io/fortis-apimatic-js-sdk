@@ -38,7 +38,7 @@ const body: V1FullboardingRequest = {
   email: 'email@domain.com',
   dbaName: 'Discount Home Goods',
   phoneNumber: '5555551234',
-  ownershipType: OwnershipTypeEnum.Llp,
+  ownershipType: OwnershipType.Np,
   fedTaxId: '0000000000',
   averageTicket: 15,
   highTicket: 150,
@@ -57,7 +57,7 @@ const body: V1FullboardingRequest = {
       stateProvince: 'TX',
       postalCode: '75087',
       countryCode: 'US',
-      addressType: AddressTypeEnum.Location,
+      addressType: AddressType.Corporate,
       addressLine2: 'Apt 707',
     }
   ],
@@ -87,7 +87,7 @@ const body: V1FullboardingRequest = {
       accountHolderName: 'James Bond',
       routingNumber: '111111111',
       accountNumber: '1234567',
-      accountType: AccountType12Enum.Checking,
+      accountType: AccountType12.Checking,
       isPrimary: true,
     }
   ],
@@ -96,7 +96,6 @@ const body: V1FullboardingRequest = {
   legalName: 'Total Home Goods, LLP',
   website: 'http://www.example.com',
   ecMonthlyVolume: 22,
-  preferredLanguage: PreferredLanguageEnum.FrCA,
   signerIp: '192.168.0.10',
 };
 
@@ -120,7 +119,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -151,6 +150,6 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 

@@ -20,7 +20,7 @@ interface Response412 {
   /** Error details */
   detail?: string;
   meta?: Meta;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
 export class Response412Error extends ApiError<Response412> {}

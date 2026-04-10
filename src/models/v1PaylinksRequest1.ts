@@ -7,21 +7,14 @@
 import {
   array,
   boolean,
-  expandoObject,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
-import {
-  DeliveryMethodEnum,
-  deliveryMethodEnumSchema,
-} from './deliveryMethodEnum.js';
-import {
-  PaylinkActionEnum,
-  paylinkActionEnumSchema,
-} from './paylinkActionEnum.js';
 
 export interface V1PaylinksRequest1 {
   /** Location ID */
@@ -48,18 +41,7 @@ export interface V1PaylinksRequest1 {
   displayProductTransactionReceiptDetails?: boolean;
   /** Display Billing Fields to show the billing field inputs in the paylink form */
   displayBillingFields?: boolean;
-  /**
-   * Delivery Method
-   * >0 - Do not send, use the expand parameter of payment_url in the create paylink request to obtain the payment_url to embed into your messaging system.
-   * >
-   * >1 - Email. Will send an email to the provided address in the email field.
-   * >
-   * >2 - SMS. Text message the Paylink. Check with sales rep for cost.
-   * >
-   * >3 - Both
-   * >
-   */
-  deliveryMethod?: DeliveryMethodEnum | null;
+  deliveryMethod?: unknown;
   /** Required if delivery_method is set to 2[SMS], 3[Both email and sms], this will be the recipient of the SMS */
   cellPhone?: string | null;
   /** Add a Description for reporting purposes */
@@ -68,8 +50,7 @@ export interface V1PaylinksRequest1 {
   storeToken?: boolean;
   /** Store Token Title can be used to set the name of the token, sucha John Smith */
   storeTokenTitle?: string | null;
-  /** the action that will be used by the form when making the payment possible values: sale, auth-only */
-  paylinkAction?: PaylinkActionEnum | null;
+  paylinkAction?: unknown;
   /** Bank Funded Only Override */
   bankFundedOnlyOverride?: boolean;
   /** Used to apply tags to a paylink. */
@@ -80,10 +61,10 @@ export interface V1PaylinksRequest1 {
   redirectUrlOnApprove?: string | null;
   /** Redirect URL On Declined transactions */
   redirectUrlOnDecline?: string | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const v1PaylinksRequest1Schema: Schema<V1PaylinksRequest1> = expandoObject(
+export const v1PaylinksRequest1Schema: Schema<V1PaylinksRequest1> = typedExpandoObject(
   {
     locationId: ['location_id', optional(nullable(string()))],
     ccProductTransactionId: [
@@ -106,18 +87,12 @@ export const v1PaylinksRequest1Schema: Schema<V1PaylinksRequest1> = expandoObjec
       optional(boolean()),
     ],
     displayBillingFields: ['display_billing_fields', optional(boolean())],
-    deliveryMethod: [
-      'delivery_method',
-      optional(nullable(deliveryMethodEnumSchema)),
-    ],
+    deliveryMethod: ['delivery_method', optional(unknown())],
     cellPhone: ['cell_phone', optional(nullable(string()))],
     description: ['description', optional(nullable(string()))],
     storeToken: ['store_token', optional(boolean())],
     storeTokenTitle: ['store_token_title', optional(nullable(string()))],
-    paylinkAction: [
-      'paylink_action',
-      optional(nullable(paylinkActionEnumSchema)),
-    ],
+    paylinkAction: ['paylink_action', optional(unknown())],
     bankFundedOnlyOverride: ['bank_funded_only_override', optional(boolean())],
     tags: ['tags', optional(nullable(array(string())))],
     redirectUrlDelay: ['redirect_url_delay', optional(nullable(number()))],
@@ -129,5 +104,7 @@ export const v1PaylinksRequest1Schema: Schema<V1PaylinksRequest1> = expandoObjec
       'redirect_url_on_decline',
       optional(nullable(string())),
     ],
-  }
+  },
+  'additionalProperties',
+  optional(unknown())
 );

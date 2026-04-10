@@ -3,6 +3,8 @@
 
 Ach Product Transaction Information on `expand`
 
+*This model accepts additional fields of type unknown.*
+
 ## Structure
 
 `AchProductTransaction`
@@ -12,14 +14,14 @@ Ach Product Transaction Information on `expand`
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `processorVersion` | `string \| null \| undefined` | Optional | Processor Version |
-| `industryType` | [`IndustryTypeEnum \| null \| undefined`](../../doc/models/industry-type-enum.md) | Optional | Industry Type<br><br>**Constraints**: *Maximum Length*: `45` |
+| `industryType` | `unknown \| undefined` | Optional | - |
 | `title` | `string \| undefined` | Optional | Title<br><br>**Constraints**: *Maximum Length*: `64` |
-| `paymentMethod` | [`PaymentMethodEnum \| undefined`](../../doc/models/payment-method-enum.md) | Optional | Payment method |
-| `processor` | [`ProcessorEnum \| null \| undefined`](../../doc/models/processor-enum.md) | Optional | Processor |
+| `paymentMethod` | [`PaymentMethod \| undefined`](../../doc/models/payment-method.md) | Optional | - |
+| `processor` | `unknown \| undefined` | Optional | - |
 | `mcc` | `string \| null \| undefined` | Optional | MCC<br><br>**Constraints**: *Maximum Length*: `4`, *Pattern*: `^\d+$` |
-| `taxSurchargeConfig` | [`TaxSurchargeConfigEnum \| null \| undefined`](../../doc/models/tax-surcharge-config-enum.md) | Optional | Tax Surcharge Config<br><br>**Default**: `TaxSurchargeConfigEnum.Enum2` |
+| `taxSurchargeConfig` | `unknown \| undefined` | Optional | - |
 | `terminalId` | `string \| null \| undefined` | Optional | Terminal ID<br><br>**Constraints**: *Maximum Length*: `24` |
-| `partner` | [`PartnerEnum \| null \| undefined`](../../doc/models/partner-enum.md) | Optional | Partner<br><br>**Constraints**: *Maximum Length*: `24` |
+| `partner` | `unknown \| undefined` | Optional | - |
 | `productAchPvStoreId` | `string \| null \| undefined` | Optional | Product Ach Pv Store ID |
 | `invoiceAdjustmentTitle` | `string \| null \| undefined` | Optional | Invoice Adjustment Title |
 | `locationId` | `string \| undefined` | Optional | Location ID<br><br>**Constraints**: *Pattern*: `^(([0-9a-fA-F\-]{24,36})\|(([0-9a-fA-F]{8})-(([0-9a-fA-F]{4}\-){3})([0-9a-fA-F]{12})))$` |
@@ -72,7 +74,7 @@ Ach Product Transaction Information on `expand`
 | `receiptAddAccountAboveSignature` | `string \| null \| undefined` | Optional | Receipt Add Account Above Signature<br><br>**Constraints**: *Maximum Length*: `1032` |
 | `receiptAddRecurringAboveSignature` | `string \| null \| undefined` | Optional | Receipt Add Recurring Above Signature<br><br>**Constraints**: *Maximum Length*: `1032` |
 | `receiptVtAboveSignature` | `string \| null \| undefined` | Optional | Receipt VT Above Signature<br><br>**Constraints**: *Maximum Length*: `1032` |
-| `defaultTransactionType` | [`DefaultTransactionTypeEnum \| null \| undefined`](../../doc/models/default-transaction-type-enum.md) | Optional | Default Transaction Type |
+| `defaultTransactionType` | `unknown \| undefined` | Optional | - |
 | `username` | `string \| null \| undefined` | Optional | Username<br><br>**Constraints**: *Maximum Length*: `512` |
 | `password` | `string \| null \| undefined` | Optional | Passowrd<br><br>**Constraints**: *Maximum Length*: `512` |
 | `currentBatch` | `number \| null \| undefined` | Optional | Current Batch<br><br>**Default**: `1`<br><br>**Constraints**: `>= 1`, `<= 9999` |
@@ -82,14 +84,14 @@ Ach Product Transaction Information on `expand`
 | `quickInvoiceAllow` | `boolean \| undefined` | Optional | Quick Invoice Allow |
 | `level3Allow` | `boolean \| undefined` | Optional | Level3 Allow |
 | `payfacEnable` | `boolean \| undefined` | Optional | Payfac Enable |
-| `enable3ds` | `boolean \| undefined` | Optional | Enable 3DS |
+| `enable3Ds` | `boolean \| undefined` | Optional | Enable 3DS |
 | `salesOfficeId` | `string \| null \| undefined` | Optional | Sales Office ID<br><br>**Constraints**: *Pattern*: `^(([0-9a-fA-F\-]{24,36})\|(([0-9a-fA-F]{8})-(([0-9a-fA-F]{4}\-){3})([0-9a-fA-F]{12})))$` |
 | `hostedPaymentPageMaxAllowed` | `number \| null \| undefined` | Optional | Hosted Payment Page Max Allowed<br><br>**Default**: `5`<br><br>**Constraints**: `>= 1`, `<= 999` |
 | `hostedPaymentPageAllow` | `boolean \| undefined` | Optional | Hosted Payment Page Allow |
 | `surchargeId` | `string \| null \| undefined` | Optional | Surcharge ID<br><br>**Constraints**: *Pattern*: `^(([0-9a-fA-F\-]{24,36})\|(([0-9a-fA-F]{8})-(([0-9a-fA-F]{4}\-){3})([0-9a-fA-F]{12})))$` |
 | `allowBigCommerce` | `boolean \| undefined` | Optional | Allow Big Commerce |
-| `level3Default` | [`Level3Default \| undefined`](../../doc/models/level-3-default.md) | Optional | Level3 Default |
-| `cauSubscribeTypeId` | [`CauSubscribeTypeIdEnum \| null \| undefined`](../../doc/models/cau-subscribe-type-id-enum.md) | Optional | Cau Subscribe Type ID |
+| `level3Default` | [`Level3Default1 \| undefined`](../../doc/models/level-3-default-1.md) | Optional | - |
+| `cauSubscribeTypeId` | `unknown \| undefined` | Optional | - |
 | `cauAccountNumber` | `string \| null \| undefined` | Optional | Cau Account Number<br><br>**Constraints**: *Minimum Length*: `32`, *Maximum Length*: `32`, *Pattern*: `^[a-zA-Z0-9\-]+$` |
 | `locationBillingAccountId` | `string \| null \| undefined` | Optional | Location Billing Account ID |
 | `productBillingGroupId` | `string \| null \| undefined` | Optional | Product Billing Group ID |
@@ -112,7 +114,7 @@ Ach Product Transaction Information on `expand`
 | `allowSecondaryAmount` | `boolean \| undefined` | Optional | Allow Retained Amount |
 | `showGooglePay` | `boolean \| undefined` | Optional | Vt Require Street |
 | `showApplePay` | `boolean \| undefined` | Optional | Vt Require Street |
-| `batchRiskConfig` | [`BatchRiskConfig \| undefined`](../../doc/models/batch-risk-config.md) | Optional | Batch Risk Config |
+| `batchRiskConfig` | [`BatchRiskConfig1 \| undefined`](../../doc/models/batch-risk-config-1.md) | Optional | - |
 | `currencyCode` | `number \| null \| undefined` | Optional | Currency Code |
 | `enableAchValidation` | `boolean \| undefined` | Optional | Enable ACH Validation |
 | `enableAchRetry` | `boolean \| undefined` | Optional | Enable ACH Retry |
@@ -131,8 +133,9 @@ Ach Product Transaction Information on `expand`
 | `isSecondaryAmountAllowed` | `boolean \| undefined` | Optional | Allow Retained Amount |
 | `fortisId` | `string \| null \| undefined` | Optional | - |
 | `productBillingGroupCode` | `string \| null \| undefined` | Optional | Product Billing Group Code |
-| `cauSubscribeTypeCode` | [`CauSubscribeTypeCodeEnum \| null \| undefined`](../../doc/models/cau-subscribe-type-code-enum.md) | Optional | Cau Subscribe Type Code |
+| `cauSubscribeTypeCode` | `unknown \| undefined` | Optional | - |
 | `merchantCode` | `string \| null \| undefined` | Optional | Merchant Code<br><br>**Constraints**: *Maximum Length*: `24` |
+| `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
 ## Example (as JSON)
 
@@ -140,11 +143,7 @@ Ach Product Transaction Information on `expand`
 {
   "processor_version": "1_0_0",
   "title": "My terminal",
-  "payment_method": "cc",
-  "processor": "zgate",
   "mcc": "1111",
-  "tax_surcharge_config": 2,
-  "partner": "standalone",
   "location_id": "11e95f8ec39de8fbdb0a4f1a",
   "vt_clerk_number": true,
   "vt_billing_phone": true,
@@ -193,7 +192,6 @@ Ach Product Transaction Information on `expand`
   "hosted_payment_page_allow": false,
   "surcharge_id": "11e95f8ec39de8fbdb0a4f1a",
   "allow_big_commerce": false,
-  "cau_subscribe_type_id": 0,
   "location_billing_account_id": "11eb88b873980c64a21e5fd2",
   "product_billing_group_id": "nofees",
   "account_number": "12345678",
@@ -229,8 +227,19 @@ Ach Product Transaction Information on `expand`
   "is_secondary_amount_allowed": false,
   "fortis_id": "8149742",
   "product_billing_group_code": "nofees",
-  "cau_subscribe_type_code": 0,
-  "industry_type": "retail"
+  "industry_type": {
+    "key1": "val1",
+    "key2": "val2"
+  },
+  "payment_method": "cash",
+  "processor": {
+    "key1": "val1",
+    "key2": "val2"
+  },
+  "exampleAdditionalProperty": {
+    "key1": "val1",
+    "key2": "val2"
+  }
 }
 ```
 

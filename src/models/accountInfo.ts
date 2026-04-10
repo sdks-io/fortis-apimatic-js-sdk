@@ -5,99 +5,46 @@
  */
 
 import {
-  expandoObject,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
-import { ChAccAgeIndEnum, chAccAgeIndEnumSchema } from './chAccAgeIndEnum.js';
+import { ChAccAgeInd, chAccAgeIndSchema } from './chAccAgeInd.js';
+import { ChAccChangeInd, chAccChangeIndSchema } from './chAccChangeInd.js';
 import {
-  ChAccChangeIndEnum,
-  chAccChangeIndEnumSchema,
-} from './chAccChangeIndEnum.js';
+  ChAccPwChangeInd,
+  chAccPwChangeIndSchema,
+} from './chAccPwChangeInd.js';
+import { PaymentAccInd, paymentAccIndSchema } from './paymentAccInd.js';
 import {
-  ChAccPwChangeIndEnum,
-  chAccPwChangeIndEnumSchema,
-} from './chAccPwChangeIndEnum.js';
+  ShipAddressUsageInd,
+  shipAddressUsageIndSchema,
+} from './shipAddressUsageInd.js';
 import {
-  PaymentAccIndEnum,
-  paymentAccIndEnumSchema,
-} from './paymentAccIndEnum.js';
+  ShipNameIndicator,
+  shipNameIndicatorSchema,
+} from './shipNameIndicator.js';
 import {
-  ShipAddressUsageIndEnum,
-  shipAddressUsageIndEnumSchema,
-} from './shipAddressUsageIndEnum.js';
-import {
-  ShipNameIndicatorEnum,
-  shipNameIndicatorEnumSchema,
-} from './shipNameIndicatorEnum.js';
-import {
-  SuspiciousAccActivityEnum,
-  suspiciousAccActivityEnumSchema,
-} from './suspiciousAccActivityEnum.js';
+  SuspiciousAccActivity,
+  suspiciousAccActivitySchema,
+} from './suspiciousAccActivity.js';
 
 /** This field contains additional information about the Cardholder's account provided by the 3DS Requestor. The field is optional but recommended to include. */
 export interface AccountInfo {
-  /**
-   * Length of time that the cardholder has had the account with the 3DS Requestor.
-   * >01 - No account
-   * >
-   * >02 - Created during this transaction
-   * >
-   * >03 - Less than 30 days
-   * >
-   * >04 - Between 30 and 60 days
-   * >
-   * >05 - More than 60 days
-   * >
-   */
-  chAccAgeInd?: ChAccAgeIndEnum;
+  chAccAgeInd?: ChAccAgeInd;
   /** Date converted into UTC that the cardholder opened the account with the 3DS Requestor. Date format = YYYYMMDD. */
   chAccDate?: string;
-  /**
-   * Length of time since the cardholder's account information with the 3DS Requestor was last changed. Includes Billing or Shipping address, new payment account, or new user(s) added.
-   * >01 - Changed during this transaction
-   * >
-   * >02 - Less than 30 days
-   * >
-   * >03 - 30 - 60 days
-   * >
-   * >04 - More than 60 days
-   * >
-   */
-  chAccChangeInd?: ChAccChangeIndEnum;
+  chAccChangeInd?: ChAccChangeInd;
   /** Date converted into UTC that the cardholder's account with the 3DS Requestor was last changed. Including Billing or Shipping address, new payment account, or new user(s) added. Date format = YYYYMMDD. */
   chAccChange?: string;
-  /**
-   * Length of time since the cardholder's account with the 3DS Requestor had a password change or account reset.
-   * >01 - No change
-   * >
-   * >02 - Changed during this transaction
-   * >
-   * >03 - Less than 30 days
-   * >
-   * >04 - 30 - 60 days
-   * >
-   * >05 - More than 60 days
-   * >
-   */
-  chAccPwChangeInd?: ChAccPwChangeIndEnum;
+  chAccPwChangeInd?: ChAccPwChangeInd;
   /** Date converted into UTC that cardholder's account with the 3DS Requestor had a password change or account reset. Date format must be YYYYMMDD. */
   chAccPwChange?: string;
-  /**
-   * Indicates when the shipping address used for this transaction was first used with the 3DS Requestor.
-   * >01 - This transaction
-   * >
-   * >02 - Less than 30 days
-   * >
-   * >03 - 30 - 60 days
-   * >
-   * >04 - More than 60 days
-   * >
-   */
-  shipAddressUsageInd?: ShipAddressUsageIndEnum;
+  shipAddressUsageInd?: ShipAddressUsageInd;
   /** Date converted into UTC when the shipping address used for this transaction was first used with the 3DS Requestor. Date format must be YYYYMMDD. */
   shipAddressUsage?: string;
   /** Number of transactions (successful and abandoned) for this cardholder account with the 3DS Requestor across all payment accounts in the previous 24 hours. */
@@ -108,36 +55,9 @@ export interface AccountInfo {
   provisionAttemptsDay?: number;
   /** Number of purchases with this cardholder account during the previous six months. */
   nbPurchaseAccount?: number;
-  /**
-   * Indicates whether the 3DS Requestor has experienced suspicious activity including previous fraud) on the cardholder account.
-   * >01 - No suspicious activity has been observed
-   * >
-   * >02 - Suspicious activity has been observed
-   * >
-   */
-  suspiciousAccActivity?: SuspiciousAccActivityEnum;
-  /**
-   * Indicates if the Cardholder Name on the account is identical to the shipping Name used for this transaction.
-   * >01 - Account Name identical to shipping Name
-   * >
-   * >02 - Account Name different than shipping Name
-   * >
-   */
-  shipNameIndicator?: ShipNameIndicatorEnum;
-  /**
-   * Indicates the length of time that the payment account was enrolled in the cardholder's account with the 3DS Requestor.
-   * >01 - No account (guest check-out)
-   * >
-   * >02 - During this transaction
-   * >
-   * >03 - Less than 30 days
-   * >
-   * >04 - 30 - 60 days
-   * >
-   * >05 - More than 60 days
-   * >
-   */
-  paymentAccInd?: PaymentAccIndEnum;
+  suspiciousAccActivity?: SuspiciousAccActivity;
+  shipNameIndicator?: ShipNameIndicator;
+  paymentAccInd?: PaymentAccInd;
   /** Date converted into UTC that the payment account was enrolled in the cardholder's account with the 3DS Requestor. Date format must be YYYYMMDD. */
   paymentAccAge?: string;
   /**
@@ -145,37 +65,41 @@ export interface AccountInfo {
    * This field is supported in Starting from EMV 3DS 2.3.1 and later.
    */
   chAccReqId?: string | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const accountInfoSchema: Schema<AccountInfo> = expandoObject({
-  chAccAgeInd: ['ch_acc_age_ind', optional(chAccAgeIndEnumSchema)],
-  chAccDate: ['ch_acc_date', optional(string())],
-  chAccChangeInd: ['ch_acc_change_ind', optional(chAccChangeIndEnumSchema)],
-  chAccChange: ['ch_acc_change', optional(string())],
-  chAccPwChangeInd: [
-    'ch_acc_pw_change_ind',
-    optional(chAccPwChangeIndEnumSchema),
-  ],
-  chAccPwChange: ['ch_acc_pw_change', optional(string())],
-  shipAddressUsageInd: [
-    'ship_address_usage_ind',
-    optional(shipAddressUsageIndEnumSchema),
-  ],
-  shipAddressUsage: ['ship_address_usage', optional(string())],
-  txnActivityDay: ['txn_activity_day', optional(number())],
-  txnActivityYear: ['txn_activity_year', optional(number())],
-  provisionAttemptsDay: ['provision_attempts_day', optional(number())],
-  nbPurchaseAccount: ['nb_purchase_account', optional(number())],
-  suspiciousAccActivity: [
-    'suspicious_acc_activity',
-    optional(suspiciousAccActivityEnumSchema),
-  ],
-  shipNameIndicator: [
-    'ship_name_indicator',
-    optional(shipNameIndicatorEnumSchema),
-  ],
-  paymentAccInd: ['payment_acc_ind', optional(paymentAccIndEnumSchema)],
-  paymentAccAge: ['payment_acc_age', optional(string())],
-  chAccReqId: ['ch_acc_req_id', optional(nullable(string()))],
-});
+export const accountInfoSchema: Schema<AccountInfo> = typedExpandoObject(
+  {
+    chAccAgeInd: ['ch_acc_age_ind', optional(chAccAgeIndSchema)],
+    chAccDate: ['ch_acc_date', optional(string())],
+    chAccChangeInd: ['ch_acc_change_ind', optional(chAccChangeIndSchema)],
+    chAccChange: ['ch_acc_change', optional(string())],
+    chAccPwChangeInd: [
+      'ch_acc_pw_change_ind',
+      optional(chAccPwChangeIndSchema),
+    ],
+    chAccPwChange: ['ch_acc_pw_change', optional(string())],
+    shipAddressUsageInd: [
+      'ship_address_usage_ind',
+      optional(shipAddressUsageIndSchema),
+    ],
+    shipAddressUsage: ['ship_address_usage', optional(string())],
+    txnActivityDay: ['txn_activity_day', optional(number())],
+    txnActivityYear: ['txn_activity_year', optional(number())],
+    provisionAttemptsDay: ['provision_attempts_day', optional(number())],
+    nbPurchaseAccount: ['nb_purchase_account', optional(number())],
+    suspiciousAccActivity: [
+      'suspicious_acc_activity',
+      optional(suspiciousAccActivitySchema),
+    ],
+    shipNameIndicator: [
+      'ship_name_indicator',
+      optional(shipNameIndicatorSchema),
+    ],
+    paymentAccInd: ['payment_acc_ind', optional(paymentAccIndSchema)],
+    paymentAccAge: ['payment_acc_age', optional(string())],
+    chAccReqId: ['ch_acc_req_id', optional(nullable(string()))],
+  },
+  'additionalProperties',
+  optional(unknown())
+);

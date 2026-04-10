@@ -5,12 +5,13 @@
  */
 
 import {
-  expandoObject,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 
 /** Payment Recurring Notification Information on `expand` */
@@ -29,10 +30,10 @@ export interface PaymentRecurringNotification {
   modifiedTs?: number | null;
   /** Last User ID that updated the register */
   modifiedUserId?: string | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const paymentRecurringNotificationSchema: Schema<PaymentRecurringNotification> = expandoObject(
+export const paymentRecurringNotificationSchema: Schema<PaymentRecurringNotification> = typedExpandoObject(
   {
     id: ['id', optional(string())],
     declinedTransactionId: [
@@ -47,5 +48,7 @@ export const paymentRecurringNotificationSchema: Schema<PaymentRecurringNotifica
     createdUserId: ['created_user_id', optional(nullable(string()))],
     modifiedTs: ['modified_ts', optional(nullable(number()))],
     modifiedUserId: ['modified_user_id', optional(nullable(string()))],
-  }
+  },
+  'additionalProperties',
+  optional(unknown())
 );

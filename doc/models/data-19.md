@@ -1,6 +1,8 @@
 
 # Data 19
 
+*This model accepts additional fields of type unknown.*
+
 ## Structure
 
 `Data19`
@@ -15,6 +17,7 @@
 | `success` | `boolean \| undefined` | Optional | Success |
 | `smsSuccess` | `boolean \| undefined` | Optional | SMS Success |
 | `email` | `string \| null \| undefined` | Optional | Email<br><br>**Constraints**: *Maximum Length*: `64` |
+| `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
 ## Example (as JSON)
 
@@ -25,7 +28,11 @@
   "sms_log_id": "11e95f8ec39de8fbdb0a4f1a",
   "success": true,
   "sms_success": true,
-  "email": "email@domain.com"
+  "email": "email@domain.com",
+  "exampleAdditionalProperty": {
+    "key1": "val1",
+    "key2": "val2"
+  }
 }
 ```
 

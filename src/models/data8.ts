@@ -7,89 +7,49 @@
 import {
   array,
   boolean,
-  expandoObject,
   lazy,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
-import { AchSecCodeEnum, achSecCodeEnumSchema } from './achSecCodeEnum.js';
-import { ActionEnum, actionEnumSchema } from './actionEnum.js';
-import {
-  Data8AllowPartialAuthorizationOverride,
-  data8AllowPartialAuthorizationOverrideSchema,
-} from './containers/data8AllowPartialAuthorizationOverride.js';
-import {
-  Data8AutoDeclineCvvOverride,
-  data8AutoDeclineCvvOverrideSchema,
-} from './containers/data8AutoDeclineCvvOverride.js';
-import {
-  Data8AutoDeclineStreetOverride,
-  data8AutoDeclineStreetOverrideSchema,
-} from './containers/data8AutoDeclineStreetOverride.js';
-import {
-  Data8AutoDeclineZipOverride,
-  data8AutoDeclineZipOverrideSchema,
-} from './containers/data8AutoDeclineZipOverride.js';
-import {
-  Data8BankFundedOnlyOverride,
-  data8BankFundedOnlyOverrideSchema,
-} from './containers/data8BankFundedOnlyOverride.js';
-import {
-  Data8SaveAccount,
-  data8SaveAccountSchema,
-} from './containers/data8SaveAccount.js';
-import {
-  Data8SaveAccountTitle,
-  data8SaveAccountTitleSchema,
-} from './containers/data8SaveAccountTitle.js';
-import {
-  Data8SecondaryAmount,
-  data8SecondaryAmountSchema,
-} from './containers/data8SecondaryAmount.js';
-import {
-  Data8TaxAmount,
-  data8TaxAmountSchema,
-} from './containers/data8TaxAmount.js';
-import { Data8Title, data8TitleSchema } from './containers/data8Title.js';
 import { Method3, method3Schema } from './method3.js';
 
 export interface Data8 {
-  /** The transaction action to be performed with the transaction intention. `sale`, `auth-only`, `avs-only`, `tokenization`. */
-  action?: ActionEnum | null;
+  action?: unknown;
   digitalWalletsOnly?: boolean;
   /** By default the system will try to offer all the availables payment methods from your account. However, if you need to display only cc or ach only use the corresponding product transaction id. */
   methods?: Method3[];
   /** The total transaction amount to be charged with the transaction intention. Allowed on the actions: `sale`, `auth-only`, `refund` */
   amount?: number;
   /** Amount of Sales Tax. If supplied, this amount should be already included in the transaction amount. Allowed on the actions: `sale`, `auth-only`, `refund` */
-  taxAmount?: Data8TaxAmount;
+  taxAmount?: number;
   /** secondary_amount is used as a mechanism for partners to collect platform or SaAs fees at a transaction level. This field is intended for use with ISV integrations not standalone merchant integrations. Allowed on the actions: `sale`, `auth-only`. */
-  secondaryAmount?: Data8SecondaryAmount;
+  secondaryAmount?: number;
   /** Location ID */
   locationId?: string | null;
   /** Contact ID */
   contactId?: string | null;
   /** Specifies to tokenize card/bank information within the transaction. Allowed on the actions: `sale`, `auth-only`, `avs-only`, `refund`. Do not include with `tokeniation` action. */
-  saveAccount?: Data8SaveAccount;
+  saveAccount?: boolean;
   /** Specifies to tokenize card/bank information within the transaction. Allowed on the actions: `sale`, `auth-only`, `avs-only`, `refund`. Do not include with `tokeniation` action. */
-  saveAccountTitle?: Data8SaveAccountTitle;
+  saveAccountTitle?: string;
   /** A title for the token. */
-  title?: Data8Title;
-  /** SEC code for the transaction if it's an ACH transaction. */
-  achSecCode?: AchSecCodeEnum | null;
+  title?: string;
+  achSecCode?: unknown;
   /** Bank Funded Only Override. Force the use of a bank funded debit card on debit repayment type transactions. */
-  bankFundedOnlyOverride?: Data8BankFundedOnlyOverride;
+  bankFundedOnlyOverride?: boolean;
   /** Allow partial Authorization Override. Must have Fortis approval for production access. */
-  allowPartialAuthorizationOverride?: Data8AllowPartialAuthorizationOverride;
+  allowPartialAuthorizationOverride?: boolean;
   /** Auto Decline Cvv Override */
-  autoDeclineCvvOverride?: Data8AutoDeclineCvvOverride;
+  autoDeclineCvvOverride?: boolean;
   /** Auto Decline Street Override */
-  autoDeclineStreetOverride?: Data8AutoDeclineStreetOverride;
+  autoDeclineStreetOverride?: boolean;
   /** Auto Decline Zip Override */
-  autoDeclineZipOverride?: Data8AutoDeclineZipOverride;
+  autoDeclineZipOverride?: boolean;
   /** A custom text message that displays after the payment is processed. */
   message?: string | null;
   /**
@@ -98,47 +58,48 @@ export interface Data8 {
    * > Do not store for long term use.
    */
   clientToken?: string;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
 export const data8Schema: Schema<Data8> = lazy(() =>
-  expandoObject({
-    action: ['action', optional(nullable(actionEnumSchema))],
-    digitalWalletsOnly: ['digitalWalletsOnly', optional(boolean())],
-    methods: ['methods', optional(array(method3Schema))],
-    amount: ['amount', optional(number())],
-    taxAmount: ['tax_amount', optional(data8TaxAmountSchema)],
-    secondaryAmount: ['secondary_amount', optional(data8SecondaryAmountSchema)],
-    locationId: ['location_id', optional(nullable(string()))],
-    contactId: ['contact_id', optional(nullable(string()))],
-    saveAccount: ['save_account', optional(data8SaveAccountSchema)],
-    saveAccountTitle: [
-      'save_account_title',
-      optional(data8SaveAccountTitleSchema),
-    ],
-    title: ['title', optional(data8TitleSchema)],
-    achSecCode: ['ach_sec_code', optional(nullable(achSecCodeEnumSchema))],
-    bankFundedOnlyOverride: [
-      'bank_funded_only_override',
-      optional(data8BankFundedOnlyOverrideSchema),
-    ],
-    allowPartialAuthorizationOverride: [
-      'allow_partial_authorization_override',
-      optional(data8AllowPartialAuthorizationOverrideSchema),
-    ],
-    autoDeclineCvvOverride: [
-      'auto_decline_cvv_override',
-      optional(data8AutoDeclineCvvOverrideSchema),
-    ],
-    autoDeclineStreetOverride: [
-      'auto_decline_street_override',
-      optional(data8AutoDeclineStreetOverrideSchema),
-    ],
-    autoDeclineZipOverride: [
-      'auto_decline_zip_override',
-      optional(data8AutoDeclineZipOverrideSchema),
-    ],
-    message: ['message', optional(nullable(string()))],
-    clientToken: ['client_token', optional(string())],
-  })
+  typedExpandoObject(
+    {
+      action: ['action', optional(unknown())],
+      digitalWalletsOnly: ['digitalWalletsOnly', optional(boolean())],
+      methods: ['methods', optional(array(method3Schema))],
+      amount: ['amount', optional(number())],
+      taxAmount: ['tax_amount', optional(number())],
+      secondaryAmount: ['secondary_amount', optional(number())],
+      locationId: ['location_id', optional(nullable(string()))],
+      contactId: ['contact_id', optional(nullable(string()))],
+      saveAccount: ['save_account', optional(boolean())],
+      saveAccountTitle: ['save_account_title', optional(string())],
+      title: ['title', optional(string())],
+      achSecCode: ['ach_sec_code', optional(unknown())],
+      bankFundedOnlyOverride: [
+        'bank_funded_only_override',
+        optional(boolean()),
+      ],
+      allowPartialAuthorizationOverride: [
+        'allow_partial_authorization_override',
+        optional(boolean()),
+      ],
+      autoDeclineCvvOverride: [
+        'auto_decline_cvv_override',
+        optional(boolean()),
+      ],
+      autoDeclineStreetOverride: [
+        'auto_decline_street_override',
+        optional(boolean()),
+      ],
+      autoDeclineZipOverride: [
+        'auto_decline_zip_override',
+        optional(boolean()),
+      ],
+      message: ['message', optional(nullable(string()))],
+      clientToken: ['client_token', optional(string())],
+    },
+    'additionalProperties',
+    optional(unknown())
+  )
 );

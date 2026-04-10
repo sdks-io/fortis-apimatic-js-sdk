@@ -10,23 +10,23 @@ const usersController = new UsersController(client);
 
 ## Methods
 
-* [Create a New API Key](../../doc/controllers/users.md#create-a-new-api-key)
-* [Create a New User](../../doc/controllers/users.md#create-a-new-user)
-* [List All User](../../doc/controllers/users.md#list-all-user)
-* [Delete a User Record](../../doc/controllers/users.md#delete-a-user-record)
-* [View Single User Record](../../doc/controllers/users.md#view-single-user-record)
-* [Update a User Record](../../doc/controllers/users.md#update-a-user-record)
-* [View Self Record](../../doc/controllers/users.md#view-self-record)
-* [Remove Verification](../../doc/controllers/users.md#remove-verification)
-* [Send Verification](../../doc/controllers/users.md#send-verification)
+* [Createanew AP Ikey](../../doc/controllers/users.md#createanew-ap-ikey)
+* [Createanewuser](../../doc/controllers/users.md#createanewuser)
+* [Listall User](../../doc/controllers/users.md#listall-user)
+* [Deleteauserrecord](../../doc/controllers/users.md#deleteauserrecord)
+* [Viewsingleuserrecord](../../doc/controllers/users.md#viewsingleuserrecord)
+* [Updateauserrecord](../../doc/controllers/users.md#updateauserrecord)
+* [Viewselfrecord](../../doc/controllers/users.md#viewselfrecord)
+* [Removeverification](../../doc/controllers/users.md#removeverification)
+* [Sendverification](../../doc/controllers/users.md#sendverification)
 
 
-# Create a New API Key
+# Createanew AP Ikey
 
 ```ts
-async createANewAPIKey(
+async createanewApIkey(
   userId: string,
-  expand?: Expand117Enum[],
+  expand?: Expand117[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseUserApiKey>>
 ```
@@ -36,7 +36,7 @@ async createANewAPIKey(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `userId` | `string` | Template, Required | User ID<br><br>**Constraints**: *Pattern*: `^(([0-9a-fA-F\-]{24,36})\|(([0-9a-fA-F]{8})-(([0-9a-fA-F]{4}\-){3})([0-9a-fA-F]{12})))$` |
-| `expand` | [`Expand117Enum[] \| undefined`](../../doc/models/expand-117-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand117[] \| undefined`](../../doc/models/expand-117.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -49,7 +49,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 const userId = '11e95f8ec39de8fbdb0a4f1a';
 
 try {
-  const response = await usersController.createANewAPIKey(userId);
+  const response = await usersController.createanewApIkey(userId);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -68,7 +68,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     }
   }
@@ -90,15 +90,15 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 
 
-# Create a New User
+# Createanewuser
 
 ```ts
-async createANewUser(
+async createanewuser(
   body: V1UsersRequest,
-  expand?: Expand117Enum[],
+  expand?: Expand117[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseUser>>
 ```
@@ -108,7 +108,7 @@ async createANewUser(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `body` | [`V1UsersRequest`](../../doc/models/v1-users-request.md) | Body, Required | - |
-| `expand` | [`Expand117Enum[] \| undefined`](../../doc/models/expand-117-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand117[] \| undefined`](../../doc/models/expand-117.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -123,7 +123,7 @@ const body: V1UsersRequest = {
   lastName: 'Smith',
   primaryLocationId: '11e95f8ec39de8fbdb0a4f1a',
   username: '{user_name}',
-  userTypeCode: UserTypeCodeEnum.Enum100,
+  userTypeCode: UserTypeCode.Enum600,
   accountNumber: '5454545454545454',
   brandingDomainUrl: '{branding_domain_url}',
   cellPhone: '3339998822',
@@ -142,13 +142,12 @@ const body: V1UsersRequest = {
   userApiKey: '234bas8dfn8238f923w2',
   zip: '48375',
   locationId: '11e95f8ec39de8fbdb0a4f1a',
-  statusCode: StatusCodeEnum.Enum1,
   apiOnly: false,
   isInvitation: false,
 };
 
 try {
-  const response = await usersController.createANewUser(body);
+  const response = await usersController.createanewuser(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -167,7 +166,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -564,21 +563,21 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# List All User
+# Listall User
 
 ```ts
-async listAllUser(
-  page?: Page,
+async listallUser(
+  page?: Page1,
   order?: Order21[],
   filterBy?: FilterBy[],
-  expand?: Expand117Enum[],
-  format?: Format1Enum,
+  expand?: Expand117[],
+  format?: Format1,
   typeahead?: string,
-  fields?: Field60Enum[],
+  fields?: Field60[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseUsersCollection>>
 ```
@@ -587,13 +586,13 @@ async listAllUser(
 
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
-| `page` | [`Page \| undefined`](../../doc/models/page.md) | Query, Optional | Use this field to specify paginate your results, by using page size and number. You can use one of the following methods:<br><br>> /endpoint?page={ "number": 1, "size": 50 }<br>> <br>> /endpoint?page[number]=1&page[size]=50 |
+| `page` | [`Page1 \| undefined`](../../doc/models/page-1.md) | Query, Optional | Use this field to specify paginate your results, by using page size and number. You can use one of the following methods:<br><br>> /endpoint?page={ "number": 1, "size": 50 }<br>> <br>> /endpoint?page[number]=1&page[size]=50 |
 | `order` | [`Order21[] \| undefined`](../../doc/models/order-21.md) | Query, Optional | Criteria used in query string parameters to order results.  Most fields from the endpoint results can be used as a `key`.  Unsupported fields or operators will return a `412`.  Must be encoded, or use syntax that does not require encoding.<br><br>> /endpoint?order[0][key]=created_ts&order[0][operator]=asc<br>> <br>> /endpoint?order=[{ "key": "created_ts", "operator": "asc"}]<br>> <br>> /endpoint?order=[{ "key": "balance", "operator": "desc"},{ "key": "created_ts", "operator": "asc"}]<br><br>**Constraints**: *Minimum Items*: `1` |
 | `filterBy` | [`FilterBy[] \| undefined`](../../doc/models/filter-by.md) | Query, Optional | Filter criteria that can be used in query string parameters.  Most fields from the endpoint results can be used as a `key`.  Unsupported fields or operators will return a `412`. Must be encoded, or use syntax that does not require encoding.<br><br>> ?filter_by[0][key]=first_name&filter_by[0][operator]==&filter_by[0][value]=Steve<br>> <br>> /endpoint?filter_by=[{ "key": "first_name", "operator": "=", "value": "Fred" }]<br>> <br>> /endpoint?filter_by=[{ "key": "account_type", "operator": "=", "value": "VISA" }]<br>> <br>> /endpoint?filter_by=[{ "key": "created_ts", "operator": ">=", "value": "946702799" }, { "key": "created_ts", "operator": "<=", value: "1695061891" }]<br>> <br>> /endpoint?filter_by=[{ "key": "last_name", "operator": "IN", "value": "Williams,Brown,Allman" }]<br><br>**Constraints**: *Minimum Items*: `1` |
-| `expand` | [`Expand117Enum[] \| undefined`](../../doc/models/expand-117-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
-| `format` | [`Format1Enum \| undefined`](../../doc/models/format-1-enum.md) | Query, Optional | Reporting format, valid values: csv, tsv |
+| `expand` | [`Expand117[] \| undefined`](../../doc/models/expand-117.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
+| `format` | [`Format1 \| undefined`](../../doc/models/format-1.md) | Query, Optional | Reporting format, valid values: csv, tsv |
 | `typeahead` | `string \| undefined` | Query, Optional | You can use any `field_name` from this endpoint results to order the list using the value provided as filter for the same `field_name`. It will be ordered using the following rules: 1) Exact match, 2) Starts with, 3) Contains.<br><br>> /endpoint?filter={ "field_name": "Value" }&_typeahead=field_name |
-| `fields` | [`Field60Enum[] \| undefined`](../../doc/models/field-60-enum.md) | Query, Optional | You can use any `field_name` from this endpoint results to filter the list of fields returned on the response. |
+| `fields` | [`Field60[] \| undefined`](../../doc/models/field-60.md) | Query, Optional | You can use any `field_name` from this endpoint results to filter the list of fields returned on the response. |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -603,7 +602,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 ## Example Usage
 
 ```ts
-const page: Page = {
+const page: Page1 = {
   number: 1,
   size: 50,
 };
@@ -611,20 +610,20 @@ const page: Page = {
 const order: Order21[] = [
   {
     key: 'first_name',
-    operator: OperatorEnum.Asc,
+    operator: Operator.Asc,
   }
 ];
 
 const filterBy: FilterBy[] = [
   {
     key: 'first_name',
-    operator: Operator1Enum.Enum1,
+    operator: Operator1.Enum1,
     value: 'Fred',
   }
 ];
 
 try {
-  const response = await usersController.listAllUser(
+  const response = await usersController.listallUser(
     page,
     order,
     filterBy
@@ -647,7 +646,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     }
   }
@@ -1067,13 +1066,13 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 
 
-# Delete a User Record
+# Deleteauserrecord
 
 ```ts
-async deleteAUserRecord(
+async deleteauserrecord(
   userId: string,
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseUser>>
@@ -1096,7 +1095,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 const userId = '11e95f8ec39de8fbdb0a4f1a';
 
 try {
-  const response = await usersController.deleteAUserRecord(userId);
+  const response = await usersController.deleteauserrecord(userId);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -1115,7 +1114,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     }
   }
@@ -1510,16 +1509,16 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 
 
-# View Single User Record
+# Viewsingleuserrecord
 
 ```ts
-async viewSingleUserRecord(
+async viewsingleuserrecord(
   userId: string,
-  expand?: Expand117Enum[],
-  fields?: Field60Enum[],
+  expand?: Expand117[],
+  fields?: Field60[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseUser>>
 ```
@@ -1529,8 +1528,8 @@ async viewSingleUserRecord(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `userId` | `string` | Template, Required | User ID<br><br>**Constraints**: *Pattern*: `^(([0-9a-fA-F\-]{24,36})\|(([0-9a-fA-F]{8})-(([0-9a-fA-F]{4}\-){3})([0-9a-fA-F]{12})))$` |
-| `expand` | [`Expand117Enum[] \| undefined`](../../doc/models/expand-117-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
-| `fields` | [`Field60Enum[] \| undefined`](../../doc/models/field-60-enum.md) | Query, Optional | You can use any `field_name` from this endpoint results to filter the list of fields returned on the response. |
+| `expand` | [`Expand117[] \| undefined`](../../doc/models/expand-117.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
+| `fields` | [`Field60[] \| undefined`](../../doc/models/field-60.md) | Query, Optional | You can use any `field_name` from this endpoint results to filter the list of fields returned on the response. |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -1543,7 +1542,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 const userId = '11e95f8ec39de8fbdb0a4f1a';
 
 try {
-  const response = await usersController.viewSingleUserRecord(userId);
+  const response = await usersController.viewsingleuserrecord(userId);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -1562,7 +1561,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     }
   }
@@ -1957,16 +1956,16 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 
 
-# Update a User Record
+# Updateauserrecord
 
 ```ts
-async updateAUserRecord(
+async updateauserrecord(
   userId: string,
   body: V1UsersRequest1,
-  expand?: Expand117Enum[],
+  expand?: Expand117[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseUser>>
 ```
@@ -1977,7 +1976,7 @@ async updateAUserRecord(
 |  --- | --- | --- | --- |
 | `userId` | `string` | Template, Required | User ID<br><br>**Constraints**: *Pattern*: `^(([0-9a-fA-F\-]{24,36})\|(([0-9a-fA-F]{8})-(([0-9a-fA-F]{4}\-){3})([0-9a-fA-F]{12})))$` |
 | `body` | [`V1UsersRequest1`](../../doc/models/v1-users-request-1.md) | Body, Required | - |
-| `expand` | [`Expand117Enum[] \| undefined`](../../doc/models/expand-117-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand117[] \| undefined`](../../doc/models/expand-117.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -2010,16 +2009,14 @@ const body: V1UsersRequest1 = {
   tz: 'America/New_York',
   username: '{user_name}',
   userApiKey: '234bas8dfn8238f923w2',
-  userTypeCode: UserTypeCodeEnum.Enum100,
   zip: '48375',
   locationId: '11e95f8ec39de8fbdb0a4f1a',
-  statusCode: StatusCodeEnum.Enum1,
   apiOnly: false,
   isInvitation: false,
 };
 
 try {
-  const response = await usersController.updateAUserRecord(
+  const response = await usersController.updateauserrecord(
     userId,
     body
   );
@@ -2041,7 +2038,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -2438,16 +2435,16 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# View Self Record
+# Viewselfrecord
 
 ```ts
-async viewSelfRecord(
-  expand?: Expand117Enum[],
-  fields?: Field60Enum[],
+async viewselfrecord(
+  expand?: Expand117[],
+  fields?: Field60[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseUser>>
 ```
@@ -2456,8 +2453,8 @@ async viewSelfRecord(
 
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
-| `expand` | [`Expand117Enum[] \| undefined`](../../doc/models/expand-117-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
-| `fields` | [`Field60Enum[] \| undefined`](../../doc/models/field-60-enum.md) | Query, Optional | You can use any `field_name` from this endpoint results to filter the list of fields returned on the response. |
+| `expand` | [`Expand117[] \| undefined`](../../doc/models/expand-117.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
+| `fields` | [`Field60[] \| undefined`](../../doc/models/field-60.md) | Query, Optional | You can use any `field_name` from this endpoint results to filter the list of fields returned on the response. |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -2468,7 +2465,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 
 ```ts
 try {
-  const response = await usersController.viewSelfRecord();
+  const response = await usersController.viewselfrecord();
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -2487,7 +2484,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     }
   }
@@ -2882,15 +2879,15 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 
 
-# Remove Verification
+# Removeverification
 
 Remove the pending user
 
 ```ts
-async removeVerification(
+async removeverification(
   userId: string,
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseRemoveVerification>>
@@ -2913,7 +2910,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 const userId = 'user_id8';
 
 try {
-  const response = await usersController.removeVerification(userId);
+  const response = await usersController.removeverification(userId);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -2932,7 +2929,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     }
   }
@@ -2957,15 +2954,15 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 
 
-# Send Verification
+# Sendverification
 
 Send an verification email to the pending user
 
 ```ts
-async sendVerification(
+async sendverification(
   userId: string,
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseSendVerification>>
@@ -2988,7 +2985,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 const userId = 'user_id8';
 
 try {
-  const response = await usersController.sendVerification(userId);
+  const response = await usersController.sendverification(userId);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -3007,7 +3004,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     }
   }
@@ -3032,5 +3029,5 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 

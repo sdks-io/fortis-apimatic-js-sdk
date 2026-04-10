@@ -6,21 +6,18 @@
 
 import {
   boolean,
-  expandoObject,
   lazy,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
-import { Address2, address2Schema } from './address2.js';
-import { StatusCodeEnum, statusCodeEnumSchema } from './statusCodeEnum.js';
-import { UiPrefs, uiPrefsSchema } from './uiPrefs.js';
-import {
-  UserTypeCodeEnum,
-  userTypeCodeEnumSchema,
-} from './userTypeCodeEnum.js';
+import { Address3, address3Schema } from './address3.js';
+import { UiPrefs1, uiPrefs1Schema } from './uiPrefs1.js';
+import { UserTypeCode, userTypeCodeSchema } from './userTypeCode.js';
 
 /** Modified User Information on `expand` */
 export interface ModifiedUser {
@@ -62,16 +59,14 @@ export interface ModifiedUser {
   termsConditionCode?: string | null;
   /** Time zone */
   tz?: string;
-  /** Ui Prefs */
-  uiPrefs?: UiPrefs;
+  uiPrefs?: UiPrefs1;
   /** Username */
   username?: string;
   /** User Api Key */
   userApiKey?: string | null;
   /** User Hash Key */
   userHashKey?: string | null;
-  /** User Type */
-  userTypeCode?: UserTypeCodeEnum;
+  userTypeCode?: UserTypeCode;
   /** Password */
   password?: string | null;
   /** Zip */
@@ -82,14 +77,12 @@ export interface ModifiedUser {
   contactApiId?: string | null;
   /** Primary LocationApi ID */
   primaryLocationApiId?: string | null;
-  /** Status Code */
-  statusCode?: StatusCodeEnum | null;
+  statusCode?: unknown;
   /** API Only */
   apiOnly?: boolean;
   /** Is Invitation */
   isInvitation?: boolean;
-  /** Address */
-  address?: Address2;
+  address?: Address3;
   /** User ID */
   id?: string;
   /** Status */
@@ -118,66 +111,73 @@ export interface ModifiedUser {
   sftpAccess?: boolean;
   /** Log Api Response Body */
   logApiResponseBodyTs?: number | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
 export const modifiedUserSchema: Schema<ModifiedUser> = lazy(() =>
-  expandoObject({
-    accountNumber: ['account_number', optional(nullable(string()))],
-    brandingDomainUrl: ['branding_domain_url', optional(nullable(string()))],
-    cellPhone: ['cell_phone', optional(nullable(string()))],
-    companyName: ['company_name', optional(nullable(string()))],
-    contactId: ['contact_id', optional(nullable(string()))],
-    dateOfBirth: ['date_of_birth', optional(nullable(string()))],
-    domainId: ['domain_id', optional(nullable(string()))],
-    email: ['email', optional(string())],
-    emailTrxReceipt: ['email_trx_receipt', optional(boolean())],
-    homePhone: ['home_phone', optional(nullable(string()))],
-    firstName: ['first_name', optional(nullable(string()))],
-    lastName: ['last_name', optional(string())],
-    locale: ['locale', optional(nullable(string()))],
-    officePhone: ['office_phone', optional(nullable(string()))],
-    officeExtPhone: ['office_ext_phone', optional(nullable(string()))],
-    primaryLocationId: ['primary_location_id', optional(string())],
-    requiresNewPassword: [
-      'requires_new_password',
-      optional(nullable(string())),
-    ],
-    termsConditionCode: ['terms_condition_code', optional(nullable(string()))],
-    tz: ['tz', optional(string())],
-    uiPrefs: ['ui_prefs', optional(uiPrefsSchema)],
-    username: ['username', optional(string())],
-    userApiKey: ['user_api_key', optional(nullable(string()))],
-    userHashKey: ['user_hash_key', optional(nullable(string()))],
-    userTypeCode: ['user_type_code', optional(userTypeCodeEnumSchema)],
-    password: ['password', optional(nullable(string()))],
-    zip: ['zip', optional(nullable(string()))],
-    locationId: ['location_id', optional(nullable(string()))],
-    contactApiId: ['contact_api_id', optional(nullable(string()))],
-    primaryLocationApiId: [
-      'primary_location_api_id',
-      optional(nullable(string())),
-    ],
-    statusCode: ['status_code', optional(nullable(statusCodeEnumSchema))],
-    apiOnly: ['api_only', optional(boolean())],
-    isInvitation: ['is_invitation', optional(boolean())],
-    address: ['address', optional(address2Schema)],
-    id: ['id', optional(string())],
-    status: ['status', optional(boolean())],
-    loginAttempts: ['login_attempts', optional(number())],
-    lastLoginTs: ['last_login_ts', optional(number())],
-    createdTs: ['created_ts', optional(number())],
-    modifiedTs: ['modified_ts', optional(number())],
-    createdUserId: ['created_user_id', optional(string())],
-    termsAcceptedTs: ['terms_accepted_ts', optional(nullable(number()))],
-    termsAgreeIp: ['terms_agree_ip', optional(nullable(string()))],
-    currentDateTime: ['current_date_time', optional(string())],
-    currentLoginIp: ['current_login_ip', optional(nullable(string()))],
-    currentLogin: ['current_login', optional(nullable(number()))],
-    sftpAccess: ['sftp_access', optional(boolean())],
-    logApiResponseBodyTs: [
-      'log_api_response_body_ts',
-      optional(nullable(number())),
-    ],
-  })
+  typedExpandoObject(
+    {
+      accountNumber: ['account_number', optional(nullable(string()))],
+      brandingDomainUrl: ['branding_domain_url', optional(nullable(string()))],
+      cellPhone: ['cell_phone', optional(nullable(string()))],
+      companyName: ['company_name', optional(nullable(string()))],
+      contactId: ['contact_id', optional(nullable(string()))],
+      dateOfBirth: ['date_of_birth', optional(nullable(string()))],
+      domainId: ['domain_id', optional(nullable(string()))],
+      email: ['email', optional(string())],
+      emailTrxReceipt: ['email_trx_receipt', optional(boolean())],
+      homePhone: ['home_phone', optional(nullable(string()))],
+      firstName: ['first_name', optional(nullable(string()))],
+      lastName: ['last_name', optional(string())],
+      locale: ['locale', optional(nullable(string()))],
+      officePhone: ['office_phone', optional(nullable(string()))],
+      officeExtPhone: ['office_ext_phone', optional(nullable(string()))],
+      primaryLocationId: ['primary_location_id', optional(string())],
+      requiresNewPassword: [
+        'requires_new_password',
+        optional(nullable(string())),
+      ],
+      termsConditionCode: [
+        'terms_condition_code',
+        optional(nullable(string())),
+      ],
+      tz: ['tz', optional(string())],
+      uiPrefs: ['ui_prefs', optional(uiPrefs1Schema)],
+      username: ['username', optional(string())],
+      userApiKey: ['user_api_key', optional(nullable(string()))],
+      userHashKey: ['user_hash_key', optional(nullable(string()))],
+      userTypeCode: ['user_type_code', optional(userTypeCodeSchema)],
+      password: ['password', optional(nullable(string()))],
+      zip: ['zip', optional(nullable(string()))],
+      locationId: ['location_id', optional(nullable(string()))],
+      contactApiId: ['contact_api_id', optional(nullable(string()))],
+      primaryLocationApiId: [
+        'primary_location_api_id',
+        optional(nullable(string())),
+      ],
+      statusCode: ['status_code', optional(unknown())],
+      apiOnly: ['api_only', optional(boolean())],
+      isInvitation: ['is_invitation', optional(boolean())],
+      address: ['address', optional(address3Schema)],
+      id: ['id', optional(string())],
+      status: ['status', optional(boolean())],
+      loginAttempts: ['login_attempts', optional(number())],
+      lastLoginTs: ['last_login_ts', optional(number())],
+      createdTs: ['created_ts', optional(number())],
+      modifiedTs: ['modified_ts', optional(number())],
+      createdUserId: ['created_user_id', optional(string())],
+      termsAcceptedTs: ['terms_accepted_ts', optional(nullable(number()))],
+      termsAgreeIp: ['terms_agree_ip', optional(nullable(string()))],
+      currentDateTime: ['current_date_time', optional(string())],
+      currentLoginIp: ['current_login_ip', optional(nullable(string()))],
+      currentLogin: ['current_login', optional(nullable(number()))],
+      sftpAccess: ['sftp_access', optional(boolean())],
+      logApiResponseBodyTs: [
+        'log_api_response_body_ts',
+        optional(nullable(number())),
+      ],
+    },
+    'additionalProperties',
+    optional(unknown())
+  )
 );

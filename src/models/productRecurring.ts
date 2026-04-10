@@ -6,12 +6,13 @@
 
 import {
   boolean,
-  expandoObject,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 
 /** Product recurring array */
@@ -42,33 +43,37 @@ export interface ProductRecurring {
   createdUserId?: string | null;
   /** Modified User Id */
   modifiedUserId?: string | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const productRecurringSchema: Schema<ProductRecurring> = expandoObject({
-  title: ['title', optional(string())],
-  locationId: ['location_id', optional(string())],
-  locationApiId: ['location_api_id', optional(nullable(string()))],
-  sendDeclinedNotifications: [
-    'send_declined_notifications',
-    optional(boolean()),
-  ],
-  requireFullPayment: ['require_full_payment', optional(boolean())],
-  expireNotificationEmailEnable: [
-    'expire_notification_email_enable',
-    optional(boolean()),
-  ],
-  expireNotificationSmsEnable: [
-    'expire_notification_sms_enable',
-    optional(boolean()),
-  ],
-  notificationDaysDefault: [
-    'notification_days_default',
-    optional(nullable(number())),
-  ],
-  id: ['id', optional(string())],
-  createdTs: ['created_ts', optional(number())],
-  modifiedTs: ['modified_ts', optional(number())],
-  createdUserId: ['created_user_id', optional(nullable(string()))],
-  modifiedUserId: ['modified_user_id', optional(nullable(string()))],
-});
+export const productRecurringSchema: Schema<ProductRecurring> = typedExpandoObject(
+  {
+    title: ['title', optional(string())],
+    locationId: ['location_id', optional(string())],
+    locationApiId: ['location_api_id', optional(nullable(string()))],
+    sendDeclinedNotifications: [
+      'send_declined_notifications',
+      optional(boolean()),
+    ],
+    requireFullPayment: ['require_full_payment', optional(boolean())],
+    expireNotificationEmailEnable: [
+      'expire_notification_email_enable',
+      optional(boolean()),
+    ],
+    expireNotificationSmsEnable: [
+      'expire_notification_sms_enable',
+      optional(boolean()),
+    ],
+    notificationDaysDefault: [
+      'notification_days_default',
+      optional(nullable(number())),
+    ],
+    id: ['id', optional(string())],
+    createdTs: ['created_ts', optional(number())],
+    modifiedTs: ['modified_ts', optional(number())],
+    createdUserId: ['created_user_id', optional(nullable(string()))],
+    modifiedUserId: ['modified_user_id', optional(nullable(string()))],
+  },
+  'additionalProperties',
+  optional(unknown())
+);

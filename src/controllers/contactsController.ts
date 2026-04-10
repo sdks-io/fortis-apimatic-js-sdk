@@ -5,12 +5,12 @@
  */
 
 import { ApiResponse, RequestOptions } from '../core.js';
-import { Expand1Enum, expand1EnumSchema } from '../models/expand1Enum.js';
-import { Field28Enum, field28EnumSchema } from '../models/field28Enum.js';
+import { Expand1, expand1Schema } from '../models/expand1.js';
+import { Field28, field28Schema } from '../models/field28.js';
 import { FilterBy, filterBySchema } from '../models/filterBy.js';
-import { Format1Enum, format1EnumSchema } from '../models/format1Enum.js';
+import { Format1, format1Schema } from '../models/format1.js';
 import { Order21, order21Schema } from '../models/order21.js';
-import { Page, pageSchema } from '../models/page.js';
+import { Page1, page1Schema } from '../models/page1.js';
 import {
   ResponseContact,
   responseContactSchema,
@@ -33,23 +33,23 @@ import {
 } from '../models/v1ContactsRequest1.js';
 import { array, boolean, optional, string } from '../schema.js';
 import { BaseController } from './baseController.js';
-import { Response401tokenError } from '../errors/response401tokenError.js';
+import { Response401TokenError } from '../errors/response401TokenError.js';
 import { Response412Error } from '../errors/response412Error.js';
 
 export class ContactsController extends BaseController {
   /**
    * @param locationId  Location ID
    * @param page        Use this field to specify paginate your results, by using page size and number.
-   *                                   You can use one of the following methods: >/endpoint?page={ "number": 1, "size":
-   *                                   50 } > >/endpoint?page[number]=1&page[size]=50 >
+   *                                    You can use one of the following methods: >/endpoint?page={ "number": 1,
+   *                                    "size": 50 } > >/endpoint?page[number]=1&page[size]=50 >
    * @param keyword     You can use any value to search on specific fields of this endpoint results.
-   *                                   You can not specify the fields that are used.
+   *                                    You can not specify the fields that are used.
    * @param active      Active
    * @return Response from the API call
    */
   async contactsSearch(
     locationId: string,
-    page?: Page,
+    page?: Page1,
     keyword?: string,
     active?: boolean,
     requestOptions?: RequestOptions
@@ -57,7 +57,7 @@ export class ContactsController extends BaseController {
     const req = this.createRequest('GET', '/v1/contact-searches');
     const mapped = req.prepareArgs({
       locationId: [locationId, string()],
-      page: [page, optional(pageSchema)],
+      page: [page, optional(page1Schema)],
       keyword: [keyword, optional(string())],
       active: [active, optional(boolean())],
     });
@@ -65,7 +65,7 @@ export class ContactsController extends BaseController {
     req.query('page', mapped.page);
     req.query('keyword', mapped.keyword);
     req.query('active', mapped.active);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(
       responseContactSearchsCollectionSchema,
@@ -82,20 +82,20 @@ export class ContactsController extends BaseController {
    *                                                 can be returned in the accountvaults endpoint request.
    * @return Response from the API call
    */
-  async createANewContact(
+  async createanewContact(
     body: V1ContactsRequest,
-    expand?: Expand1Enum[],
+    expand?: Expand1[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseContact>> {
     const req = this.createRequest('POST', '/v1/contacts');
     const mapped = req.prepareArgs({
       body: [body, v1ContactsRequestSchema],
-      expand: [expand, optional(array(expand1EnumSchema))],
+      expand: [expand, optional(array(expand1Schema))],
     });
     req.header('Content-Type', 'application/json');
     req.query('expand', mapped.expand);
     req.json(mapped.body);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseContactSchema, requestOptions);
@@ -103,59 +103,59 @@ export class ContactsController extends BaseController {
 
   /**
    * @param page       Use this field to specify paginate your results, by using page size and number.
-   *                                    You can use one of the following methods: >/endpoint?page={ "number": 1,
-   *                                    "size": 50 } > >/endpoint?page[number]=1&page[size]=50 >
+   *                                   You can use one of the following methods: >/endpoint?page={ "number": 1, "size":
+   *                                   50 } > >/endpoint?page[number]=1&page[size]=50 >
    * @param order      Criteria used in query string parameters to order results.  Most fields from
-   *                                    the endpoint results can be used as a `key`.  Unsupported fields or operators
-   *                                    will return a `412`.  Must be encoded, or use syntax that does not require
-   *                                    encoding. >/endpoint?order[0][key]=created_ts&order[0][operator]=asc >
-   *                                    >/endpoint?order=[{ "key": "created_ts", "operator": "asc"}] > >/endpoint?
-   *                                    order=[{ "key": "balance", "operator": "desc"},{ "key": "created_ts",
-   *                                    "operator": "asc"}] >
+   *                                   the endpoint results can be used as a `key`.  Unsupported fields or operators
+   *                                   will return a `412`.  Must be encoded, or use syntax that does not require
+   *                                   encoding. >/endpoint?order[0][key]=created_ts&order[0][operator]=asc >
+   *                                   >/endpoint?order=[{ "key": "created_ts", "operator": "asc"}] > >/endpoint?
+   *                                   order=[{ "key": "balance", "operator": "desc"},{ "key": "created_ts", "operator":
+   *                                   "asc"}] >
    * @param filterBy   Filter criteria that can be used in query string parameters.  Most fields from
-   *                                    the endpoint results can be used as a `key`.  Unsupported fields or operators
-   *                                    will return a `412`. Must be encoded, or use syntax that does not require
-   *                                    encoding. >?
-   *                                    filter_by[0][key]=first_name&filter_by[0][operator]==&filter_by[0][value]=Steve
-   *                                    > >/endpoint?filter_by=[{ "key": "first_name", "operator": "=", "value": "Fred"
-   *                                    }] > >/endpoint?filter_by=[{ "key": "account_type", "operator": "=", "value":
-   *                                    "VISA" }] > >/endpoint?filter_by=[{ "key": "created_ts", "operator": ">=",
-   *                                    "value": "946702799" }, { "key": "created_ts", "operator": "<=", value:
-   *                                    "1695061891" }] > >/endpoint?filter_by=[{ "key": "last_name", "operator": "IN",
-   *                                    "value": "Williams,Brown,Allman" }] >
+   *                                   the endpoint results can be used as a `key`.  Unsupported fields or operators
+   *                                   will return a `412`. Must be encoded, or use syntax that does not require
+   *                                   encoding. >?
+   *                                   filter_by[0][key]=first_name&filter_by[0][operator]==&filter_by[0][value]=Steve
+   *                                   > >/endpoint?filter_by=[{ "key": "first_name", "operator": "=", "value": "Fred"
+   *                                   }] > >/endpoint?filter_by=[{ "key": "account_type", "operator": "=", "value":
+   *                                   "VISA" }] > >/endpoint?filter_by=[{ "key": "created_ts", "operator": ">=",
+   *                                   "value": "946702799" }, { "key": "created_ts", "operator": "<=", value:
+   *                                   "1695061891" }] > >/endpoint?filter_by=[{ "key": "last_name", "operator": "IN",
+   *                                   "value": "Williams,Brown,Allman" }] >
    * @param expand     Most endpoints in the API have a way to retrieve extra data related to the
-   *                                    current record being retrieved. For example, if the API request is for the
-   *                                    accountvaults endpoint, and the end user also needs to know which contact the
-   *                                    token belongs to, this data can be returned in the accountvaults endpoint
-   *                                    request.
+   *                                   current record being retrieved. For example, if the API request is for the
+   *                                   accountvaults endpoint, and the end user also needs to know which contact the
+   *                                   token belongs to, this data can be returned in the accountvaults endpoint
+   *                                   request.
    * @param format     Reporting format, valid values: csv, tsv
-   * @param typeahead  You can use any `field_name` from this endpoint results to order the list
-   *                                    using the value provided as filter for the same `field_name`. It will be
-   *                                    ordered using the following rules: 1) Exact match, 2) Starts with, 3) Contains.
-   *                                    >/endpoint?filter={ "field_name": "Value" }&_typeahead=field_name >
+   * @param typeahead  You can use any `field_name` from this endpoint results to order the list using
+   *                                   the value provided as filter for the same `field_name`. It will be ordered using
+   *                                   the following rules: 1) Exact match, 2) Starts with, 3) Contains. >/endpoint?
+   *                                   filter={ "field_name": "Value" }&_typeahead=field_name >
    * @param fields     You can use any `field_name` from this endpoint results to filter the list of
-   *                                    fields returned on the response.
+   *                                   fields returned on the response.
    * @return Response from the API call
    */
-  async listAllContacts(
-    page?: Page,
+  async listallContacts(
+    page?: Page1,
     order?: Order21[],
     filterBy?: FilterBy[],
-    expand?: Expand1Enum[],
-    format?: Format1Enum,
+    expand?: Expand1[],
+    format?: Format1,
     typeahead?: string,
-    fields?: Field28Enum[],
+    fields?: Field28[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseContactsCollection>> {
     const req = this.createRequest('GET', '/v1/contacts');
     const mapped = req.prepareArgs({
-      page: [page, optional(pageSchema)],
+      page: [page, optional(page1Schema)],
       order: [order, optional(array(order21Schema))],
       filterBy: [filterBy, optional(array(filterBySchema))],
-      expand: [expand, optional(array(expand1EnumSchema))],
-      format: [format, optional(format1EnumSchema)],
+      expand: [expand, optional(array(expand1Schema))],
+      format: [format, optional(format1Schema)],
       typeahead: [typeahead, optional(string())],
-      fields: [fields, optional(array(field28EnumSchema))],
+      fields: [fields, optional(array(field28Schema))],
     });
     req.query('page', mapped.page);
     req.query('order', mapped.order);
@@ -164,7 +164,7 @@ export class ContactsController extends BaseController {
     req.query('_format', mapped.format);
     req.query('_typeahead', mapped.typeahead);
     req.query('fields', mapped.fields);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseContactsCollectionSchema, requestOptions);
   }
@@ -180,38 +180,37 @@ export class ContactsController extends BaseController {
     const req = this.createRequest('DELETE');
     const mapped = req.prepareArgs({ contactId: [contactId, string()] });
     req.appendTemplatePath`/v1/contacts/${mapped.contactId}`;
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseContactSchema, requestOptions);
   }
 
   /**
    * @param contactId  Contact ID
-   * @param expand     Most endpoints in the API have a way to retrieve extra data related to the
-   *                                    current record being retrieved. For example, if the API request is for the
-   *                                    accountvaults endpoint, and the end user also needs to know which contact the
-   *                                    token belongs to, this data can be returned in the accountvaults endpoint
-   *                                    request.
+   * @param expand     Most endpoints in the API have a way to retrieve extra data related to the current
+   *                                record being retrieved. For example, if the API request is for the accountvaults
+   *                                endpoint, and the end user also needs to know which contact the token belongs to,
+   *                                this data can be returned in the accountvaults endpoint request.
    * @param fields     You can use any `field_name` from this endpoint results to filter the list of
-   *                                    fields returned on the response.
+   *                                fields returned on the response.
    * @return Response from the API call
    */
   async viewSingleContact(
     contactId: string,
-    expand?: Expand1Enum[],
-    fields?: Field28Enum[],
+    expand?: Expand1[],
+    fields?: Field28[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseContact>> {
     const req = this.createRequest('GET');
     const mapped = req.prepareArgs({
       contactId: [contactId, string()],
-      expand: [expand, optional(array(expand1EnumSchema))],
-      fields: [fields, optional(array(field28EnumSchema))],
+      expand: [expand, optional(array(expand1Schema))],
+      fields: [fields, optional(array(field28Schema))],
     });
     req.query('expand', mapped.expand);
     req.query('fields', mapped.fields);
     req.appendTemplatePath`/v1/contacts/${mapped.contactId}`;
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseContactSchema, requestOptions);
   }
@@ -229,20 +228,20 @@ export class ContactsController extends BaseController {
   async updateContact(
     contactId: string,
     body: V1ContactsRequest1,
-    expand?: Expand1Enum[],
+    expand?: Expand1[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseContact>> {
     const req = this.createRequest('PATCH');
     const mapped = req.prepareArgs({
       contactId: [contactId, string()],
       body: [body, v1ContactsRequest1Schema],
-      expand: [expand, optional(array(expand1EnumSchema))],
+      expand: [expand, optional(array(expand1Schema))],
     });
     req.header('Content-Type', 'application/json');
     req.query('expand', mapped.expand);
     req.json(mapped.body);
     req.appendTemplatePath`/v1/contacts/${mapped.contactId}`;
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseContactSchema, requestOptions);

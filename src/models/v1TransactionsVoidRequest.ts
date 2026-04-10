@@ -6,11 +6,12 @@
 
 import {
   array,
-  expandoObject,
   nullable,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 
 export interface V1TransactionsVoidRequest {
@@ -18,12 +19,14 @@ export interface V1TransactionsVoidRequest {
   tags?: string[] | null;
   /** Description */
   description?: string | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const v1TransactionsVoidRequestSchema: Schema<V1TransactionsVoidRequest> = expandoObject(
+export const v1TransactionsVoidRequestSchema: Schema<V1TransactionsVoidRequest> = typedExpandoObject(
   {
     tags: ['tags', optional(nullable(array(string())))],
     description: ['description', optional(nullable(string()))],
-  }
+  },
+  'additionalProperties',
+  optional(unknown())
 );

@@ -6,10 +6,10 @@
 
 import {
   boolean,
-  expandoObject,
   optional,
   Schema,
   string,
+  typedExpandoObject,
   unknown,
 } from '../schema.js';
 
@@ -22,14 +22,16 @@ export interface ChallengeMessageExtension {
   criticalityIndicator?: boolean;
   /** The data carried in the extension as. The maximum length is 8059 characters. */
   data?: unknown;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const challengeMessageExtensionSchema: Schema<ChallengeMessageExtension> = expandoObject(
+export const challengeMessageExtensionSchema: Schema<ChallengeMessageExtension> = typedExpandoObject(
   {
     id: ['id', optional(string())],
     name: ['name', optional(string())],
     criticalityIndicator: ['criticality_indicator', optional(boolean())],
     data: ['data', optional(unknown())],
-  }
+  },
+  'additionalProperties',
+  optional(unknown())
 );

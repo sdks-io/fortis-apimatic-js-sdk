@@ -14,26 +14,26 @@ const tokensController = new TokensController(client);
 
 ## Methods
 
-* [Create a New ACH Token](../../doc/controllers/tokens.md#create-a-new-ach-token)
-* [Create a New Credit Card Token](../../doc/controllers/tokens.md#create-a-new-credit-card-token)
-* [Create a New Previous Transaction Token](../../doc/controllers/tokens.md#create-a-new-previous-transaction-token)
-* [Create a New Terminal Token with Async Method](../../doc/controllers/tokens.md#create-a-new-terminal-token-with-async-method)
-* [Create a New Terminal Token](../../doc/controllers/tokens.md#create-a-new-terminal-token)
-* [Create a New Ticket Token](../../doc/controllers/tokens.md#create-a-new-ticket-token)
-* [Create a New Wallet Token](../../doc/controllers/tokens.md#create-a-new-wallet-token)
-* [Delete a Single Token Record](../../doc/controllers/tokens.md#delete-a-single-token-record)
-* [View Single Token Record](../../doc/controllers/tokens.md#view-single-token-record)
-* [List All Tokens Related](../../doc/controllers/tokens.md#list-all-tokens-related)
+* [Createanew ACH Token](../../doc/controllers/tokens.md#createanew-ach-token)
+* [Createanew Credit Card Token](../../doc/controllers/tokens.md#createanew-credit-card-token)
+* [Createanew Previous Transaction Token](../../doc/controllers/tokens.md#createanew-previous-transaction-token)
+* [Createanew Terminal Tokenwith Asyncmethod](../../doc/controllers/tokens.md#createanew-terminal-tokenwith-asyncmethod)
+* [Createanew Terminal Token](../../doc/controllers/tokens.md#createanew-terminal-token)
+* [Createanew Ticket Token](../../doc/controllers/tokens.md#createanew-ticket-token)
+* [Createanew Wallet Token](../../doc/controllers/tokens.md#createanew-wallet-token)
+* [Deleteasingletokenrecord](../../doc/controllers/tokens.md#deleteasingletokenrecord)
+* [Viewsingletokenrecord](../../doc/controllers/tokens.md#viewsingletokenrecord)
+* [Listalltokensrelated](../../doc/controllers/tokens.md#listalltokensrelated)
 * [Update ACH Token](../../doc/controllers/tokens.md#update-ach-token)
 * [Update CC Token](../../doc/controllers/tokens.md#update-cc-token)
 
 
-# Create a New ACH Token
+# Createanew ACH Token
 
 ```ts
-async createANewACHToken(
+async createanewAchToken(
   body: V1TokensAchRequest,
-  expand?: Expand47Enum[],
+  expand?: Expand47[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseToken>>
 ```
@@ -43,7 +43,7 @@ async createANewACHToken(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `body` | [`V1TokensAchRequest`](../../doc/models/v1-tokens-ach-request.md) | Body, Required | - |
-| `expand` | [`Expand47Enum[] \| undefined`](../../doc/models/expand-47-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand47[] \| undefined`](../../doc/models/expand-47.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -65,7 +65,6 @@ const body: V1TokensAchRequest = {
   tokenC1: 'token custom 1',
   tokenC2: 'token custom 2',
   tokenC3: 'token custom 3',
-  achSecCode: AchSecCode3Enum.WEB,
   contactId: '11e95f8ec39de8fbdb0a4f1a',
   customerId: '123456',
   previousAccountVaultApiId: 'previousaccountvault123456',
@@ -82,13 +81,12 @@ const body: V1TokensAchRequest = {
   secureAuthData: 'vVwL7UNHCf8W8M2LAfvRChNHN7c%3D',
   threeDsServerTransId: 'd65e93c3-35ab-41ba-b307-767bfc19eae',
   acsTransactionId: '13c701a3-5a88-4c45-89e9-ef65e50a8bf9',
-  accountType: AccountType13Enum.Savings,
   isCompany: false,
   routingNumber: '100020200',
 };
 
 try {
-  const response = await tokensController.createANewACHToken(body);
+  const response = await tokensController.createanewAchToken(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -107,7 +105,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -580,16 +578,16 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# Create a New Credit Card Token
+# Createanew Credit Card Token
 
 ```ts
-async createANewCreditCardToken(
+async createanewCreditCardToken(
   body: V1TokensCcRequest,
-  expand?: Expand47Enum[],
+  expand?: Expand47[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseToken>>
 ```
@@ -599,7 +597,7 @@ async createANewCreditCardToken(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `body` | [`V1TokensCcRequest`](../../doc/models/v1-tokens-cc-request.md) | Body, Required | - |
-| `expand` | [`Expand47Enum[] \| undefined`](../../doc/models/expand-47-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand47[] \| undefined`](../../doc/models/expand-47.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -621,7 +619,6 @@ const body: V1TokensCcRequest = {
   tokenC1: 'token custom 1',
   tokenC2: 'token custom 2',
   tokenC3: 'token custom 3',
-  achSecCode: AchSecCode3Enum.WEB,
   contactId: '11e95f8ec39de8fbdb0a4f1a',
   customerId: '123456',
   previousAccountVaultApiId: 'previousaccountvault123456',
@@ -649,7 +646,7 @@ const body: V1TokensCcRequest = {
 };
 
 try {
-  const response = await tokensController.createANewCreditCardToken(body);
+  const response = await tokensController.createanewCreditCardToken(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -668,7 +665,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -1141,16 +1138,16 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# Create a New Previous Transaction Token
+# Createanew Previous Transaction Token
 
 ```ts
-async createANewPreviousTransactionToken(
+async createanewPreviousTransactionToken(
   body: V1TokensPreviousTransactionRequest,
-  expand?: Expand47Enum[],
+  expand?: Expand47[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseToken>>
 ```
@@ -1160,7 +1157,7 @@ async createANewPreviousTransactionToken(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `body` | [`V1TokensPreviousTransactionRequest`](../../doc/models/v1-tokens-previous-transaction-request.md) | Body, Required | - |
-| `expand` | [`Expand47Enum[] \| undefined`](../../doc/models/expand-47-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand47[] \| undefined`](../../doc/models/expand-47.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -1182,7 +1179,6 @@ const body: V1TokensPreviousTransactionRequest = {
   tokenC1: 'token custom 1',
   tokenC2: 'token custom 2',
   tokenC3: 'token custom 3',
-  achSecCode: AchSecCode3Enum.WEB,
   contactId: '11e95f8ec39de8fbdb0a4f1a',
   customerId: '123456',
   previousAccountVaultApiId: 'previousaccountvault123456',
@@ -1202,7 +1198,7 @@ const body: V1TokensPreviousTransactionRequest = {
 };
 
 try {
-  const response = await tokensController.createANewPreviousTransactionToken(body);
+  const response = await tokensController.createanewPreviousTransactionToken(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -1221,7 +1217,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -1694,14 +1690,14 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# Create a New Terminal Token with Async Method
+# Createanew Terminal Tokenwith Asyncmethod
 
 ```ts
-async createANewTerminalTokenWithAsyncMethod(
+async createanewTerminalTokenwithAsyncmethod(
   body: V1TokensTerminalAsyncRequest,
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseToken>>
@@ -1734,7 +1730,6 @@ const body: V1TokensTerminalAsyncRequest = {
   tokenC1: 'token custom 1',
   tokenC2: 'token custom 2',
   tokenC3: 'token custom 3',
-  achSecCode: AchSecCode3Enum.WEB,
   contactId: '11e95f8ec39de8fbdb0a4f1a',
   customerId: '123456',
   previousAccountVaultApiId: 'previousaccountvault123456',
@@ -1755,7 +1750,7 @@ const body: V1TokensTerminalAsyncRequest = {
 };
 
 try {
-  const response = await tokensController.createANewTerminalTokenWithAsyncMethod(body);
+  const response = await tokensController.createanewTerminalTokenwithAsyncmethod(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -1774,7 +1769,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -1801,16 +1796,16 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# Create a New Terminal Token
+# Createanew Terminal Token
 
 ```ts
-async createANewTerminalToken(
+async createanewTerminalToken(
   body: V1TokensTerminalRequest,
-  expand?: Expand47Enum[],
+  expand?: Expand47[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseToken>>
 ```
@@ -1820,7 +1815,7 @@ async createANewTerminalToken(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `body` | [`V1TokensTerminalRequest`](../../doc/models/v1-tokens-terminal-request.md) | Body, Required | - |
-| `expand` | [`Expand47Enum[] \| undefined`](../../doc/models/expand-47-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand47[] \| undefined`](../../doc/models/expand-47.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -1843,7 +1838,6 @@ const body: V1TokensTerminalRequest = {
   tokenC1: 'token custom 1',
   tokenC2: 'token custom 2',
   tokenC3: 'token custom 3',
-  achSecCode: AchSecCode3Enum.WEB,
   contactId: '11e95f8ec39de8fbdb0a4f1a',
   customerId: '123456',
   previousAccountVaultApiId: 'previousaccountvault123456',
@@ -1864,7 +1858,7 @@ const body: V1TokensTerminalRequest = {
 };
 
 try {
-  const response = await tokensController.createANewTerminalToken(body);
+  const response = await tokensController.createanewTerminalToken(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -1883,7 +1877,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -2356,16 +2350,16 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# Create a New Ticket Token
+# Createanew Ticket Token
 
 ```ts
-async createANewTicketToken(
+async createanewTicketToken(
   body: V1TokensTicketRequest,
-  expand?: Expand47Enum[],
+  expand?: Expand47[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseToken>>
 ```
@@ -2375,7 +2369,7 @@ async createANewTicketToken(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `body` | [`V1TokensTicketRequest`](../../doc/models/v1-tokens-ticket-request.md) | Body, Required | - |
-| `expand` | [`Expand47Enum[] \| undefined`](../../doc/models/expand-47-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand47[] \| undefined`](../../doc/models/expand-47.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -2397,7 +2391,6 @@ const body: V1TokensTicketRequest = {
   tokenC1: 'token custom 1',
   tokenC2: 'token custom 2',
   tokenC3: 'token custom 3',
-  achSecCode: AchSecCode3Enum.WEB,
   contactId: '11e95f8ec39de8fbdb0a4f1a',
   customerId: '123456',
   previousAccountVaultApiId: 'previousaccountvault123456',
@@ -2418,7 +2411,7 @@ const body: V1TokensTicketRequest = {
 };
 
 try {
-  const response = await tokensController.createANewTicketToken(body);
+  const response = await tokensController.createanewTicketToken(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -2437,7 +2430,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -2910,16 +2903,16 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# Create a New Wallet Token
+# Createanew Wallet Token
 
 ```ts
-async createANewWalletToken(
+async createanewWalletToken(
   body: V1TokensWalletRequest,
-  expand?: Expand47Enum[],
+  expand?: Expand47[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseToken>>
 ```
@@ -2929,7 +2922,7 @@ async createANewWalletToken(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `body` | [`V1TokensWalletRequest`](../../doc/models/v1-tokens-wallet-request.md) | Body, Required | - |
-| `expand` | [`Expand47Enum[] \| undefined`](../../doc/models/expand-47-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand47[] \| undefined`](../../doc/models/expand-47.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -2942,7 +2935,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 const body: V1TokensWalletRequest = {
   locationId: '11e95f8ec39de8fbdb0a4f1a',
   walletData: 'wallet_data2',
-  walletProvider: WalletProviderEnum.GooglePay,
+  walletProvider: WalletProvider.GooglePay,
   accountHolderName: 'John Smith',
   accountVaultApiId: 'accountvaultabcd',
   tokenApiId: 'tokenabcd',
@@ -2952,7 +2945,6 @@ const body: V1TokensWalletRequest = {
   tokenC1: 'token custom 1',
   tokenC2: 'token custom 2',
   tokenC3: 'token custom 3',
-  achSecCode: AchSecCode3Enum.WEB,
   contactId: '11e95f8ec39de8fbdb0a4f1a',
   customerId: '123456',
   previousAccountVaultApiId: 'previousaccountvault123456',
@@ -2974,7 +2966,7 @@ const body: V1TokensWalletRequest = {
 };
 
 try {
-  const response = await tokensController.createANewWalletToken(body);
+  const response = await tokensController.createanewWalletToken(body);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -2993,7 +2985,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -3466,14 +3458,14 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# Delete a Single Token Record
+# Deleteasingletokenrecord
 
 ```ts
-async deleteASingleTokenRecord(
+async deleteasingletokenrecord(
   tokenId: string,
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseToken>>
@@ -3496,7 +3488,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 const tokenId = '11e95f8ec39de8fbdb0a4f1a';
 
 try {
-  const response = await tokensController.deleteASingleTokenRecord(tokenId);
+  const response = await tokensController.deleteasingletokenrecord(tokenId);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -3515,7 +3507,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     }
   }
@@ -3986,16 +3978,16 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 
 
-# View Single Token Record
+# Viewsingletokenrecord
 
 ```ts
-async viewSingleTokenRecord(
+async viewsingletokenrecord(
   tokenId: string,
-  expand?: Expand47Enum[],
-  fields?: Field53Enum[],
+  expand?: Expand47[],
+  fields?: Field53[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseToken>>
 ```
@@ -4005,8 +3997,8 @@ async viewSingleTokenRecord(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `tokenId` | `string` | Template, Required | A unique, system-generated identifier for the Token.<br><br>**Constraints**: *Pattern*: `^(([0-9a-fA-F\-]{24,36})\|(([0-9a-fA-F]{8})-(([0-9a-fA-F]{4}\-){3})([0-9a-fA-F]{12})))$` |
-| `expand` | [`Expand47Enum[] \| undefined`](../../doc/models/expand-47-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
-| `fields` | [`Field53Enum[] \| undefined`](../../doc/models/field-53-enum.md) | Query, Optional | You can use any `field_name` from this endpoint results to filter the list of fields returned on the response. |
+| `expand` | [`Expand47[] \| undefined`](../../doc/models/expand-47.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
+| `fields` | [`Field53[] \| undefined`](../../doc/models/field-53.md) | Query, Optional | You can use any `field_name` from this endpoint results to filter the list of fields returned on the response. |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -4019,7 +4011,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 const tokenId = '11e95f8ec39de8fbdb0a4f1a';
 
 try {
-  const response = await tokensController.viewSingleTokenRecord(tokenId);
+  const response = await tokensController.viewsingletokenrecord(tokenId);
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -4038,7 +4030,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     }
   }
@@ -4509,20 +4501,20 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 
 
-# List All Tokens Related
+# Listalltokensrelated
 
 ```ts
-async listAllTokensRelated(
-  page?: Page,
+async listalltokensrelated(
+  page?: Page1,
   order?: Order21[],
   filterBy?: FilterBy[],
-  expand?: Expand47Enum[],
-  format?: Format1Enum,
+  expand?: Expand47[],
+  format?: Format1,
   typeahead?: string,
-  fields?: Field53Enum[],
+  fields?: Field53[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseTokensCollection>>
 ```
@@ -4531,13 +4523,13 @@ async listAllTokensRelated(
 
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
-| `page` | [`Page \| undefined`](../../doc/models/page.md) | Query, Optional | Use this field to specify paginate your results, by using page size and number. You can use one of the following methods:<br><br>> /endpoint?page={ "number": 1, "size": 50 }<br>> <br>> /endpoint?page[number]=1&page[size]=50 |
+| `page` | [`Page1 \| undefined`](../../doc/models/page-1.md) | Query, Optional | Use this field to specify paginate your results, by using page size and number. You can use one of the following methods:<br><br>> /endpoint?page={ "number": 1, "size": 50 }<br>> <br>> /endpoint?page[number]=1&page[size]=50 |
 | `order` | [`Order21[] \| undefined`](../../doc/models/order-21.md) | Query, Optional | Criteria used in query string parameters to order results.  Most fields from the endpoint results can be used as a `key`.  Unsupported fields or operators will return a `412`.  Must be encoded, or use syntax that does not require encoding.<br><br>> /endpoint?order[0][key]=created_ts&order[0][operator]=asc<br>> <br>> /endpoint?order=[{ "key": "created_ts", "operator": "asc"}]<br>> <br>> /endpoint?order=[{ "key": "balance", "operator": "desc"},{ "key": "created_ts", "operator": "asc"}]<br><br>**Constraints**: *Minimum Items*: `1` |
 | `filterBy` | [`FilterBy[] \| undefined`](../../doc/models/filter-by.md) | Query, Optional | Filter criteria that can be used in query string parameters.  Most fields from the endpoint results can be used as a `key`.  Unsupported fields or operators will return a `412`. Must be encoded, or use syntax that does not require encoding.<br><br>> ?filter_by[0][key]=first_name&filter_by[0][operator]==&filter_by[0][value]=Steve<br>> <br>> /endpoint?filter_by=[{ "key": "first_name", "operator": "=", "value": "Fred" }]<br>> <br>> /endpoint?filter_by=[{ "key": "account_type", "operator": "=", "value": "VISA" }]<br>> <br>> /endpoint?filter_by=[{ "key": "created_ts", "operator": ">=", "value": "946702799" }, { "key": "created_ts", "operator": "<=", value: "1695061891" }]<br>> <br>> /endpoint?filter_by=[{ "key": "last_name", "operator": "IN", "value": "Williams,Brown,Allman" }]<br><br>**Constraints**: *Minimum Items*: `1` |
-| `expand` | [`Expand47Enum[] \| undefined`](../../doc/models/expand-47-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
-| `format` | [`Format1Enum \| undefined`](../../doc/models/format-1-enum.md) | Query, Optional | Reporting format, valid values: csv, tsv |
+| `expand` | [`Expand47[] \| undefined`](../../doc/models/expand-47.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
+| `format` | [`Format1 \| undefined`](../../doc/models/format-1.md) | Query, Optional | Reporting format, valid values: csv, tsv |
 | `typeahead` | `string \| undefined` | Query, Optional | You can use any `field_name` from this endpoint results to order the list using the value provided as filter for the same `field_name`. It will be ordered using the following rules: 1) Exact match, 2) Starts with, 3) Contains.<br><br>> /endpoint?filter={ "field_name": "Value" }&_typeahead=field_name |
-| `fields` | [`Field53Enum[] \| undefined`](../../doc/models/field-53-enum.md) | Query, Optional | You can use any `field_name` from this endpoint results to filter the list of fields returned on the response. |
+| `fields` | [`Field53[] \| undefined`](../../doc/models/field-53.md) | Query, Optional | You can use any `field_name` from this endpoint results to filter the list of fields returned on the response. |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -4547,7 +4539,7 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 ## Example Usage
 
 ```ts
-const page: Page = {
+const page: Page1 = {
   number: 1,
   size: 50,
 };
@@ -4555,20 +4547,20 @@ const page: Page = {
 const order: Order21[] = [
   {
     key: 'first_name',
-    operator: OperatorEnum.Asc,
+    operator: Operator.Asc,
   }
 ];
 
 const filterBy: FilterBy[] = [
   {
     key: 'first_name',
-    operator: Operator1Enum.Enum1,
+    operator: Operator1.Enum1,
     value: 'Fred',
   }
 ];
 
 try {
-  const response = await tokensController.listAllTokensRelated(
+  const response = await tokensController.listalltokensrelated(
     page,
     order,
     filterBy
@@ -4591,7 +4583,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     }
   }
@@ -5087,16 +5079,16 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 
 
 # Update ACH Token
 
 ```ts
-async updateACHToken(
+async updateAchToken(
   tokenId: string,
   body: V1TokensAchRequest1,
-  expand?: Expand47Enum[],
+  expand?: Expand47[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseToken>>
 ```
@@ -5107,7 +5099,7 @@ async updateACHToken(
 |  --- | --- | --- | --- |
 | `tokenId` | `string` | Template, Required | A unique, system-generated identifier for the Token.<br><br>**Constraints**: *Pattern*: `^(([0-9a-fA-F\-]{24,36})\|(([0-9a-fA-F]{8})-(([0-9a-fA-F]{4}\-){3})([0-9a-fA-F]{12})))$` |
 | `body` | [`V1TokensAchRequest1`](../../doc/models/v1-tokens-ach-request-1.md) | Body, Required | - |
-| `expand` | [`Expand47Enum[] \| undefined`](../../doc/models/expand-47-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand47[] \| undefined`](../../doc/models/expand-47.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -5129,7 +5121,6 @@ const body: V1TokensAchRequest1 = {
   tokenC1: 'token custom 1',
   tokenC2: 'token custom 2',
   tokenC3: 'token custom 3',
-  achSecCode: AchSecCode3Enum.WEB,
   contactId: '11e95f8ec39de8fbdb0a4f1a',
   customerId: '123456',
   locationId: '11e95f8ec39de8fbdb0a4f1a',
@@ -5148,11 +5139,10 @@ const body: V1TokensAchRequest1 = {
   secureAuthData: 'vVwL7UNHCf8W8M2LAfvRChNHN7c%3D',
   threeDsServerTransId: 'd65e93c3-35ab-41ba-b307-767bfc19eae',
   acsTransactionId: '13c701a3-5a88-4c45-89e9-ef65e50a8bf9',
-  accountType: AccountType13Enum.Savings,
 };
 
 try {
-  const response = await tokensController.updateACHToken(
+  const response = await tokensController.updateAchToken(
     tokenId,
     body
   );
@@ -5174,7 +5164,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -5647,17 +5637,17 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
 # Update CC Token
 
 ```ts
-async updateCCToken(
+async updateCcToken(
   tokenId: string,
   body: V1TokensCcRequest1,
-  expand?: Expand47Enum[],
+  expand?: Expand47[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseToken>>
 ```
@@ -5668,7 +5658,7 @@ async updateCCToken(
 |  --- | --- | --- | --- |
 | `tokenId` | `string` | Template, Required | A unique, system-generated identifier for the Token.<br><br>**Constraints**: *Pattern*: `^(([0-9a-fA-F\-]{24,36})\|(([0-9a-fA-F]{8})-(([0-9a-fA-F]{4}\-){3})([0-9a-fA-F]{12})))$` |
 | `body` | [`V1TokensCcRequest1`](../../doc/models/v1-tokens-cc-request-1.md) | Body, Required | - |
-| `expand` | [`Expand47Enum[] \| undefined`](../../doc/models/expand-47-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand47[] \| undefined`](../../doc/models/expand-47.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -5690,7 +5680,6 @@ const body: V1TokensCcRequest1 = {
   tokenC1: 'token custom 1',
   tokenC2: 'token custom 2',
   tokenC3: 'token custom 3',
-  achSecCode: AchSecCode3Enum.WEB,
   contactId: '11e95f8ec39de8fbdb0a4f1a',
   customerId: '123456',
   locationId: '11e95f8ec39de8fbdb0a4f1a',
@@ -5713,7 +5702,7 @@ const body: V1TokensCcRequest1 = {
 };
 
 try {
-  const response = await tokensController.updateCCToken(
+  const response = await tokensController.updateCcToken(
     tokenId,
     body
   );
@@ -5735,7 +5724,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -6208,6 +6197,6 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 

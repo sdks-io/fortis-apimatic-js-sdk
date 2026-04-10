@@ -5,12 +5,12 @@
  */
 
 import { ApiResponse, RequestOptions } from '../core.js';
-import { ExpandEnum, expandEnumSchema } from '../models/expandEnum.js';
-import { Field27Enum, field27EnumSchema } from '../models/field27Enum.js';
+import { Expand, expandSchema } from '../models/expand.js';
+import { Field27, field27Schema } from '../models/field27.js';
 import { FilterBy, filterBySchema } from '../models/filterBy.js';
-import { Format1Enum, format1EnumSchema } from '../models/format1Enum.js';
+import { Format1, format1Schema } from '../models/format1.js';
 import { Order21, order21Schema } from '../models/order21.js';
-import { Page, pageSchema } from '../models/page.js';
+import { Page1, page1Schema } from '../models/page1.js';
 import {
   ResponseBatchsCollection,
   responseBatchsCollectionSchema,
@@ -21,66 +21,66 @@ import {
 } from '../models/responseTransactionProcessing.js';
 import { array, optional, string } from '../schema.js';
 import { BaseController } from './baseController.js';
-import { Response401tokenError } from '../errors/response401tokenError.js';
+import { Response401TokenError } from '../errors/response401TokenError.js';
 
 export class BatchesController extends BaseController {
   /**
    * Show a list of all batches per location_id or per product_transcaction_id.
    *
    * @param page       Use this field to specify paginate your results, by using page size and number.
-   *                                    You can use one of the following methods: >/endpoint?page={ "number": 1,
-   *                                    "size": 50 } > >/endpoint?page[number]=1&page[size]=50 >
+   *                                   You can use one of the following methods: >/endpoint?page={ "number": 1, "size":
+   *                                   50 } > >/endpoint?page[number]=1&page[size]=50 >
    * @param order      Criteria used in query string parameters to order results.  Most fields from
-   *                                    the endpoint results can be used as a `key`.  Unsupported fields or operators
-   *                                    will return a `412`.  Must be encoded, or use syntax that does not require
-   *                                    encoding. >/endpoint?order[0][key]=created_ts&order[0][operator]=asc >
-   *                                    >/endpoint?order=[{ "key": "created_ts", "operator": "asc"}] > >/endpoint?
-   *                                    order=[{ "key": "balance", "operator": "desc"},{ "key": "created_ts",
-   *                                    "operator": "asc"}] >
+   *                                   the endpoint results can be used as a `key`.  Unsupported fields or operators
+   *                                   will return a `412`.  Must be encoded, or use syntax that does not require
+   *                                   encoding. >/endpoint?order[0][key]=created_ts&order[0][operator]=asc >
+   *                                   >/endpoint?order=[{ "key": "created_ts", "operator": "asc"}] > >/endpoint?
+   *                                   order=[{ "key": "balance", "operator": "desc"},{ "key": "created_ts", "operator":
+   *                                   "asc"}] >
    * @param filterBy   Filter criteria that can be used in query string parameters.  Most fields from
-   *                                    the endpoint results can be used as a `key`.  Unsupported fields or operators
-   *                                    will return a `412`. Must be encoded, or use syntax that does not require
-   *                                    encoding. >?
-   *                                    filter_by[0][key]=first_name&filter_by[0][operator]==&filter_by[0][value]=Steve
-   *                                    > >/endpoint?filter_by=[{ "key": "first_name", "operator": "=", "value": "Fred"
-   *                                    }] > >/endpoint?filter_by=[{ "key": "account_type", "operator": "=", "value":
-   *                                    "VISA" }] > >/endpoint?filter_by=[{ "key": "created_ts", "operator": ">=",
-   *                                    "value": "946702799" }, { "key": "created_ts", "operator": "<=", value:
-   *                                    "1695061891" }] > >/endpoint?filter_by=[{ "key": "last_name", "operator": "IN",
-   *                                    "value": "Williams,Brown,Allman" }] >
+   *                                   the endpoint results can be used as a `key`.  Unsupported fields or operators
+   *                                   will return a `412`. Must be encoded, or use syntax that does not require
+   *                                   encoding. >?
+   *                                   filter_by[0][key]=first_name&filter_by[0][operator]==&filter_by[0][value]=Steve
+   *                                   > >/endpoint?filter_by=[{ "key": "first_name", "operator": "=", "value": "Fred"
+   *                                   }] > >/endpoint?filter_by=[{ "key": "account_type", "operator": "=", "value":
+   *                                   "VISA" }] > >/endpoint?filter_by=[{ "key": "created_ts", "operator": ">=",
+   *                                   "value": "946702799" }, { "key": "created_ts", "operator": "<=", value:
+   *                                   "1695061891" }] > >/endpoint?filter_by=[{ "key": "last_name", "operator": "IN",
+   *                                   "value": "Williams,Brown,Allman" }] >
    * @param expand     Most endpoints in the API have a way to retrieve extra data related to the
-   *                                    current record being retrieved. For example, if the API request is for the
-   *                                    accountvaults endpoint, and the end user also needs to know which contact the
-   *                                    token belongs to, this data can be returned in the accountvaults endpoint
-   *                                    request.
+   *                                   current record being retrieved. For example, if the API request is for the
+   *                                   accountvaults endpoint, and the end user also needs to know which contact the
+   *                                   token belongs to, this data can be returned in the accountvaults endpoint
+   *                                   request.
    * @param format     Reporting format, valid values: csv, tsv
-   * @param typeahead  You can use any `field_name` from this endpoint results to order the list
-   *                                    using the value provided as filter for the same `field_name`. It will be
-   *                                    ordered using the following rules: 1) Exact match, 2) Starts with, 3) Contains.
-   *                                    >/endpoint?filter={ "field_name": "Value" }&_typeahead=field_name >
+   * @param typeahead  You can use any `field_name` from this endpoint results to order the list using
+   *                                   the value provided as filter for the same `field_name`. It will be ordered using
+   *                                   the following rules: 1) Exact match, 2) Starts with, 3) Contains. >/endpoint?
+   *                                   filter={ "field_name": "Value" }&_typeahead=field_name >
    * @param fields     You can use any `field_name` from this endpoint results to filter the list of
-   *                                    fields returned on the response.
+   *                                   fields returned on the response.
    * @return Response from the API call
    */
   async listAllBatches(
-    page?: Page,
+    page?: Page1,
     order?: Order21[],
     filterBy?: FilterBy[],
-    expand?: ExpandEnum[],
-    format?: Format1Enum,
+    expand?: Expand[],
+    format?: Format1,
     typeahead?: string,
-    fields?: Field27Enum[],
+    fields?: Field27[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseBatchsCollection>> {
     const req = this.createRequest('GET', '/v1/batches');
     const mapped = req.prepareArgs({
-      page: [page, optional(pageSchema)],
+      page: [page, optional(page1Schema)],
       order: [order, optional(array(order21Schema))],
       filterBy: [filterBy, optional(array(filterBySchema))],
-      expand: [expand, optional(array(expandEnumSchema))],
-      format: [format, optional(format1EnumSchema)],
+      expand: [expand, optional(array(expandSchema))],
+      format: [format, optional(format1Schema)],
       typeahead: [typeahead, optional(string())],
-      fields: [fields, optional(array(field27EnumSchema))],
+      fields: [fields, optional(array(field27Schema))],
     });
     req.query('page', mapped.page);
     req.query('order', mapped.order);
@@ -89,7 +89,7 @@ export class BatchesController extends BaseController {
     req.query('_format', mapped.format);
     req.query('_typeahead', mapped.typeahead);
     req.query('fields', mapped.fields);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseBatchsCollectionSchema, requestOptions);
   }
@@ -100,14 +100,14 @@ export class BatchesController extends BaseController {
    * @param batchId  Batch ID
    * @return Response from the API call
    */
-  async settleABatch(
+  async settleaBatch(
     batchId: string,
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseTransactionProcessing>> {
     const req = this.createRequest('PUT');
     const mapped = req.prepareArgs({ batchId: [batchId, string()] });
     req.appendTemplatePath`/v1/batches/${mapped.batchId}/settle`;
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseTransactionProcessingSchema, requestOptions);
   }

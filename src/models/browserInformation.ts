@@ -7,16 +7,17 @@
 import {
   array,
   boolean,
-  expandoObject,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 import {
-  ChallengeWindowSizeEnum,
-  challengeWindowSizeEnumSchema,
-} from './challengeWindowSizeEnum.js';
+  ChallengeWindowSize,
+  challengeWindowSizeSchema,
+} from './challengeWindowSize.js';
 
 /**
  * Contains browser information.
@@ -97,22 +98,7 @@ export interface BrowserInformation {
    * This field is required for requests where device_channel = 02 (BRW).
    */
   browserUserAgent?: string;
-  /**
-   * Dimensions of the challenge window that has been displayed to the Cardholder. The ACS shall reply with content that is formatted to appropriately render in this window to provide the best possible user experience.
-   * Preconfigured sizes are width X height in pixels of the window displayed in the Cardholder browser window. This is used only to prepare the CReq request and it is not part of the AReq flow. If not present it will be omitted.
-   * However, when sending the Challenge Request, this field is required when device_channel = 02 (BRW).
-   * >01 - 250 x 400
-   * >
-   * >02 - 390 x 400
-   * >
-   * >03 - 500 x 600
-   * >
-   * >04 - 600 x 400
-   * >
-   * >05 - Full screen
-   * >
-   */
-  challengeWindowSize?: ChallengeWindowSizeEnum;
+  challengeWindowSize?: ChallengeWindowSize;
   /**
    * Boolean that represents the ability of the cardholder browser to execute JavaScript.
    * This field is required for requests where device_channel = 02 (BRW).
@@ -126,10 +112,10 @@ export interface BrowserInformation {
    * Available for supporting EMV 3DS 2.3.1 and later versions.
    */
   acceptLanguage?: string[];
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const browserInformationSchema: Schema<BrowserInformation> = expandoObject(
+export const browserInformationSchema: Schema<BrowserInformation> = typedExpandoObject(
   {
     browserAcceptHeader: ['browser_accept_header', optional(string())],
     browserJavaEnabled: ['browser_java_enabled', optional(boolean())],
@@ -141,12 +127,14 @@ export const browserInformationSchema: Schema<BrowserInformation> = expandoObjec
     browserUserAgent: ['browser_user_agent', optional(string())],
     challengeWindowSize: [
       'challenge_window_size',
-      optional(challengeWindowSizeEnumSchema),
+      optional(challengeWindowSizeSchema),
     ],
     browserJavascriptEnabled: [
       'browser_javascript_enabled',
       optional(boolean()),
     ],
     acceptLanguage: ['accept_language', optional(array(string()))],
-  }
+  },
+  'additionalProperties',
+  optional(unknown())
 );

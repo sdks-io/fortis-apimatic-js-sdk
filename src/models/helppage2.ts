@@ -5,22 +5,19 @@
  */
 
 import {
-  expandoObject,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
-import {
-  UserTypeCodeEnum,
-  userTypeCodeEnumSchema,
-} from './userTypeCodeEnum.js';
+import { UserTypeCode, userTypeCodeSchema } from './userTypeCode.js';
 
 /** Helppage Information on `expand` */
 export interface Helppage2 {
-  /** User Type */
-  userTypeCode?: UserTypeCodeEnum;
+  userTypeCode?: UserTypeCode;
   /** Body */
   body?: string;
   /** Title */
@@ -35,16 +32,20 @@ export interface Helppage2 {
   createdUserId?: string | null;
   /** Last User ID that updated the register */
   modifiedUserId?: string | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const helppage2Schema: Schema<Helppage2> = expandoObject({
-  userTypeCode: ['user_type_code', optional(userTypeCodeEnumSchema)],
-  body: ['body', optional(string())],
-  title: ['title', optional(string())],
-  id: ['id', optional(string())],
-  createdTs: ['created_ts', optional(nullable(number()))],
-  modifiedTs: ['modified_ts', optional(nullable(number()))],
-  createdUserId: ['created_user_id', optional(nullable(string()))],
-  modifiedUserId: ['modified_user_id', optional(nullable(string()))],
-});
+export const helppage2Schema: Schema<Helppage2> = typedExpandoObject(
+  {
+    userTypeCode: ['user_type_code', optional(userTypeCodeSchema)],
+    body: ['body', optional(string())],
+    title: ['title', optional(string())],
+    id: ['id', optional(string())],
+    createdTs: ['created_ts', optional(nullable(number()))],
+    modifiedTs: ['modified_ts', optional(nullable(number()))],
+    createdUserId: ['created_user_id', optional(nullable(string()))],
+    modifiedUserId: ['modified_user_id', optional(nullable(string()))],
+  },
+  'additionalProperties',
+  optional(unknown())
+);

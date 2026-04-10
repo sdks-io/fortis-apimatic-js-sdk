@@ -6,12 +6,13 @@
 
 import {
   boolean,
-  expandoObject,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 
 /** Developer Company Information on `expand` */
@@ -32,16 +33,20 @@ export interface DeveloperCompany {
   createdUserId?: string | null;
   /** Last User ID that updated the register */
   modifiedUserId?: string | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const developerCompanySchema: Schema<DeveloperCompany> = expandoObject({
-  title: ['title', optional(string())],
-  description: ['description', optional(string())],
-  id: ['id', optional(string())],
-  active: ['active', optional(boolean())],
-  createdTs: ['created_ts', optional(number())],
-  modifiedTs: ['modified_ts', optional(number())],
-  createdUserId: ['created_user_id', optional(nullable(string()))],
-  modifiedUserId: ['modified_user_id', optional(nullable(string()))],
-});
+export const developerCompanySchema: Schema<DeveloperCompany> = typedExpandoObject(
+  {
+    title: ['title', optional(string())],
+    description: ['description', optional(string())],
+    id: ['id', optional(string())],
+    active: ['active', optional(boolean())],
+    createdTs: ['created_ts', optional(number())],
+    modifiedTs: ['modified_ts', optional(number())],
+    createdUserId: ['created_user_id', optional(nullable(string()))],
+    modifiedUserId: ['modified_user_id', optional(nullable(string()))],
+  },
+  'additionalProperties',
+  optional(unknown())
+);

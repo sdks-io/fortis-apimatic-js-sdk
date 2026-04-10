@@ -3,6 +3,8 @@
 
 field_configuration
 
+*This model accepts additional fields of type unknown.*
+
 ## Structure
 
 `FieldConfiguration`
@@ -12,22 +14,27 @@ field_configuration
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `cssMini` | `boolean \| undefined` | Optional | CSS Mini |
-| `stack` | [`StackEnum \| undefined`](../../doc/models/stack-enum.md) | Optional | Stack |
-| `header` | [`Header \| undefined`](../../doc/models/header.md) | Optional | Header |
-| `body` | [`Body \| undefined`](../../doc/models/body.md) | Optional | Body |
-| `footer` | [`Footer \| undefined`](../../doc/models/footer.md) | Optional | Footer |
+| `stack` | [`Stack \| undefined`](../../doc/models/stack.md) | Optional | - |
+| `header` | [`Header2 \| undefined`](../../doc/models/header-2.md) | Optional | - |
+| `body` | [`Body2 \| undefined`](../../doc/models/body-2.md) | Optional | - |
+| `footer` | [`Footer2 \| undefined`](../../doc/models/footer-2.md) | Optional | - |
+| `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
 ## Example (as JSON)
 
 ```json
 {
   "css_mini": true,
-  "stack": "vertical",
+  "stack": "horizontal",
   "header": {
     "settings": {
       "enabled": false,
       "columns": 202.28,
-      "rows": 235.78
+      "rows": 235.78,
+      "exampleAdditionalProperty": {
+        "key1": "val1",
+        "key2": "val2"
+      }
     },
     "fields": [
       {
@@ -39,15 +46,27 @@ field_configuration
           "position8",
           "position9"
         ],
-        "required": false
+        "required": false,
+        "exampleAdditionalProperty": {
+          "key1": "val1",
+          "key2": "val2"
+        }
       }
-    ]
+    ],
+    "exampleAdditionalProperty": {
+      "key1": "val1",
+      "key2": "val2"
+    }
   },
   "body": {
     "settings": {
       "enabled": false,
       "columns": 202.28,
-      "rows": 235.78
+      "rows": 235.78,
+      "exampleAdditionalProperty": {
+        "key1": "val1",
+        "key2": "val2"
+      }
     },
     "fields": [
       {
@@ -59,7 +78,11 @@ field_configuration
           "position8",
           "position9"
         ],
-        "required": false
+        "required": false,
+        "exampleAdditionalProperty": {
+          "key1": "val1",
+          "key2": "val2"
+        }
       },
       {
         "id": "id8",
@@ -70,7 +93,11 @@ field_configuration
           "position8",
           "position9"
         ],
-        "required": false
+        "required": false,
+        "exampleAdditionalProperty": {
+          "key1": "val1",
+          "key2": "val2"
+        }
       },
       {
         "id": "id8",
@@ -81,15 +108,27 @@ field_configuration
           "position8",
           "position9"
         ],
-        "required": false
+        "required": false,
+        "exampleAdditionalProperty": {
+          "key1": "val1",
+          "key2": "val2"
+        }
       }
-    ]
+    ],
+    "exampleAdditionalProperty": {
+      "key1": "val1",
+      "key2": "val2"
+    }
   },
   "footer": {
     "settings": {
       "enabled": false,
       "columns": 202.28,
-      "rows": 235.78
+      "rows": 235.78,
+      "exampleAdditionalProperty": {
+        "key1": "val1",
+        "key2": "val2"
+      }
     },
     "fields": [
       {
@@ -101,7 +140,11 @@ field_configuration
           "position8",
           "position9"
         ],
-        "required": false
+        "required": false,
+        "exampleAdditionalProperty": {
+          "key1": "val1",
+          "key2": "val2"
+        }
       },
       {
         "id": "id8",
@@ -112,9 +155,21 @@ field_configuration
           "position8",
           "position9"
         ],
-        "required": false
+        "required": false,
+        "exampleAdditionalProperty": {
+          "key1": "val1",
+          "key2": "val2"
+        }
       }
-    ]
+    ],
+    "exampleAdditionalProperty": {
+      "key1": "val1",
+      "key2": "val2"
+    }
+  },
+  "exampleAdditionalProperty": {
+    "key1": "val1",
+    "key2": "val2"
   }
 }
 ```

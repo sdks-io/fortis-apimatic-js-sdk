@@ -7,41 +7,41 @@
 import {
   array,
   boolean,
-  expandoObject,
   lazy,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
+import {
+  AccountVaultCauProductTransaction,
+  accountVaultCauProductTransactionSchema,
+} from './accountVaultCauProductTransaction.js';
 import {
   ActiveNotificationAlert,
   activeNotificationAlertSchema,
 } from './activeNotificationAlert.js';
-import { Address2, address2Schema } from './address2.js';
+import { Address3, address3Schema } from './address3.js';
 import { AuthRole, authRoleSchema } from './authRole.js';
 import { Changelog, changelogSchema } from './changelog.js';
-import { Contact1, contact1Schema } from './contact1.js';
-import { CreatedUser, createdUserSchema } from './createdUser.js';
-import { Domain, domainSchema } from './domain.js';
-import { EmailBlacklist, emailBlacklistSchema } from './emailBlacklist.js';
-import { Helppage2, helppage2Schema } from './helppage2.js';
+import { Contact3, contact3Schema } from './contact3.js';
+import { Domain1, domain1Schema } from './domain1.js';
+import { EmailBlacklist1, emailBlacklist1Schema } from './emailBlacklist1.js';
+import { Helppage, helppageSchema } from './helppage.js';
 import { Location18, location18Schema } from './location18.js';
 import {
   Locationmarketplace,
   locationmarketplaceSchema,
 } from './locationmarketplace.js';
 import { LocationUser, locationUserSchema } from './locationUser.js';
-import { PrimaryLocation, primaryLocationSchema } from './primaryLocation.js';
 import { ReceivedEmail, receivedEmailSchema } from './receivedEmail.js';
-import { Resources, resourcesSchema } from './resources.js';
-import { StatusCodeEnum, statusCodeEnumSchema } from './statusCodeEnum.js';
-import { UiPrefs, uiPrefsSchema } from './uiPrefs.js';
-import {
-  UserTypeCodeEnum,
-  userTypeCodeEnumSchema,
-} from './userTypeCodeEnum.js';
+import { Resources1, resources1Schema } from './resources1.js';
+import { UiPrefs1, uiPrefs1Schema } from './uiPrefs1.js';
+import { User9, user9Schema } from './user9.js';
+import { UserTypeCode, userTypeCodeSchema } from './userTypeCode.js';
 
 export interface Data34 {
   /** Account Number */
@@ -82,16 +82,14 @@ export interface Data34 {
   termsConditionCode?: string | null;
   /** Time zone */
   tz?: string;
-  /** Ui Prefs */
-  uiPrefs?: UiPrefs;
+  uiPrefs?: UiPrefs1;
   /** Username */
   username?: string;
   /** User Api Key */
   userApiKey?: string | null;
   /** User Hash Key */
   userHashKey?: string | null;
-  /** User Type */
-  userTypeCode?: UserTypeCodeEnum;
+  userTypeCode?: UserTypeCode;
   /** Password */
   password?: string | null;
   /** Zip */
@@ -102,14 +100,12 @@ export interface Data34 {
   contactApiId?: string | null;
   /** Primary LocationApi ID */
   primaryLocationApiId?: string | null;
-  /** Status Code */
-  statusCode?: StatusCodeEnum | null;
+  statusCode?: unknown;
   /** API Only */
   apiOnly?: boolean;
   /** Is Invitation */
   isInvitation?: boolean;
-  /** Address */
-  address?: Address2;
+  address?: Address3;
   /** User ID */
   id?: string;
   /** Status */
@@ -140,12 +136,10 @@ export interface Data34 {
   logApiResponseBodyTs?: number | null;
   /** Location Information on `expand` */
   locations?: Location18[];
-  /** Primary Location Information on `expand` */
-  primaryLocation?: PrimaryLocation;
+  primaryLocation?: AccountVaultCauProductTransaction;
   /** Received Email Information on `expand` */
   receivedEmails?: ReceivedEmail[];
-  /** Contact Information on `expand` */
-  contact?: Contact1;
+  contact?: Contact3;
   /** Is Deletable Information on `expand` */
   isDeletable?: boolean;
   /** Active Notification Alert Information on `expand` */
@@ -156,99 +150,104 @@ export interface Data34 {
   authRoles?: AuthRole[];
   /** Changelog Information on `expand` */
   changelogs?: Changelog[];
-  /** Resource Information on `expand` */
-  resources?: Resources;
-  /** Domain Information on `expand` */
-  domain?: Domain;
-  /** User Information on `expand` */
-  createdUser?: CreatedUser;
+  resources?: Resources1;
+  domain?: Domain1;
+  createdUser?: User9;
   /** Locationmarketplaces Information on `expand` */
   locationMarketplaces?: Locationmarketplace[];
-  /** Email Blacklist Information on `expand` */
-  emailBlacklist?: EmailBlacklist;
-  /** Helppage Information on `expand` */
-  helppage?: Helppage2;
-  [key: string]: unknown;
+  emailBlacklist?: EmailBlacklist1;
+  helppage?: Helppage;
+  additionalProperties?: Record<string, unknown>;
 }
 
 export const data34Schema: Schema<Data34> = lazy(() =>
-  expandoObject({
-    accountNumber: ['account_number', optional(nullable(string()))],
-    brandingDomainUrl: ['branding_domain_url', optional(nullable(string()))],
-    cellPhone: ['cell_phone', optional(nullable(string()))],
-    companyName: ['company_name', optional(nullable(string()))],
-    contactId: ['contact_id', optional(nullable(string()))],
-    dateOfBirth: ['date_of_birth', optional(nullable(string()))],
-    domainId: ['domain_id', optional(nullable(string()))],
-    email: ['email', optional(string())],
-    emailTrxReceipt: ['email_trx_receipt', optional(boolean())],
-    homePhone: ['home_phone', optional(nullable(string()))],
-    firstName: ['first_name', optional(nullable(string()))],
-    lastName: ['last_name', optional(string())],
-    locale: ['locale', optional(nullable(string()))],
-    officePhone: ['office_phone', optional(nullable(string()))],
-    officeExtPhone: ['office_ext_phone', optional(nullable(string()))],
-    primaryLocationId: ['primary_location_id', optional(string())],
-    requiresNewPassword: [
-      'requires_new_password',
-      optional(nullable(string())),
-    ],
-    termsConditionCode: ['terms_condition_code', optional(nullable(string()))],
-    tz: ['tz', optional(string())],
-    uiPrefs: ['ui_prefs', optional(uiPrefsSchema)],
-    username: ['username', optional(string())],
-    userApiKey: ['user_api_key', optional(nullable(string()))],
-    userHashKey: ['user_hash_key', optional(nullable(string()))],
-    userTypeCode: ['user_type_code', optional(userTypeCodeEnumSchema)],
-    password: ['password', optional(nullable(string()))],
-    zip: ['zip', optional(nullable(string()))],
-    locationId: ['location_id', optional(nullable(string()))],
-    contactApiId: ['contact_api_id', optional(nullable(string()))],
-    primaryLocationApiId: [
-      'primary_location_api_id',
-      optional(nullable(string())),
-    ],
-    statusCode: ['status_code', optional(nullable(statusCodeEnumSchema))],
-    apiOnly: ['api_only', optional(boolean())],
-    isInvitation: ['is_invitation', optional(boolean())],
-    address: ['address', optional(address2Schema)],
-    id: ['id', optional(string())],
-    status: ['status', optional(boolean())],
-    loginAttempts: ['login_attempts', optional(number())],
-    lastLoginTs: ['last_login_ts', optional(number())],
-    createdTs: ['created_ts', optional(number())],
-    modifiedTs: ['modified_ts', optional(number())],
-    createdUserId: ['created_user_id', optional(string())],
-    termsAcceptedTs: ['terms_accepted_ts', optional(nullable(number()))],
-    termsAgreeIp: ['terms_agree_ip', optional(nullable(string()))],
-    currentDateTime: ['current_date_time', optional(string())],
-    currentLoginIp: ['current_login_ip', optional(nullable(string()))],
-    currentLogin: ['current_login', optional(nullable(number()))],
-    sftpAccess: ['sftp_access', optional(boolean())],
-    logApiResponseBodyTs: [
-      'log_api_response_body_ts',
-      optional(nullable(number())),
-    ],
-    locations: ['locations', optional(array(location18Schema))],
-    primaryLocation: ['primary_location', optional(primaryLocationSchema)],
-    receivedEmails: ['received_emails', optional(array(receivedEmailSchema))],
-    contact: ['contact', optional(contact1Schema)],
-    isDeletable: ['isDeletable', optional(boolean())],
-    activeNotificationAlerts: [
-      'active_notification_alerts',
-      optional(array(activeNotificationAlertSchema)),
-    ],
-    locationUsers: ['location_users', optional(array(locationUserSchema))],
-    authRoles: ['auth_roles', optional(array(authRoleSchema))],
-    changelogs: ['changelogs', optional(array(changelogSchema))],
-    resources: ['resources', optional(resourcesSchema)],
-    domain: ['domain', optional(domainSchema)],
-    createdUser: ['created_user', optional(createdUserSchema)],
-    locationMarketplaces: [
-      'location_marketplaces',
-      optional(array(locationmarketplaceSchema)),
-    ],
-    emailBlacklist: ['email_blacklist', optional(emailBlacklistSchema)],
-    helppage: ['helppage', optional(helppage2Schema)],
-  })
+  typedExpandoObject(
+    {
+      accountNumber: ['account_number', optional(nullable(string()))],
+      brandingDomainUrl: ['branding_domain_url', optional(nullable(string()))],
+      cellPhone: ['cell_phone', optional(nullable(string()))],
+      companyName: ['company_name', optional(nullable(string()))],
+      contactId: ['contact_id', optional(nullable(string()))],
+      dateOfBirth: ['date_of_birth', optional(nullable(string()))],
+      domainId: ['domain_id', optional(nullable(string()))],
+      email: ['email', optional(string())],
+      emailTrxReceipt: ['email_trx_receipt', optional(boolean())],
+      homePhone: ['home_phone', optional(nullable(string()))],
+      firstName: ['first_name', optional(nullable(string()))],
+      lastName: ['last_name', optional(string())],
+      locale: ['locale', optional(nullable(string()))],
+      officePhone: ['office_phone', optional(nullable(string()))],
+      officeExtPhone: ['office_ext_phone', optional(nullable(string()))],
+      primaryLocationId: ['primary_location_id', optional(string())],
+      requiresNewPassword: [
+        'requires_new_password',
+        optional(nullable(string())),
+      ],
+      termsConditionCode: [
+        'terms_condition_code',
+        optional(nullable(string())),
+      ],
+      tz: ['tz', optional(string())],
+      uiPrefs: ['ui_prefs', optional(uiPrefs1Schema)],
+      username: ['username', optional(string())],
+      userApiKey: ['user_api_key', optional(nullable(string()))],
+      userHashKey: ['user_hash_key', optional(nullable(string()))],
+      userTypeCode: ['user_type_code', optional(userTypeCodeSchema)],
+      password: ['password', optional(nullable(string()))],
+      zip: ['zip', optional(nullable(string()))],
+      locationId: ['location_id', optional(nullable(string()))],
+      contactApiId: ['contact_api_id', optional(nullable(string()))],
+      primaryLocationApiId: [
+        'primary_location_api_id',
+        optional(nullable(string())),
+      ],
+      statusCode: ['status_code', optional(unknown())],
+      apiOnly: ['api_only', optional(boolean())],
+      isInvitation: ['is_invitation', optional(boolean())],
+      address: ['address', optional(address3Schema)],
+      id: ['id', optional(string())],
+      status: ['status', optional(boolean())],
+      loginAttempts: ['login_attempts', optional(number())],
+      lastLoginTs: ['last_login_ts', optional(number())],
+      createdTs: ['created_ts', optional(number())],
+      modifiedTs: ['modified_ts', optional(number())],
+      createdUserId: ['created_user_id', optional(string())],
+      termsAcceptedTs: ['terms_accepted_ts', optional(nullable(number()))],
+      termsAgreeIp: ['terms_agree_ip', optional(nullable(string()))],
+      currentDateTime: ['current_date_time', optional(string())],
+      currentLoginIp: ['current_login_ip', optional(nullable(string()))],
+      currentLogin: ['current_login', optional(nullable(number()))],
+      sftpAccess: ['sftp_access', optional(boolean())],
+      logApiResponseBodyTs: [
+        'log_api_response_body_ts',
+        optional(nullable(number())),
+      ],
+      locations: ['locations', optional(array(location18Schema))],
+      primaryLocation: [
+        'primary_location',
+        optional(accountVaultCauProductTransactionSchema),
+      ],
+      receivedEmails: ['received_emails', optional(array(receivedEmailSchema))],
+      contact: ['contact', optional(contact3Schema)],
+      isDeletable: ['isDeletable', optional(boolean())],
+      activeNotificationAlerts: [
+        'active_notification_alerts',
+        optional(array(activeNotificationAlertSchema)),
+      ],
+      locationUsers: ['location_users', optional(array(locationUserSchema))],
+      authRoles: ['auth_roles', optional(array(authRoleSchema))],
+      changelogs: ['changelogs', optional(array(changelogSchema))],
+      resources: ['resources', optional(resources1Schema)],
+      domain: ['domain', optional(domain1Schema)],
+      createdUser: ['created_user', optional(user9Schema)],
+      locationMarketplaces: [
+        'location_marketplaces',
+        optional(array(locationmarketplaceSchema)),
+      ],
+      emailBlacklist: ['email_blacklist', optional(emailBlacklist1Schema)],
+      helppage: ['helppage', optional(helppageSchema)],
+    },
+    'additionalProperties',
+    optional(unknown())
+  )
 );

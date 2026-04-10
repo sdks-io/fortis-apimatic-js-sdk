@@ -6,12 +6,13 @@
 
 import {
   boolean,
-  expandoObject,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 
 export interface ProductFile1 {
@@ -43,22 +44,26 @@ export interface ProductFile1 {
   active?: boolean;
   /** User ID Created the register */
   createdUserId?: string | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const productFile1Schema: Schema<ProductFile1> = expandoObject({
-  title: ['title', optional(string())],
-  productFileCredentialId: ['product_file_credential_id', optional(string())],
-  freeBytes: ['free_bytes', optional(nullable(number()))],
-  byteIncrement: ['byte_increment', optional(nullable(number()))],
-  maxFileSizeBytes: ['max_file_size_bytes', optional(nullable(number()))],
-  incrementCost: ['increment_cost', optional(nullable(number()))],
-  monthlyFee: ['monthly_fee', optional(nullable(number()))],
-  fileExtAllowed: ['file_ext_allowed', optional(nullable(string()))],
-  container: ['container', optional(nullable(string()))],
-  id: ['id', optional(string())],
-  createdTs: ['created_ts', optional(nullable(number()))],
-  modifiedTs: ['modified_ts', optional(nullable(number()))],
-  active: ['active', optional(boolean())],
-  createdUserId: ['created_user_id', optional(nullable(string()))],
-});
+export const productFile1Schema: Schema<ProductFile1> = typedExpandoObject(
+  {
+    title: ['title', optional(string())],
+    productFileCredentialId: ['product_file_credential_id', optional(string())],
+    freeBytes: ['free_bytes', optional(nullable(number()))],
+    byteIncrement: ['byte_increment', optional(nullable(number()))],
+    maxFileSizeBytes: ['max_file_size_bytes', optional(nullable(number()))],
+    incrementCost: ['increment_cost', optional(nullable(number()))],
+    monthlyFee: ['monthly_fee', optional(nullable(number()))],
+    fileExtAllowed: ['file_ext_allowed', optional(nullable(string()))],
+    container: ['container', optional(nullable(string()))],
+    id: ['id', optional(string())],
+    createdTs: ['created_ts', optional(nullable(number()))],
+    modifiedTs: ['modified_ts', optional(nullable(number()))],
+    active: ['active', optional(boolean())],
+    createdUserId: ['created_user_id', optional(nullable(string()))],
+  },
+  'additionalProperties',
+  optional(unknown())
+);

@@ -5,12 +5,13 @@
  */
 
 import {
-  expandoObject,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 
 export interface AuthRole {
@@ -28,15 +29,19 @@ export interface AuthRole {
   createdUserId?: string | null;
   /** System generated id for user who created record */
   modifiedUserId?: string | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const authRoleSchema: Schema<AuthRole> = expandoObject({
-  userId: ['user_id', optional(string())],
-  authRoleCode: ['auth_role_code', optional(number())],
-  code: ['code', optional(number())],
-  createdTs: ['created_ts', optional(number())],
-  modifiedTs: ['modified_ts', optional(number())],
-  createdUserId: ['created_user_id', optional(nullable(string()))],
-  modifiedUserId: ['modified_user_id', optional(nullable(string()))],
-});
+export const authRoleSchema: Schema<AuthRole> = typedExpandoObject(
+  {
+    userId: ['user_id', optional(string())],
+    authRoleCode: ['auth_role_code', optional(number())],
+    code: ['code', optional(number())],
+    createdTs: ['created_ts', optional(number())],
+    modifiedTs: ['modified_ts', optional(number())],
+    createdUserId: ['created_user_id', optional(nullable(string()))],
+    modifiedUserId: ['modified_user_id', optional(nullable(string()))],
+  },
+  'additionalProperties',
+  optional(unknown())
+);

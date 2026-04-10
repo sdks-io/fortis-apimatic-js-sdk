@@ -7,34 +7,31 @@
 import {
   array,
   boolean,
-  expandoObject,
   lazy,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 import {
   AdditionalAccess,
   additionalAccessSchema,
 } from './additionalAccess.js';
-import { Address1, address1Schema } from './address1.js';
-import { BrandingDomain, brandingDomainSchema } from './brandingDomain.js';
+import { Address6, address6Schema } from './address6.js';
+import { BrandingDomain2, brandingDomain2Schema } from './brandingDomain2.js';
 import {
-  LocationTypeEnum,
-  locationTypeEnumSchema,
-} from './locationTypeEnum.js';
+  ProductAccountvault1,
+  productAccountvault1Schema,
+} from './productAccountvault1.js';
+import { ProductFile1, productFile1Schema } from './productFile1.js';
 import {
-  ProductAccountvault,
-  productAccountvaultSchema,
-} from './productAccountvault.js';
-import { ProductFile, productFileSchema } from './productFile.js';
-import {
-  ProductRecurring,
-  productRecurringSchema,
-} from './productRecurring.js';
-import { ProductToken, productTokenSchema } from './productToken.js';
+  ProductRecurring1,
+  productRecurring1Schema,
+} from './productRecurring1.js';
+import { ProductToken1, productToken1Schema } from './productToken1.js';
 import {
   ProductTransaction1,
   productTransaction1Schema,
@@ -51,8 +48,7 @@ export interface Data11 {
   modifiedTs?: number;
   /** Account number */
   accountNumber?: string | null;
-  /** Address */
-  address?: Address1;
+  address?: Address6;
   /** GUID for Branding Domain */
   brandingDomainId?: string | null;
   /** If true, will email contact receipt for any transaction */
@@ -91,75 +87,76 @@ export interface Data11 {
   showContactFiles?: boolean;
   /** User ID Created the register */
   createdUserId?: string | null;
-  /** Location Type */
-  locationType?: LocationTypeEnum | null;
+  locationType?: unknown;
   /** Branding domain URL */
   brandingDomainUrl?: string | null;
-  /** Branding domain array */
-  brandingDomain?: BrandingDomain;
+  brandingDomain?: BrandingDomain2;
   /** Product Transactions array */
   productTransactions?: ProductTransaction1[];
-  /** Product file array */
-  productFile?: ProductFile;
-  /** Product Token array (legacy) */
-  productAccountvault?: ProductAccountvault;
-  /** Product Token array */
-  productToken?: ProductToken;
-  /** Product recurring array */
-  productRecurring?: ProductRecurring;
+  productFile?: ProductFile1;
+  productAccountvault?: ProductAccountvault1;
+  productToken?: ProductToken1;
+  productRecurring?: ProductRecurring1;
   /** Tags array */
   tags?: Tag[];
   /** Terminals array */
   terminals?: Terminal2[];
   additionalAccess?: AdditionalAccess;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
 export const data11Schema: Schema<Data11> = lazy(() =>
-  expandoObject({
-    id: ['id', optional(string())],
-    createdTs: ['created_ts', optional(number())],
-    modifiedTs: ['modified_ts', optional(number())],
-    accountNumber: ['account_number', optional(nullable(string()))],
-    address: ['address', optional(address1Schema)],
-    brandingDomainId: ['branding_domain_id', optional(nullable(string()))],
-    contactEmailTrxReceiptDefault: [
-      'contact_email_trx_receipt_default',
-      optional(boolean()),
-    ],
-    defaultAch: ['default_ach', optional(nullable(string()))],
-    defaultCc: ['default_cc', optional(nullable(string()))],
-    emailReplyTo: ['email_reply_to', optional(nullable(string()))],
-    fax: ['fax', optional(nullable(string()))],
-    locationApiId: ['location_api_id', optional(nullable(string()))],
-    locationApiKey: ['location_api_key', optional(nullable(string()))],
-    locationC1: ['location_c1', optional(nullable(string()))],
-    locationC2: ['location_c2', optional(nullable(string()))],
-    locationC3: ['location_c3', optional(nullable(string()))],
-    name: ['name', optional(string())],
-    officePhone: ['office_phone', optional(nullable(string()))],
-    officeExtPhone: ['office_ext_phone', optional(nullable(string()))],
-    tz: ['tz', optional(nullable(string()))],
-    parentId: ['parent_id', optional(nullable(string()))],
-    showContactNotes: ['show_contact_notes', optional(boolean())],
-    showContactFiles: ['show_contact_files', optional(boolean())],
-    createdUserId: ['created_user_id', optional(nullable(string()))],
-    locationType: ['location_type', optional(nullable(locationTypeEnumSchema))],
-    brandingDomainUrl: ['branding_domain_url', optional(nullable(string()))],
-    brandingDomain: ['branding_domain', optional(brandingDomainSchema)],
-    productTransactions: [
-      'product_transactions',
-      optional(array(productTransaction1Schema)),
-    ],
-    productFile: ['product_file', optional(productFileSchema)],
-    productAccountvault: [
-      'product_accountvault',
-      optional(productAccountvaultSchema),
-    ],
-    productToken: ['product_token', optional(productTokenSchema)],
-    productRecurring: ['product_recurring', optional(productRecurringSchema)],
-    tags: ['tags', optional(array(tagSchema))],
-    terminals: ['terminals', optional(array(terminal2Schema))],
-    additionalAccess: ['additional_access', optional(additionalAccessSchema)],
-  })
+  typedExpandoObject(
+    {
+      id: ['id', optional(string())],
+      createdTs: ['created_ts', optional(number())],
+      modifiedTs: ['modified_ts', optional(number())],
+      accountNumber: ['account_number', optional(nullable(string()))],
+      address: ['address', optional(address6Schema)],
+      brandingDomainId: ['branding_domain_id', optional(nullable(string()))],
+      contactEmailTrxReceiptDefault: [
+        'contact_email_trx_receipt_default',
+        optional(boolean()),
+      ],
+      defaultAch: ['default_ach', optional(nullable(string()))],
+      defaultCc: ['default_cc', optional(nullable(string()))],
+      emailReplyTo: ['email_reply_to', optional(nullable(string()))],
+      fax: ['fax', optional(nullable(string()))],
+      locationApiId: ['location_api_id', optional(nullable(string()))],
+      locationApiKey: ['location_api_key', optional(nullable(string()))],
+      locationC1: ['location_c1', optional(nullable(string()))],
+      locationC2: ['location_c2', optional(nullable(string()))],
+      locationC3: ['location_c3', optional(nullable(string()))],
+      name: ['name', optional(string())],
+      officePhone: ['office_phone', optional(nullable(string()))],
+      officeExtPhone: ['office_ext_phone', optional(nullable(string()))],
+      tz: ['tz', optional(nullable(string()))],
+      parentId: ['parent_id', optional(nullable(string()))],
+      showContactNotes: ['show_contact_notes', optional(boolean())],
+      showContactFiles: ['show_contact_files', optional(boolean())],
+      createdUserId: ['created_user_id', optional(nullable(string()))],
+      locationType: ['location_type', optional(unknown())],
+      brandingDomainUrl: ['branding_domain_url', optional(nullable(string()))],
+      brandingDomain: ['branding_domain', optional(brandingDomain2Schema)],
+      productTransactions: [
+        'product_transactions',
+        optional(array(productTransaction1Schema)),
+      ],
+      productFile: ['product_file', optional(productFile1Schema)],
+      productAccountvault: [
+        'product_accountvault',
+        optional(productAccountvault1Schema),
+      ],
+      productToken: ['product_token', optional(productToken1Schema)],
+      productRecurring: [
+        'product_recurring',
+        optional(productRecurring1Schema),
+      ],
+      tags: ['tags', optional(array(tagSchema))],
+      terminals: ['terminals', optional(array(terminal2Schema))],
+      additionalAccess: ['additional_access', optional(additionalAccessSchema)],
+    },
+    'additionalProperties',
+    optional(unknown())
+  )
 );

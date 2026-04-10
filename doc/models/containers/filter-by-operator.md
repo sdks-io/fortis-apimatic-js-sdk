@@ -9,5 +9,5 @@
 
 | Type |
 |  --- |
-| [`Operator1Enum`](../../../doc/models/operator-1-enum.md) |
+| [`Operator1`](../../../doc/models/operator-1.md) |
 

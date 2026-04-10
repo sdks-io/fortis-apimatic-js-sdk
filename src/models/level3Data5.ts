@@ -6,16 +6,16 @@
 
 import {
   array,
-  expandoObject,
   lazy,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 import { LineItem19, lineItem19Schema } from './lineItem19.js';
-import { TaxExemptEnum, taxExemptEnumSchema } from './taxExemptEnum.js';
 
 /** Level 3 data object */
 export interface Level3Data5 {
@@ -35,27 +35,30 @@ export interface Level3Data5 {
   shiptoZipCode?: string | null;
   /** Amount of any value added taxes ,Can accept Two (2) decimal places. */
   taxAmount?: number | null;
-  /** Sales Tax Exempt. Allowed values: “1”, “0”. */
-  taxExempt?: TaxExemptEnum | null;
+  taxExempt?: unknown;
   /** Array of line items in transaction */
   lineItems: LineItem19[];
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
 export const level3Data5Schema: Schema<Level3Data5> = lazy(() =>
-  expandoObject({
-    destinationCountryCode: [
-      'destination_country_code',
-      optional(nullable(string())),
-    ],
-    dutyAmount: ['duty_amount', optional(nullable(number()))],
-    freightAmount: ['freight_amount', optional(nullable(number()))],
-    nationalTax: ['national_tax', optional(nullable(number()))],
-    salesTax: ['sales_tax', optional(nullable(number()))],
-    shipfromZipCode: ['shipfrom_zip_code', optional(nullable(string()))],
-    shiptoZipCode: ['shipto_zip_code', optional(nullable(string()))],
-    taxAmount: ['tax_amount', optional(nullable(number()))],
-    taxExempt: ['tax_exempt', optional(nullable(taxExemptEnumSchema))],
-    lineItems: ['line_items', array(lineItem19Schema)],
-  })
+  typedExpandoObject(
+    {
+      destinationCountryCode: [
+        'destination_country_code',
+        optional(nullable(string())),
+      ],
+      dutyAmount: ['duty_amount', optional(nullable(number()))],
+      freightAmount: ['freight_amount', optional(nullable(number()))],
+      nationalTax: ['national_tax', optional(nullable(number()))],
+      salesTax: ['sales_tax', optional(nullable(number()))],
+      shipfromZipCode: ['shipfrom_zip_code', optional(nullable(string()))],
+      shiptoZipCode: ['shipto_zip_code', optional(nullable(string()))],
+      taxAmount: ['tax_amount', optional(nullable(number()))],
+      taxExempt: ['tax_exempt', optional(unknown())],
+      lineItems: ['line_items', array(lineItem19Schema)],
+    },
+    'additionalProperties',
+    optional(unknown())
+  )
 );

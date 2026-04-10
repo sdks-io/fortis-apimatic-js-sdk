@@ -1,6 +1,8 @@
 
 # Postback Log
 
+*This model accepts additional fields of type unknown.*
+
 ## Structure
 
 `PostbackLog`
@@ -9,7 +11,7 @@
 
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
-| `postbackStatusId` | [`PostbackStatusIdEnum \| null \| undefined`](../../doc/models/postback-status-id-enum.md) | Optional | Postback Status Id |
+| `postbackStatusId` | `unknown \| undefined` | Optional | - |
 | `id` | `string \| undefined` | Optional | Postback Log Id<br><br>**Constraints**: *Pattern*: `^(([0-9a-fA-F\-]{24,36})\|(([0-9a-fA-F]{8})-(([0-9a-fA-F]{4}\-){3})([0-9a-fA-F]{12})))$` |
 | `postbackConfigId` | `string \| undefined` | Optional | Postback Config Id<br><br>**Constraints**: *Pattern*: `^(([0-9a-fA-F\-]{24,36})\|(([0-9a-fA-F]{8})-(([0-9a-fA-F]{4}\-){3})([0-9a-fA-F]{12})))$` |
 | `changelogId` | `string \| undefined` | Optional | Changelog Id<br><br>**Constraints**: *Pattern*: `^(([0-9a-fA-F\-]{24,36})\|(([0-9a-fA-F]{8})-(([0-9a-fA-F]{4}\-){3})([0-9a-fA-F]{12})))$` |
@@ -18,6 +20,7 @@
 | `createdTs` | `number \| null \| undefined` | Optional | Created Time Stamp |
 | `model` | `string \| null \| undefined` | Optional | MOdel |
 | `modelId` | `string \| null \| undefined` | Optional | Model Id<br><br>**Constraints**: *Pattern*: `^(([0-9a-fA-F\-]{24,36})\|(([0-9a-fA-F]{8})-(([0-9a-fA-F]{4}\-){3})([0-9a-fA-F]{12})))$` |
+| `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
 ## Example (as JSON)
 
@@ -29,8 +32,15 @@
   "next_run_ts": 1422040992,
   "created_ts": 1422040992,
   "model_id": "11e95f8ec39de8fbdb0a4f1a",
-  "postback_status_id": 3,
-  "http_verb": "http_verb8"
+  "postback_status_id": {
+    "key1": "val1",
+    "key2": "val2"
+  },
+  "http_verb": "http_verb8",
+  "exampleAdditionalProperty": {
+    "key1": "val1",
+    "key2": "val2"
+  }
 }
 ```
 

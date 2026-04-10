@@ -1,6 +1,8 @@
 
 # V1 Declined Recurring Transaction Payments Request
 
+*This model accepts additional fields of type unknown.*
+
 ## Structure
 
 `V1DeclinedRecurringTransactionPaymentsRequest`
@@ -15,13 +17,14 @@
 | `expDate` | `string` | Required | Exp Date<br><br>**Constraints**: *Maximum Length*: `4` |
 | `transactionAmount` | `number` | Required | Transaction Amount<br><br>**Constraints**: `>= 0`, `<= 999999999` |
 | `description` | `string \| undefined` | Optional | Description<br><br>**Constraints**: *Maximum Length*: `255` |
-| `billingAddress` | [`BillingAddress \| undefined`](../../doc/models/billing-address.md) | Optional | Billing Address Object |
+| `billingAddress` | [`BillingAddress7 \| undefined`](../../doc/models/billing-address-7.md) | Optional | - |
 | `tags` | `string[] \| null \| undefined` | Optional | Tags |
 | `replaceAccountVault` | `boolean \| undefined` | Optional | Replace AccountVault |
 | `saveAccount` | `boolean \| undefined` | Optional | Specifies to save account to contacts profile if account_number/track_data is present with either contact_id or contact_api_id in params. |
 | `saveAccountTitle` | `string \| null \| undefined` | Optional | If saving token while running a transaction, this will be the title of the token.<br><br>**Constraints**: *Maximum Length*: `16` |
 | `subtotalAmount` | `number \| null \| undefined` | Optional | Subtotal Amount<br><br>**Constraints**: `>= 0`, `<= 999999999` |
 | `surchargeAmount` | `number \| null \| undefined` | Optional | Surcharge Amount<br><br>**Constraints**: `>= 0`, `<= 999999999` |
+| `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
 ## Example (as JSON)
 
@@ -41,12 +44,21 @@
     "street": "street8",
     "city": "city2",
     "state": "state6",
-    "phone": "phone2"
+    "phone": "phone2",
+    "exampleAdditionalProperty": {
+      "key1": "val1",
+      "key2": "val2"
+    }
   },
   "tags": [
-    "tags3"
+    "tags3",
+    "tags4"
   ],
-  "replace_account_vault": false
+  "replace_account_vault": false,
+  "exampleAdditionalProperty": {
+    "key1": "val1",
+    "key2": "val2"
+  }
 }
 ```
 

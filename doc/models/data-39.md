@@ -1,6 +1,8 @@
 
 # Data 39
 
+*This model accepts additional fields of type unknown.*
+
 ## Structure
 
 `Data39`
@@ -13,7 +15,7 @@
 | `basicAuthUsername` | `string \| null \| undefined` | Optional | Basic Auth Username Information on `expand` |
 | `basicAuthPassword` | `string \| null \| undefined` | Optional | Basic Auth Password Information on `expand` |
 | `expands` | `string \| null \| undefined` | Optional | An option list of expanded data to send with base data. (i.e. set this field to “contact,account_vault” to get the contact an accountvault used to run a transaction.)<br><br>**Constraints**: *Maximum Length*: `512` |
-| `format` | [`FormatEnum \| null \| undefined`](../../doc/models/format-enum.md) | Optional | Options include: api-default |
+| `format` | `unknown \| undefined` | Optional | - |
 | `isActive` | `boolean \| undefined` | Optional | Flag to indicate whether configuration is active (in effect). |
 | `locationId` | `string \| undefined` | Optional | The location identifier of the resource you want to recieve postbacks from.<br><br>**Constraints**: *Pattern*: `^(([0-9a-fA-F\-]{24,36})\|(([0-9a-fA-F]{8})-(([0-9a-fA-F]{4}\-){3})([0-9a-fA-F]{12})))$` |
 | `locationApiId` | `string \| null \| undefined` | Optional | Location Api ID |
@@ -23,11 +25,12 @@
 | `legacy` | `boolean \| undefined` | Optional | Prefer the legacy api format.<br><br>**Default**: `true` |
 | `postbackConfigId` | `string \| null \| undefined` | Optional | Postback Config ID<br><br>**Constraints**: *Pattern*: `^(([0-9a-fA-F\-]{24,36})\|(([0-9a-fA-F]{8})-(([0-9a-fA-F]{4}\-){3})([0-9a-fA-F]{12})))$` |
 | `productTransactionId` | `string \| null \| undefined` | Optional | Required when using 'transaction' or 'transactionbatch' resource<br><br>**Constraints**: *Pattern*: `^(([0-9a-fA-F\-]{24,36})\|(([0-9a-fA-F]{8})-(([0-9a-fA-F]{4}\-){3})([0-9a-fA-F]{12})))$` |
-| `resource` | [`Resource12Enum \| undefined`](../../doc/models/resource-12-enum.md) | Optional | The resource you want to subscribe the postbacks to.<br><br>> Possible values include: 'contact', 'transaction', 'transactionbatch'<br><br>**Constraints**: *Maximum Length*: `128` |
+| `resource` | [`Resource12 \| undefined`](../../doc/models/resource-12.md) | Optional | **Constraints**: *Maximum Length*: `128` |
 | `numberOfAttempts` | `number \| undefined` | Optional | Maximum number of attempts on failure<br><br>**Constraints**: `>= 1`, `<= 5` |
 | `url` | `string \| undefined` | Optional | The URL where the postback will be submitted<br><br>**Constraints**: *Maximum Length*: `512` |
 | `id` | `string \| undefined` | Optional | Postback Config ID<br><br>**Constraints**: *Pattern*: `^(([0-9a-fA-F\-]{24,36})\|(([0-9a-fA-F]{8})-(([0-9a-fA-F]{4}\-){3})([0-9a-fA-F]{12})))$` |
 | `postbackLogs` | [`PostbackLog[] \| undefined`](../../doc/models/postback-log.md) | Optional | Postback Log Information on `expand` |
+| `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
 ## Example (as JSON)
 
@@ -37,7 +40,6 @@
   "basic_auth_username": "username",
   "basic_auth_password": "password",
   "expands": "changelogs,tags",
-  "format": "api-default",
   "is_active": true,
   "location_id": "11e95f8ec39de8fbdb0a4f1a",
   "on_create": true,
@@ -46,10 +48,17 @@
   "legacy": true,
   "postback_config_id": "11e95f8ec39de8fbdb0a4f1a",
   "product_transaction_id": "11e95f8ec39de8fbdb0a4f1a",
-  "resource": "contact",
   "number_of_attempts": 1,
   "url": "https://127.0.0.1/receiver",
-  "id": "11e95f8ec39de8fbdb0a4f1a"
+  "id": "11e95f8ec39de8fbdb0a4f1a",
+  "format": {
+    "key1": "val1",
+    "key2": "val2"
+  },
+  "exampleAdditionalProperty": {
+    "key1": "val1",
+    "key2": "val2"
+  }
 }
 ```
 

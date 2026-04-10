@@ -1,6 +1,8 @@
 
 # Response Remove Verification
 
+*This model accepts additional fields of type unknown.*
+
 ## Structure
 
 `ResponseRemoveVerification`
@@ -9,8 +11,9 @@
 
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
-| `type` | [`Type134Enum \| undefined`](../../doc/models/type-134-enum.md) | Optional | Resource Type<br><br>**Default**: `Type134Enum.RemoveVerification` |
+| `type` | [`Type134 \| undefined`](../../doc/models/type-134.md) | Optional | - |
 | `data` | [`Data32 \| undefined`](../../doc/models/data-32.md) | Optional | - |
+| `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
 ## Example (as JSON)
 
@@ -21,7 +24,15 @@
     "id": "id0",
     "user_id": "user_id8",
     "hash": "hash6",
-    "created_ts": 114
+    "created_ts": 114,
+    "exampleAdditionalProperty": {
+      "key1": "val1",
+      "key2": "val2"
+    }
+  },
+  "exampleAdditionalProperty": {
+    "key1": "val1",
+    "key2": "val2"
   }
 }
 ```

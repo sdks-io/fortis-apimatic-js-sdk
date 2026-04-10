@@ -6,15 +6,14 @@
 
 import {
   boolean,
-  expandoObject,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
-import { AlertTypeEnum, alertTypeEnumSchema } from './alertTypeEnum.js';
-import { AlertTypeIdEnum, alertTypeIdEnumSchema } from './alertTypeIdEnum.js';
 
 export interface ActiveNotificationAlert {
   /** Location ID */
@@ -31,10 +30,8 @@ export interface ActiveNotificationAlert {
   userContact?: boolean;
   /** Include Children */
   includeChildren?: boolean;
-  /** Alert Type */
-  alertType?: AlertTypeEnum | null;
-  /** Alert Type ID */
-  alertTypeId?: AlertTypeIdEnum | null;
+  alertType?: unknown;
+  alertTypeId?: unknown;
   /** Description */
   description?: string | null;
   /** Alert Message */
@@ -49,10 +46,10 @@ export interface ActiveNotificationAlert {
   createdUserId?: string | null;
   /** Last User ID that updated the register */
   modifiedUserId?: string | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const activeNotificationAlertSchema: Schema<ActiveNotificationAlert> = expandoObject(
+export const activeNotificationAlertSchema: Schema<ActiveNotificationAlert> = typedExpandoObject(
   {
     locationId: ['location_id', optional(nullable(string()))],
     locationApiId: ['location_api_id', optional(nullable(string()))],
@@ -61,8 +58,8 @@ export const activeNotificationAlertSchema: Schema<ActiveNotificationAlert> = ex
     userLocation: ['user_location', optional(boolean())],
     userContact: ['user_contact', optional(boolean())],
     includeChildren: ['include_children', optional(boolean())],
-    alertType: ['alert_type', optional(nullable(alertTypeEnumSchema))],
-    alertTypeId: ['alert_type_id', optional(nullable(alertTypeIdEnumSchema))],
+    alertType: ['alert_type', optional(unknown())],
+    alertTypeId: ['alert_type_id', optional(unknown())],
     description: ['description', optional(nullable(string()))],
     alertMessage: ['alert_message', optional(nullable(string()))],
     id: ['id', optional(string())],
@@ -70,5 +67,7 @@ export const activeNotificationAlertSchema: Schema<ActiveNotificationAlert> = ex
     modifiedTs: ['modified_ts', optional(number())],
     createdUserId: ['created_user_id', optional(nullable(string()))],
     modifiedUserId: ['modified_user_id', optional(nullable(string()))],
-  }
+  },
+  'additionalProperties',
+  optional(unknown())
 );

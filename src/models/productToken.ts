@@ -6,12 +6,13 @@
 
 import {
   boolean,
-  expandoObject,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 
 /** Product Token array */
@@ -36,18 +37,22 @@ export interface ProductToken {
   createdUserId?: string | null;
   /** Last User ID that updated the register */
   modifiedUserId?: string | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const productTokenSchema: Schema<ProductToken> = expandoObject({
-  title: ['title', optional(string())],
-  locationId: ['location_id', optional(string())],
-  locationApiId: ['location_api_id', optional(nullable(string()))],
-  multiUseTickets: ['multi_use_tickets', optional(boolean())],
-  id: ['id', optional(string())],
-  active: ['active', optional(boolean())],
-  createdTs: ['created_ts', optional(number())],
-  modifiedTs: ['modified_ts', optional(number())],
-  createdUserId: ['created_user_id', optional(nullable(string()))],
-  modifiedUserId: ['modified_user_id', optional(nullable(string()))],
-});
+export const productTokenSchema: Schema<ProductToken> = typedExpandoObject(
+  {
+    title: ['title', optional(string())],
+    locationId: ['location_id', optional(string())],
+    locationApiId: ['location_api_id', optional(nullable(string()))],
+    multiUseTickets: ['multi_use_tickets', optional(boolean())],
+    id: ['id', optional(string())],
+    active: ['active', optional(boolean())],
+    createdTs: ['created_ts', optional(number())],
+    modifiedTs: ['modified_ts', optional(number())],
+    createdUserId: ['created_user_id', optional(nullable(string()))],
+    modifiedUserId: ['modified_user_id', optional(nullable(string()))],
+  },
+  'additionalProperties',
+  optional(unknown())
+);

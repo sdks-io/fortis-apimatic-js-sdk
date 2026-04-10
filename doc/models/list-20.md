@@ -1,6 +1,8 @@
 
 # List 20
 
+*This model accepts additional fields of type unknown.*
+
 ## Structure
 
 `List20`
@@ -28,20 +30,20 @@
 | `requiresNewPassword` | `string \| null \| undefined` | Optional | Requires New Password<br><br>**Constraints**: *Maximum Length*: `1` |
 | `termsConditionCode` | `string \| null \| undefined` | Optional | Terms Condition (This field is required when updating your own password). |
 | `tz` | `string \| undefined` | Optional | Time zone<br><br>**Constraints**: *Maximum Length*: `30` |
-| `uiPrefs` | [`UiPrefs \| undefined`](../../doc/models/ui-prefs.md) | Optional | Ui Prefs |
+| `uiPrefs` | [`UiPrefs1 \| undefined`](../../doc/models/ui-prefs-1.md) | Optional | - |
 | `username` | `string \| undefined` | Optional | Username<br><br>**Constraints**: *Minimum Length*: `2`, *Maximum Length*: `64` |
 | `userApiKey` | `string \| null \| undefined` | Optional | User Api Key<br><br>**Constraints**: *Minimum Length*: `16`, *Maximum Length*: `64` |
 | `userHashKey` | `string \| null \| undefined` | Optional | User Hash Key<br><br>**Constraints**: *Minimum Length*: `24`, *Maximum Length*: `36` |
-| `userTypeCode` | [`UserTypeCodeEnum \| undefined`](../../doc/models/user-type-code-enum.md) | Optional | User Type |
+| `userTypeCode` | [`UserTypeCode \| undefined`](../../doc/models/user-type-code.md) | Optional | - |
 | `password` | `string \| null \| undefined` | Optional | Password<br><br>**Constraints**: *Minimum Length*: `8`, *Maximum Length*: `128`, *Pattern*: ``^(?=.*[`!@#$%^&*()_+\-=\[\]{};':"\\\|,.<>\/?~])(?=.*[0-9])(?=.*[a-zA-Z]).*$`` |
 | `zip` | `string \| null \| undefined` | Optional | Zip<br><br>**Constraints**: *Minimum Length*: `3`, *Maximum Length*: `10`, *Pattern*: `^[a-zA-Z0-9\-\s]+$` |
 | `locationId` | `string \| null \| undefined` | Optional | Location ID<br><br>**Constraints**: *Pattern*: `^(([0-9a-fA-F\-]{24,36})\|(([0-9a-fA-F]{8})-(([0-9a-fA-F]{4}\-){3})([0-9a-fA-F]{12})))$` |
 | `contactApiId` | `string \| null \| undefined` | Optional | ContactApi Id |
 | `primaryLocationApiId` | `string \| null \| undefined` | Optional | Primary LocationApi ID |
-| `statusCode` | [`StatusCodeEnum \| null \| undefined`](../../doc/models/status-code-enum.md) | Optional | Status Code |
+| `statusCode` | `unknown \| undefined` | Optional | - |
 | `apiOnly` | `boolean \| undefined` | Optional | API Only |
 | `isInvitation` | `boolean \| undefined` | Optional | Is Invitation |
-| `address` | [`Address2 \| undefined`](../../doc/models/address-2.md) | Optional | Address |
+| `address` | [`Address3 \| undefined`](../../doc/models/address-3.md) | Optional | - |
 | `id` | `string \| undefined` | Optional | User ID<br><br>**Constraints**: *Pattern*: `^(([0-9a-fA-F\-]{24,36})\|(([0-9a-fA-F]{8})-(([0-9a-fA-F]{4}\-){3})([0-9a-fA-F]{12})))$` |
 | `status` | `boolean \| undefined` | Optional | Status |
 | `loginAttempts` | `number \| undefined` | Optional | Login Attempts |
@@ -57,20 +59,21 @@
 | `sftpAccess` | `boolean \| undefined` | Optional | SFTP Access |
 | `logApiResponseBodyTs` | `number \| null \| undefined` | Optional | Log Api Response Body |
 | `locations` | [`Location18[] \| undefined`](../../doc/models/location-18.md) | Optional | Location Information on `expand` |
-| `primaryLocation` | [`PrimaryLocation \| undefined`](../../doc/models/primary-location.md) | Optional | Primary Location Information on `expand` |
+| `primaryLocation` | [`AccountVaultCauProductTransaction \| undefined`](../../doc/models/account-vault-cau-product-transaction.md) | Optional | - |
 | `receivedEmails` | [`ReceivedEmail[] \| undefined`](../../doc/models/received-email.md) | Optional | Received Email Information on `expand` |
-| `contact` | [`Contact1 \| undefined`](../../doc/models/contact-1.md) | Optional | Contact Information on `expand` |
+| `contact` | [`Contact3 \| undefined`](../../doc/models/contact-3.md) | Optional | - |
 | `isDeletable` | `boolean \| undefined` | Optional | Is Deletable Information on `expand` |
 | `activeNotificationAlerts` | [`ActiveNotificationAlert[] \| undefined`](../../doc/models/active-notification-alert.md) | Optional | Active Notification Alert Information on `expand` |
 | `locationUsers` | [`LocationUser[] \| undefined`](../../doc/models/location-user.md) | Optional | Location User Information on `expand` |
 | `authRoles` | [`AuthRole[] \| undefined`](../../doc/models/auth-role.md) | Optional | Auth Role Information on `expand` |
 | `changelogs` | [`Changelog[] \| undefined`](../../doc/models/changelog.md) | Optional | Changelog Information on `expand` |
-| `resources` | [`Resources \| undefined`](../../doc/models/resources.md) | Optional | Resource Information on `expand` |
-| `domain` | [`Domain \| undefined`](../../doc/models/domain.md) | Optional | Domain Information on `expand` |
-| `createdUser` | [`CreatedUser \| undefined`](../../doc/models/created-user.md) | Optional | User Information on `expand` |
+| `resources` | [`Resources1 \| undefined`](../../doc/models/resources-1.md) | Optional | - |
+| `domain` | [`Domain1 \| undefined`](../../doc/models/domain-1.md) | Optional | - |
+| `createdUser` | [`User9 \| undefined`](../../doc/models/user-9.md) | Optional | - |
 | `locationMarketplaces` | [`Locationmarketplace[] \| undefined`](../../doc/models/locationmarketplace.md) | Optional | Locationmarketplaces Information on `expand` |
-| `emailBlacklist` | [`EmailBlacklist \| undefined`](../../doc/models/email-blacklist.md) | Optional | Email Blacklist Information on `expand` |
-| `helppage` | [`Helppage2 \| undefined`](../../doc/models/helppage-2.md) | Optional | Helppage Information on `expand` |
+| `emailBlacklist` | [`EmailBlacklist1 \| undefined`](../../doc/models/email-blacklist-1.md) | Optional | - |
+| `helppage` | [`Helppage \| undefined`](../../doc/models/helppage.md) | Optional | - |
+| `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
 ## Example (as JSON)
 
@@ -96,10 +99,8 @@
   "tz": "America/New_York",
   "username": "{user_name}",
   "user_api_key": "234bas8dfn8238f923w2",
-  "user_type_code": 100,
   "zip": "48375",
   "location_id": "11e95f8ec39de8fbdb0a4f1a",
-  "status_code": 1,
   "api_only": false,
   "is_invitation": false,
   "id": "11e95f8ec39de8fbdb0a4f1a",
@@ -113,7 +114,11 @@
   "terms_agree_ip": "192.168.0.10",
   "current_login": 1422040992,
   "log_api_response_body_ts": 1422040992,
-  "isDeletable": true
+  "isDeletable": true,
+  "exampleAdditionalProperty": {
+    "key1": "val1",
+    "key2": "val2"
+  }
 }
 ```
 

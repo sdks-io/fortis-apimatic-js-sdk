@@ -6,11 +6,12 @@
 
 import {
   boolean,
-  expandoObject,
   nullable,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 
 export interface Data19 {
@@ -26,14 +27,18 @@ export interface Data19 {
   smsSuccess?: boolean;
   /** Email */
   email?: string | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const data19Schema: Schema<Data19> = expandoObject({
-  id: ['id', optional(string())],
-  emailLogId: ['email_log_id', optional(nullable(string()))],
-  smsLogId: ['sms_log_id', optional(nullable(string()))],
-  success: ['success', optional(boolean())],
-  smsSuccess: ['sms_success', optional(boolean())],
-  email: ['email', optional(nullable(string()))],
-});
+export const data19Schema: Schema<Data19> = typedExpandoObject(
+  {
+    id: ['id', optional(string())],
+    emailLogId: ['email_log_id', optional(nullable(string()))],
+    smsLogId: ['sms_log_id', optional(nullable(string()))],
+    success: ['success', optional(boolean())],
+    smsSuccess: ['sms_success', optional(boolean())],
+    email: ['email', optional(nullable(string()))],
+  },
+  'additionalProperties',
+  optional(unknown())
+);

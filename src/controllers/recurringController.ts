@@ -5,12 +5,12 @@
  */
 
 import { ApiResponse, RequestOptions } from '../core.js';
-import { Expand26Enum, expand26EnumSchema } from '../models/expand26Enum.js';
-import { Field43Enum, field43EnumSchema } from '../models/field43Enum.js';
+import { Expand26, expand26Schema } from '../models/expand26.js';
+import { Field43, field43Schema } from '../models/field43.js';
 import { FilterBy, filterBySchema } from '../models/filterBy.js';
-import { Format1Enum, format1EnumSchema } from '../models/format1Enum.js';
+import { Format1, format1Schema } from '../models/format1.js';
 import { Order21, order21Schema } from '../models/order21.js';
-import { Page, pageSchema } from '../models/page.js';
+import { Page1, page1Schema } from '../models/page1.js';
 import {
   ResponseRecurring,
   responseRecurringSchema,
@@ -37,7 +37,7 @@ import {
 } from '../models/v1RecurringsSkipPaymentRequest.js';
 import { array, optional, string } from '../schema.js';
 import { BaseController } from './baseController.js';
-import { Response401tokenError } from '../errors/response401tokenError.js';
+import { Response401TokenError } from '../errors/response401TokenError.js';
 import { Response412Error } from '../errors/response412Error.js';
 
 export class RecurringController extends BaseController {
@@ -50,80 +50,80 @@ export class RecurringController extends BaseController {
    *                                                   data can be returned in the accountvaults endpoint request.
    * @return Response from the API call
    */
-  async createANewRecurringRecord(
+  async createanewrecurringrecord(
     body: V1RecurringsRequest,
-    expand?: Expand26Enum[],
+    expand?: Expand26[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseRecurring>> {
     const req = this.createRequest('POST', '/v1/recurrings');
     const mapped = req.prepareArgs({
       body: [body, v1RecurringsRequestSchema],
-      expand: [expand, optional(array(expand26EnumSchema))],
+      expand: [expand, optional(array(expand26Schema))],
     });
     req.header('Content-Type', 'application/json');
     req.query('expand', mapped.expand);
     req.json(mapped.body);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseRecurringSchema, requestOptions);
   }
 
   /**
-   * @param page       Use this field to specify paginate your results, by using page size and
-   *                                     number. You can use one of the following methods: >/endpoint?page={ "number":
-   *                                     1, "size": 50 } > >/endpoint?page[number]=1&page[size]=50 >
+   * @param page       Use this field to specify paginate your results, by using page size and number.
+   *                                   You can use one of the following methods: >/endpoint?page={ "number": 1, "size":
+   *                                   50 } > >/endpoint?page[number]=1&page[size]=50 >
    * @param order      Criteria used in query string parameters to order results.  Most fields from
-   *                                     the endpoint results can be used as a `key`.  Unsupported fields or operators
-   *                                     will return a `412`.  Must be encoded, or use syntax that does not require
-   *                                     encoding. >/endpoint?order[0][key]=created_ts&order[0][operator]=asc >
-   *                                     >/endpoint?order=[{ "key": "created_ts", "operator": "asc"}] > >/endpoint?
-   *                                     order=[{ "key": "balance", "operator": "desc"},{ "key": "created_ts",
-   *                                     "operator": "asc"}] >
-   * @param filterBy   Filter criteria that can be used in query string parameters.  Most fields
-   *                                     from the endpoint results can be used as a `key`.  Unsupported fields or
-   *                                     operators will return a `412`. Must be encoded, or use syntax that does not
-   *                                     require encoding. >?
-   *                                     filter_by[0][key]=first_name&filter_by[0][operator]==&filter_by[0][value]=Stev
-   *                                     e > >/endpoint?filter_by=[{ "key": "first_name", "operator": "=", "value":
-   *                                     "Fred" }] > >/endpoint?filter_by=[{ "key": "account_type", "operator": "=",
-   *                                     "value": "VISA" }] > >/endpoint?filter_by=[{ "key": "created_ts", "operator":
-   *                                     ">=", "value": "946702799" }, { "key": "created_ts", "operator": "<=", value:
-   *                                     "1695061891" }] > >/endpoint?filter_by=[{ "key": "last_name", "operator": "IN",
-   *                                     "value": "Williams,Brown,Allman" }] >
+   *                                   the endpoint results can be used as a `key`.  Unsupported fields or operators
+   *                                   will return a `412`.  Must be encoded, or use syntax that does not require
+   *                                   encoding. >/endpoint?order[0][key]=created_ts&order[0][operator]=asc >
+   *                                   >/endpoint?order=[{ "key": "created_ts", "operator": "asc"}] > >/endpoint?
+   *                                   order=[{ "key": "balance", "operator": "desc"},{ "key": "created_ts", "operator":
+   *                                   "asc"}] >
+   * @param filterBy   Filter criteria that can be used in query string parameters.  Most fields from
+   *                                   the endpoint results can be used as a `key`.  Unsupported fields or operators
+   *                                   will return a `412`. Must be encoded, or use syntax that does not require
+   *                                   encoding. >?
+   *                                   filter_by[0][key]=first_name&filter_by[0][operator]==&filter_by[0][value]=Steve
+   *                                   > >/endpoint?filter_by=[{ "key": "first_name", "operator": "=", "value": "Fred"
+   *                                   }] > >/endpoint?filter_by=[{ "key": "account_type", "operator": "=", "value":
+   *                                   "VISA" }] > >/endpoint?filter_by=[{ "key": "created_ts", "operator": ">=",
+   *                                   "value": "946702799" }, { "key": "created_ts", "operator": "<=", value:
+   *                                   "1695061891" }] > >/endpoint?filter_by=[{ "key": "last_name", "operator": "IN",
+   *                                   "value": "Williams,Brown,Allman" }] >
    * @param expand     Most endpoints in the API have a way to retrieve extra data related to the
-   *                                     current record being retrieved. For example, if the API request is for the
-   *                                     accountvaults endpoint, and the end user also needs to know which contact the
-   *                                     token belongs to, this data can be returned in the accountvaults endpoint
-   *                                     request.
+   *                                   current record being retrieved. For example, if the API request is for the
+   *                                   accountvaults endpoint, and the end user also needs to know which contact the
+   *                                   token belongs to, this data can be returned in the accountvaults endpoint
+   *                                   request.
    * @param format     Reporting format, valid values: csv, tsv
-   * @param typeahead  You can use any `field_name` from this endpoint results to order the list
-   *                                     using the value provided as filter for the same `field_name`. It will be
-   *                                     ordered using the following rules: 1) Exact match, 2) Starts with, 3) Contains.
-   *                                     >/endpoint?filter={ "field_name": "Value" }&_typeahead=field_name >
+   * @param typeahead  You can use any `field_name` from this endpoint results to order the list using
+   *                                   the value provided as filter for the same `field_name`. It will be ordered using
+   *                                   the following rules: 1) Exact match, 2) Starts with, 3) Contains. >/endpoint?
+   *                                   filter={ "field_name": "Value" }&_typeahead=field_name >
    * @param fields     You can use any `field_name` from this endpoint results to filter the list of
-   *                                     fields returned on the response.
+   *                                   fields returned on the response.
    * @return Response from the API call
    */
-  async listAllRecurringRecord(
-    page?: Page,
+  async listallrecurringrecord(
+    page?: Page1,
     order?: Order21[],
     filterBy?: FilterBy[],
-    expand?: Expand26Enum[],
-    format?: Format1Enum,
+    expand?: Expand26[],
+    format?: Format1,
     typeahead?: string,
-    fields?: Field43Enum[],
+    fields?: Field43[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseRecurringsCollection>> {
     const req = this.createRequest('GET', '/v1/recurrings');
     const mapped = req.prepareArgs({
-      page: [page, optional(pageSchema)],
+      page: [page, optional(page1Schema)],
       order: [order, optional(array(order21Schema))],
       filterBy: [filterBy, optional(array(filterBySchema))],
-      expand: [expand, optional(array(expand26EnumSchema))],
-      format: [format, optional(format1EnumSchema)],
+      expand: [expand, optional(array(expand26Schema))],
+      format: [format, optional(format1Schema)],
       typeahead: [typeahead, optional(string())],
-      fields: [fields, optional(array(field43EnumSchema))],
+      fields: [fields, optional(array(field43Schema))],
     });
     req.query('page', mapped.page);
     req.query('order', mapped.order);
@@ -132,7 +132,7 @@ export class RecurringController extends BaseController {
     req.query('_format', mapped.format);
     req.query('_typeahead', mapped.typeahead);
     req.query('fields', mapped.fields);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseRecurringsCollectionSchema, requestOptions);
   }
@@ -141,14 +141,14 @@ export class RecurringController extends BaseController {
    * @param recurringId  Recurring ID
    * @return Response from the API call
    */
-  async deleteRecurringRecord(
+  async deleterecurringrecord(
     recurringId: string,
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseRecurring>> {
     const req = this.createRequest('DELETE');
     const mapped = req.prepareArgs({ recurringId: [recurringId, string()] });
     req.appendTemplatePath`/v1/recurrings/${mapped.recurringId}`;
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseRecurringSchema, requestOptions);
   }
@@ -156,30 +156,30 @@ export class RecurringController extends BaseController {
   /**
    * @param recurringId  Recurring ID
    * @param expand       Most endpoints in the API have a way to retrieve extra data related to the
-   *                                       current record being retrieved. For example, if the API request is for the
-   *                                       accountvaults endpoint, and the end user also needs to know which contact
-   *                                       the token belongs to, this data can be returned in the accountvaults
-   *                                       endpoint request.
-   * @param fields       You can use any `field_name` from this endpoint results to filter the list
-   *                                       of fields returned on the response.
+   *                                   current record being retrieved. For example, if the API request is for the
+   *                                   accountvaults endpoint, and the end user also needs to know which contact the
+   *                                   token belongs to, this data can be returned in the accountvaults endpoint
+   *                                   request.
+   * @param fields       You can use any `field_name` from this endpoint results to filter the list of
+   *                                   fields returned on the response.
    * @return Response from the API call
    */
-  async viewSingleRecurringRecord(
+  async viewsinglerecurringrecord(
     recurringId: string,
-    expand?: Expand26Enum[],
-    fields?: Field43Enum[],
+    expand?: Expand26[],
+    fields?: Field43[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseRecurring>> {
     const req = this.createRequest('GET');
     const mapped = req.prepareArgs({
       recurringId: [recurringId, string()],
-      expand: [expand, optional(array(expand26EnumSchema))],
-      fields: [fields, optional(array(field43EnumSchema))],
+      expand: [expand, optional(array(expand26Schema))],
+      fields: [fields, optional(array(field43Schema))],
     });
     req.query('expand', mapped.expand);
     req.query('fields', mapped.fields);
     req.appendTemplatePath`/v1/recurrings/${mapped.recurringId}`;
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseRecurringSchema, requestOptions);
   }
@@ -194,23 +194,23 @@ export class RecurringController extends BaseController {
    *                                                    this data can be returned in the accountvaults endpoint request.
    * @return Response from the API call
    */
-  async updateRecurringPayment(
+  async updaterecurringpayment(
     recurringId: string,
     body: V1RecurringsRequest1,
-    expand?: Expand26Enum[],
+    expand?: Expand26[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseRecurring>> {
     const req = this.createRequest('PATCH');
     const mapped = req.prepareArgs({
       recurringId: [recurringId, string()],
       body: [body, v1RecurringsRequest1Schema],
-      expand: [expand, optional(array(expand26EnumSchema))],
+      expand: [expand, optional(array(expand26Schema))],
     });
     req.header('Content-Type', 'application/json');
     req.query('expand', mapped.expand);
     req.json(mapped.body);
     req.appendTemplatePath`/v1/recurrings/${mapped.recurringId}`;
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseRecurringSchema, requestOptions);
@@ -219,25 +219,25 @@ export class RecurringController extends BaseController {
   /**
    * @param recurringId  Recurring ID
    * @param expand       Most endpoints in the API have a way to retrieve extra data related to the
-   *                                       current record being retrieved. For example, if the API request is for the
-   *                                       accountvaults endpoint, and the end user also needs to know which contact
-   *                                       the token belongs to, this data can be returned in the accountvaults
-   *                                       endpoint request.
+   *                                   current record being retrieved. For example, if the API request is for the
+   *                                   accountvaults endpoint, and the end user also needs to know which contact the
+   *                                   token belongs to, this data can be returned in the accountvaults endpoint
+   *                                   request.
    * @return Response from the API call
    */
-  async activateRecurringPayment(
+  async activaterecurringpayment(
     recurringId: string,
-    expand?: Expand26Enum[],
+    expand?: Expand26[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseRecurring>> {
     const req = this.createRequest('PUT');
     const mapped = req.prepareArgs({
       recurringId: [recurringId, string()],
-      expand: [expand, optional(array(expand26EnumSchema))],
+      expand: [expand, optional(array(expand26Schema))],
     });
     req.query('expand', mapped.expand);
     req.appendTemplatePath`/v1/recurrings/${mapped.recurringId}/activate`;
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseRecurringSchema, requestOptions);
   }
@@ -254,23 +254,23 @@ export class RecurringController extends BaseController {
    *                                                               endpoint request.
    * @return Response from the API call
    */
-  async deferRecurringPayment(
+  async deferrecurringpayment(
     recurringId: string,
     body: V1RecurringsDeferPaymentRequest,
-    expand?: Expand26Enum[],
+    expand?: Expand26[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseRecurring>> {
     const req = this.createRequest('PATCH');
     const mapped = req.prepareArgs({
       recurringId: [recurringId, string()],
       body: [body, v1RecurringsDeferPaymentRequestSchema],
-      expand: [expand, optional(array(expand26EnumSchema))],
+      expand: [expand, optional(array(expand26Schema))],
     });
     req.header('Content-Type', 'application/json');
     req.query('expand', mapped.expand);
     req.json(mapped.body);
     req.appendTemplatePath`/v1/recurrings/${mapped.recurringId}/defer-payment`;
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseRecurringSchema, requestOptions);
@@ -279,25 +279,25 @@ export class RecurringController extends BaseController {
   /**
    * @param recurringId  Recurring ID
    * @param expand       Most endpoints in the API have a way to retrieve extra data related to the
-   *                                       current record being retrieved. For example, if the API request is for the
-   *                                       accountvaults endpoint, and the end user also needs to know which contact
-   *                                       the token belongs to, this data can be returned in the accountvaults
-   *                                       endpoint request.
+   *                                   current record being retrieved. For example, if the API request is for the
+   *                                   accountvaults endpoint, and the end user also needs to know which contact the
+   *                                   token belongs to, this data can be returned in the accountvaults endpoint
+   *                                   request.
    * @return Response from the API call
    */
-  async placeOnHoldRecurringPayment(
+  async placeonholdrecurringpayment(
     recurringId: string,
-    expand?: Expand26Enum[],
+    expand?: Expand26[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseRecurring>> {
     const req = this.createRequest('PUT');
     const mapped = req.prepareArgs({
       recurringId: [recurringId, string()],
-      expand: [expand, optional(array(expand26EnumSchema))],
+      expand: [expand, optional(array(expand26Schema))],
     });
     req.query('expand', mapped.expand);
     req.appendTemplatePath`/v1/recurrings/${mapped.recurringId}/place-on-hold`;
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseRecurringSchema, requestOptions);
   }
@@ -313,23 +313,23 @@ export class RecurringController extends BaseController {
    *                                                              can be returned in the accountvaults endpoint request.
    * @return Response from the API call
    */
-  async skipRecurringPayment(
+  async skiprecurringpayment(
     recurringId: string,
     body: V1RecurringsSkipPaymentRequest,
-    expand?: Expand26Enum[],
+    expand?: Expand26[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseRecurring>> {
     const req = this.createRequest('PATCH');
     const mapped = req.prepareArgs({
       recurringId: [recurringId, string()],
       body: [body, v1RecurringsSkipPaymentRequestSchema],
-      expand: [expand, optional(array(expand26EnumSchema))],
+      expand: [expand, optional(array(expand26Schema))],
     });
     req.header('Content-Type', 'application/json');
     req.query('expand', mapped.expand);
     req.json(mapped.body);
     req.appendTemplatePath`/v1/recurrings/${mapped.recurringId}/skip-payment`;
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseRecurringSchema, requestOptions);

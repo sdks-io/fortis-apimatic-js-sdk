@@ -6,15 +6,16 @@
 
 import {
   array,
-  expandoObject,
   lazy,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
-import { DepositTypeEnum, depositTypeEnumSchema } from './depositTypeEnum.js';
+import { DepositType, depositTypeSchema } from './depositType.js';
 import { Detail2, detail2Schema } from './detail2.js';
 
 export interface List8 {
@@ -26,7 +27,7 @@ export interface List8 {
   merchantId?: string;
   /** Service */
   service?: string | null;
-  depositTypes?: DepositTypeEnum[];
+  depositTypes?: DepositType[];
   /** Deposit Amount */
   depositAmount?: number;
   /** Batch Amount */
@@ -53,29 +54,33 @@ export interface List8 {
   /** Deposit Account */
   depositAccount?: string;
   details?: Detail2[];
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
 export const list8Schema: Schema<List8> = lazy(() =>
-  expandoObject({
-    id: ['id', optional(nullable(string()))],
-    companyId: ['company_id', optional(nullable(string()))],
-    merchantId: ['merchant_id', optional(string())],
-    service: ['service', optional(nullable(string()))],
-    depositTypes: ['deposit_types', optional(array(depositTypeEnumSchema))],
-    depositAmount: ['deposit_amount', optional(number())],
-    batchAmount: ['batch_amount', optional(number())],
-    adjustmentAmount: ['adjustment_amount', optional(number())],
-    retainedAmount: ['retained_amount', optional(number())],
-    conveyedAmount: ['conveyed_amount', optional(number())],
-    feeAmount: ['fee_amount', optional(number())],
-    referenceNumber: ['reference_number', optional(string())],
-    traceNumber: ['trace_number', optional(nullable(string()))],
-    currency: ['currency', optional(string())],
-    createdTs: ['created_ts', optional(number())],
-    reportedDate: ['reported_date', optional(string())],
-    transactionDate: ['transaction_date', optional(string())],
-    depositAccount: ['deposit_account', optional(string())],
-    details: ['details', optional(array(detail2Schema))],
-  })
+  typedExpandoObject(
+    {
+      id: ['id', optional(nullable(string()))],
+      companyId: ['company_id', optional(nullable(string()))],
+      merchantId: ['merchant_id', optional(string())],
+      service: ['service', optional(nullable(string()))],
+      depositTypes: ['deposit_types', optional(array(depositTypeSchema))],
+      depositAmount: ['deposit_amount', optional(number())],
+      batchAmount: ['batch_amount', optional(number())],
+      adjustmentAmount: ['adjustment_amount', optional(number())],
+      retainedAmount: ['retained_amount', optional(number())],
+      conveyedAmount: ['conveyed_amount', optional(number())],
+      feeAmount: ['fee_amount', optional(number())],
+      referenceNumber: ['reference_number', optional(string())],
+      traceNumber: ['trace_number', optional(nullable(string()))],
+      currency: ['currency', optional(string())],
+      createdTs: ['created_ts', optional(number())],
+      reportedDate: ['reported_date', optional(string())],
+      transactionDate: ['transaction_date', optional(string())],
+      depositAccount: ['deposit_account', optional(string())],
+      details: ['details', optional(array(detail2Schema))],
+    },
+    'additionalProperties',
+    optional(unknown())
+  )
 );

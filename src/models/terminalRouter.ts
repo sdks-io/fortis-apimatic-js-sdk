@@ -5,12 +5,13 @@
  */
 
 import {
-  expandoObject,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 
 export interface TerminalRouter {
@@ -28,15 +29,19 @@ export interface TerminalRouter {
   modifiedTs?: number;
   /** User ID Created the register */
   createdUserId?: string | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const terminalRouterSchema: Schema<TerminalRouter> = expandoObject({
-  macAddress: ['mac_address', optional(string())],
-  locationId: ['location_id', optional(string())],
-  locationApiId: ['location_api_id', optional(nullable(string()))],
-  id: ['id', optional(string())],
-  createdTs: ['created_ts', optional(number())],
-  modifiedTs: ['modified_ts', optional(number())],
-  createdUserId: ['created_user_id', optional(nullable(string()))],
-});
+export const terminalRouterSchema: Schema<TerminalRouter> = typedExpandoObject(
+  {
+    macAddress: ['mac_address', optional(string())],
+    locationId: ['location_id', optional(string())],
+    locationApiId: ['location_api_id', optional(nullable(string()))],
+    id: ['id', optional(string())],
+    createdTs: ['created_ts', optional(number())],
+    modifiedTs: ['modified_ts', optional(number())],
+    createdUserId: ['created_user_id', optional(nullable(string()))],
+  },
+  'additionalProperties',
+  optional(unknown())
+);

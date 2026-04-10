@@ -6,28 +6,18 @@
 
 import {
   array,
-  expandoObject,
   lazy,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 import { Changelog, changelogSchema } from './changelog.js';
-import { CreatedUser, createdUserSchema } from './createdUser.js';
-import {
-  RejectedTransaction,
-  rejectedTransactionSchema,
-} from './rejectedTransaction.js';
-import {
-  RetryTransaction,
-  retryTransactionSchema,
-} from './retryTransaction.js';
-import {
-  ReturnFeeTransaction,
-  returnFeeTransactionSchema,
-} from './returnFeeTransaction.js';
+import { Transaction, transactionSchema } from './transaction.js';
+import { User9, user9Schema } from './user9.js';
 
 export interface Data26 {
   /** Rejected Transaction ID. */
@@ -44,38 +34,38 @@ export interface Data26 {
   createdTs?: number;
   /** User ID Created the register */
   createdUserId?: string;
-  /** Transaction Information on `expand` */
-  rejectedTransaction?: RejectedTransaction;
-  /** Transaction Information on `expand` */
-  retryTransaction?: RetryTransaction;
-  /** Transaction Information on `expand` */
-  returnFeeTransaction?: ReturnFeeTransaction;
-  /** User Information on `expand` */
-  createdUser?: CreatedUser;
+  rejectedTransaction?: Transaction;
+  retryTransaction?: Transaction;
+  returnFeeTransaction?: Transaction;
+  createdUser?: User9;
   /** Changelog Information on `expand` */
   changelogs?: Changelog[];
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
 export const data26Schema: Schema<Data26> = lazy(() =>
-  expandoObject({
-    rejectedTransactionId: ['rejected_transaction_id', optional(string())],
-    returnFee: ['return_fee', optional(nullable(number()))],
-    id: ['id', optional(string())],
-    retryTransactionId: ['retry_transaction_id', optional(string())],
-    returnFeeTransactionId: ['return_fee_transaction_id', optional(string())],
-    createdTs: ['created_ts', optional(number())],
-    createdUserId: ['created_user_id', optional(string())],
-    rejectedTransaction: [
-      'rejected_transaction',
-      optional(rejectedTransactionSchema),
-    ],
-    retryTransaction: ['retry_transaction', optional(retryTransactionSchema)],
-    returnFeeTransaction: [
-      'return_fee_transaction',
-      optional(returnFeeTransactionSchema),
-    ],
-    createdUser: ['created_user', optional(createdUserSchema)],
-    changelogs: ['changelogs', optional(array(changelogSchema))],
-  })
+  typedExpandoObject(
+    {
+      rejectedTransactionId: ['rejected_transaction_id', optional(string())],
+      returnFee: ['return_fee', optional(nullable(number()))],
+      id: ['id', optional(string())],
+      retryTransactionId: ['retry_transaction_id', optional(string())],
+      returnFeeTransactionId: ['return_fee_transaction_id', optional(string())],
+      createdTs: ['created_ts', optional(number())],
+      createdUserId: ['created_user_id', optional(string())],
+      rejectedTransaction: [
+        'rejected_transaction',
+        optional(transactionSchema),
+      ],
+      retryTransaction: ['retry_transaction', optional(transactionSchema)],
+      returnFeeTransaction: [
+        'return_fee_transaction',
+        optional(transactionSchema),
+      ],
+      createdUser: ['created_user', optional(user9Schema)],
+      changelogs: ['changelogs', optional(array(changelogSchema))],
+    },
+    'additionalProperties',
+    optional(unknown())
+  )
 );

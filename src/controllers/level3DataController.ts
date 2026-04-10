@@ -27,7 +27,7 @@ import {
 } from '../models/v1TransactionsLevel3VisaRequest.js';
 import { string } from '../schema.js';
 import { BaseController } from './baseController.js';
-import { Response401tokenError } from '../errors/response401tokenError.js';
+import { Response401TokenError } from '../errors/response401TokenError.js';
 import { Response412Error } from '../errors/response412Error.js';
 
 export class Level3DataController extends BaseController {
@@ -36,7 +36,7 @@ export class Level3DataController extends BaseController {
    * @param body
    * @return Response from the API call
    */
-  async createANewLevel3EntryForAMasterCard(
+  async createanewLevel3EntryforaMasterCard(
     transactionId: string,
     body: V1TransactionsLevel3MasterCardRequest,
     requestOptions?: RequestOptions
@@ -49,7 +49,7 @@ export class Level3DataController extends BaseController {
     req.header('Content-Type', 'application/json');
     req.json(mapped.body);
     req.appendTemplatePath`/v1/transactions/${mapped.transactionId}/level3/master-card`;
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(
@@ -63,7 +63,7 @@ export class Level3DataController extends BaseController {
    * @param body
    * @return Response from the API call
    */
-  async createANewLevel3EntryForAVisa(
+  async createanewLevel3EntryforaVisa(
     transactionId: string,
     body: V1TransactionsLevel3VisaRequest,
     requestOptions?: RequestOptions
@@ -76,7 +76,7 @@ export class Level3DataController extends BaseController {
     req.header('Content-Type', 'application/json');
     req.json(mapped.body);
     req.appendTemplatePath`/v1/transactions/${mapped.transactionId}/level3/visa`;
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseTransactionLevel3VisaSchema, requestOptions);
@@ -87,7 +87,7 @@ export class Level3DataController extends BaseController {
    * @param level3Id       Level 3 ID
    * @return Response from the API call
    */
-  async deleteASingleLevel3Record(
+  async deleteasinglelevel3Record(
     transactionId: string,
     level3Id: string,
     requestOptions?: RequestOptions
@@ -98,7 +98,7 @@ export class Level3DataController extends BaseController {
       level3Id: [level3Id, string()],
     });
     req.appendTemplatePath`/v1/transactions/${mapped.transactionId}/level3/${mapped.level3Id}`;
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseTransactionLevel3Schema, requestOptions);
   }
@@ -108,7 +108,7 @@ export class Level3DataController extends BaseController {
    * @param level3Id       Level 3 ID
    * @return Response from the API call
    */
-  async viewSingleLevel3Record(
+  async viewsinglelevel3Record(
     transactionId: string,
     level3Id: string,
     requestOptions?: RequestOptions
@@ -119,7 +119,7 @@ export class Level3DataController extends BaseController {
       level3Id: [level3Id, string()],
     });
     req.appendTemplatePath`/v1/transactions/${mapped.transactionId}/level3/${mapped.level3Id}`;
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseTransactionLevel3Schema, requestOptions);
   }

@@ -5,22 +5,20 @@
  */
 
 import {
-  expandoObject,
   lazy,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
-import { AmountIndEnum, amountIndEnumSchema } from './amountIndEnum.js';
+import { AmountInd, amountIndSchema } from './amountInd.js';
 import {
-  MerchantRiskIndicator,
-  merchantRiskIndicatorSchema,
-} from './merchantRiskIndicator.js';
-import {
-  TransactionTypeEnum,
-  transactionTypeEnumSchema,
-} from './transactionTypeEnum.js';
+  MerchantRiskIndicator1,
+  merchantRiskIndicator1Schema,
+} from './merchantRiskIndicator1.js';
+import { TransactionType, transactionTypeSchema } from './transactionType.js';
 
 /** Contains purchase information */
 export interface Purchase {
@@ -31,8 +29,7 @@ export interface Purchase {
    * Additionally this field is required for device_channel = 03 (3RI) if three_ri_ind = 02.
    */
   purchaseInstallData?: number;
-  /** Contains purchase information */
-  merchantRiskIndicator?: MerchantRiskIndicator;
+  merchantRiskIndicator?: MerchantRiskIndicator1;
   /**
    * Purchase amount in minor units of currency with all punctuation removed. When used in conjunction with the Purchase Currency Exponent field, proper punctuation can be calculated. Example: If the purchase amount is USD 123.45, element will contain the value 12345. The field is limited to maximum 48 characters.
    * This field is required for 02-NPA message category if 3DS Requestor Authentication Indicator = 02 or 03.
@@ -76,20 +73,7 @@ export interface Purchase {
    * This field is required if 3DS Requestor Authentication Indicator = 02 or 03 and frequency_ind = 01.
    */
   recurringFrequency?: number;
-  /**
-   * Identifies the type of transaction being authenticated. The values are derived from ISO 8583. This field is required in some markets. Otherwise, the field is optional.
-   * >01 - Goods / Service purchase
-   * >
-   * >03 - Check Acceptance
-   * >
-   * >10 - Account Funding
-   * >
-   * >11 - Quasi-Cash Transaction
-   * >
-   * >28 - Prepaid activation and Loan
-   * >
-   */
-  transactionType?: TransactionTypeEnum;
+  transactionType?: TransactionType;
   /**
    * Recurring amount after first/promotional payment in minor units of currency with all punctuation removed. Example: If the recurring amount is USD 123.45, element will contain the value 12345. The field is limited to maximum 48 characters.
    * The field is required if three_ds_requestor_authentication_ind = 02 or 03 AND three_ri_iInd = 01 or 02 AND amount_ind = 01.
@@ -114,21 +98,7 @@ export interface Purchase {
    * Available for supporting EMV 3DS 2.3.1 and later versions.
    */
   recurringDate?: string;
-  /**
-   * Part of the indication whether the recurring or installment payment has a fixed or variable amount.
-   * Starting from EMV 3DS 2.3.1:
-   *  This field is required if three_ds_requestor.three_ds_requestor_authentication_ind = 02 or 03.
-   *  This field is required if three_ri_ind= 01 or 02.
-   * >01 - Fixed Purchase Amount
-   * >
-   * >02 - Variable Purchase Amount
-   * >
-   * >03 through 79 - Reserved for EMVCo future use (values invalid until defined by EMVCo)
-   * >
-   * >80 through 99 - PS-specific value (dependent on the payment scheme type)
-   * >
-   */
-  amountInd?: AmountIndEnum;
+  amountInd?: AmountInd;
   /**
    * Part of the indication whether the recurring or instalment payment has a fixed or variable frequency.
    * Starting from EMV 3DS 2.3.1:
@@ -136,28 +106,32 @@ export interface Purchase {
    *  This field is required if three_ri_ind= 01 or 02.
    */
   frequencyInd?: string;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
 export const purchaseSchema: Schema<Purchase> = lazy(() =>
-  expandoObject({
-    purchaseInstallData: ['purchase_install_data', optional(number())],
-    merchantRiskIndicator: [
-      'merchant_risk_indicator',
-      optional(merchantRiskIndicatorSchema),
-    ],
-    purchaseAmount: ['purchase_amount', optional(number())],
-    purchaseCurrency: ['purchase_currency', optional(string())],
-    purchaseExponent: ['purchase_exponent', optional(number())],
-    purchaseDate: ['purchase_date', optional(string())],
-    recurringExpiry: ['recurring_expiry', optional(string())],
-    recurringFrequency: ['recurring_frequency', optional(number())],
-    transactionType: ['transaction_type', optional(transactionTypeEnumSchema)],
-    recurringAmount: ['recurring_amount', optional(number())],
-    recurringCurrency: ['recurring_currency', optional(string())],
-    recurringExponent: ['recurring_exponent', optional(number())],
-    recurringDate: ['recurring_date', optional(string())],
-    amountInd: ['amount_ind', optional(amountIndEnumSchema)],
-    frequencyInd: ['frequency_ind', optional(string())],
-  })
+  typedExpandoObject(
+    {
+      purchaseInstallData: ['purchase_install_data', optional(number())],
+      merchantRiskIndicator: [
+        'merchant_risk_indicator',
+        optional(merchantRiskIndicator1Schema),
+      ],
+      purchaseAmount: ['purchase_amount', optional(number())],
+      purchaseCurrency: ['purchase_currency', optional(string())],
+      purchaseExponent: ['purchase_exponent', optional(number())],
+      purchaseDate: ['purchase_date', optional(string())],
+      recurringExpiry: ['recurring_expiry', optional(string())],
+      recurringFrequency: ['recurring_frequency', optional(number())],
+      transactionType: ['transaction_type', optional(transactionTypeSchema)],
+      recurringAmount: ['recurring_amount', optional(number())],
+      recurringCurrency: ['recurring_currency', optional(string())],
+      recurringExponent: ['recurring_exponent', optional(number())],
+      recurringDate: ['recurring_date', optional(string())],
+      amountInd: ['amount_ind', optional(amountIndSchema)],
+      frequencyInd: ['frequency_ind', optional(string())],
+    },
+    'additionalProperties',
+    optional(unknown())
+  )
 );

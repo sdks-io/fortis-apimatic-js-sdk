@@ -1,6 +1,8 @@
 
 # Data 29
 
+*This model accepts additional fields of type unknown.*
+
 ## Structure
 
 `Data29`
@@ -11,7 +13,8 @@
 |  --- | --- | --- | --- |
 | `id` | `string \| undefined` | Optional | Level 3 ID<br><br>**Constraints**: *Pattern*: `^(([0-9a-fA-F\-]{24,36})\|(([0-9a-fA-F]{8})-(([0-9a-fA-F]{4}\-){3})([0-9a-fA-F]{12})))$` |
 | `transactionId` | `string \| undefined` | Optional | Transaction ID<br><br>**Constraints**: *Pattern*: `^(([0-9a-fA-F\-]{24,36})\|(([0-9a-fA-F]{8})-(([0-9a-fA-F]{4}\-){3})([0-9a-fA-F]{12})))$` |
-| `level3Data` | [`Level3Data \| undefined`](../../doc/models/level-3-data.md) | Optional | Level 3 data object |
+| `level3Data` | [`Level3Data1 \| undefined`](../../doc/models/level-3-data-1.md) | Optional | - |
+| `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
 ## Example (as JSON)
 
@@ -24,7 +27,15 @@
     "duty_amount": 182,
     "freight_amount": 60,
     "national_tax": 999999998900,
-    "sales_tax": 999999998900
+    "sales_tax": 999999998900,
+    "exampleAdditionalProperty": {
+      "key1": "val1",
+      "key2": "val2"
+    }
+  },
+  "exampleAdditionalProperty": {
+    "key1": "val1",
+    "key2": "val2"
   }
 }
 ```

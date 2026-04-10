@@ -5,11 +5,12 @@
  */
 
 import {
-  expandoObject,
   nullable,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 
 export interface File5 {
@@ -17,10 +18,14 @@ export interface File5 {
   fileName?: string | null;
   /** File contents as a base64 encoded string */
   content?: string | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const file5Schema: Schema<File5> = expandoObject({
-  fileName: ['file_name', optional(nullable(string()))],
-  content: ['content', optional(nullable(string()))],
-});
+export const file5Schema: Schema<File5> = typedExpandoObject(
+  {
+    fileName: ['file_name', optional(nullable(string()))],
+    content: ['content', optional(nullable(string()))],
+  },
+  'additionalProperties',
+  optional(unknown())
+);

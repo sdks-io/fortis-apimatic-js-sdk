@@ -5,11 +5,12 @@
  */
 
 import {
-  expandoObject,
   nullable,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 
 export interface V1ElementsTicketIntentionRequest {
@@ -23,10 +24,10 @@ export interface V1ElementsTicketIntentionRequest {
   productTransactionId?: string | null;
   /** A custom text message that displays after the ticket is created. */
   message?: string | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const v1ElementsTicketIntentionRequestSchema: Schema<V1ElementsTicketIntentionRequest> = expandoObject(
+export const v1ElementsTicketIntentionRequestSchema: Schema<V1ElementsTicketIntentionRequest> = typedExpandoObject(
   {
     contactId: ['contact_id', optional(nullable(string()))],
     contactApiId: ['contact_api_id', optional(nullable(string()))],
@@ -36,5 +37,7 @@ export const v1ElementsTicketIntentionRequestSchema: Schema<V1ElementsTicketInte
       optional(nullable(string())),
     ],
     message: ['message', optional(nullable(string()))],
-  }
+  },
+  'additionalProperties',
+  optional(unknown())
 );

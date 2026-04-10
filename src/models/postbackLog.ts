@@ -5,21 +5,17 @@
  */
 
 import {
-  expandoObject,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
-import {
-  PostbackStatusIdEnum,
-  postbackStatusIdEnumSchema,
-} from './postbackStatusIdEnum.js';
 
 export interface PostbackLog {
-  /** Postback Status Id */
-  postbackStatusId?: PostbackStatusIdEnum | null;
+  postbackStatusId?: unknown;
   /** Postback Log Id */
   id?: string;
   /** Postback Config Id */
@@ -36,20 +32,21 @@ export interface PostbackLog {
   model?: string | null;
   /** Model Id */
   modelId?: string | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const postbackLogSchema: Schema<PostbackLog> = expandoObject({
-  postbackStatusId: [
-    'postback_status_id',
-    optional(nullable(postbackStatusIdEnumSchema)),
-  ],
-  id: ['id', optional(string())],
-  postbackConfigId: ['postback_config_id', optional(string())],
-  changelogId: ['changelog_id', optional(string())],
-  httpVerb: ['http_verb', optional(nullable(string()))],
-  nextRunTs: ['next_run_ts', optional(nullable(number()))],
-  createdTs: ['created_ts', optional(nullable(number()))],
-  model: ['model', optional(nullable(string()))],
-  modelId: ['model_id', optional(nullable(string()))],
-});
+export const postbackLogSchema: Schema<PostbackLog> = typedExpandoObject(
+  {
+    postbackStatusId: ['postback_status_id', optional(unknown())],
+    id: ['id', optional(string())],
+    postbackConfigId: ['postback_config_id', optional(string())],
+    changelogId: ['changelog_id', optional(string())],
+    httpVerb: ['http_verb', optional(nullable(string()))],
+    nextRunTs: ['next_run_ts', optional(nullable(number()))],
+    createdTs: ['created_ts', optional(nullable(number()))],
+    model: ['model', optional(nullable(string()))],
+    modelId: ['model_id', optional(nullable(string()))],
+  },
+  'additionalProperties',
+  optional(unknown())
+);

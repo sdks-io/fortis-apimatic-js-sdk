@@ -1,6 +1,8 @@
 
 # Detail
 
+*This model accepts additional fields of type unknown.*
+
 ## Structure
 
 `Detail`
@@ -13,6 +15,7 @@
 | `path` | `string[] \| undefined` | Optional | - |
 | `type` | `string \| undefined` | Optional | - |
 | `context` | [`Context \| undefined`](../../doc/models/context.md) | Optional | - |
+| `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
 ## Example (as JSON)
 
@@ -26,7 +29,15 @@
   ],
   "context": {
     "key": "key2",
-    "label": "label2"
+    "label": "label2",
+    "exampleAdditionalProperty": {
+      "key1": "val1",
+      "key2": "val2"
+    }
+  },
+  "exampleAdditionalProperty": {
+    "key1": "val1",
+    "key2": "val2"
   }
 }
 ```

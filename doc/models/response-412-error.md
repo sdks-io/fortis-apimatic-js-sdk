@@ -1,6 +1,8 @@
 
 # Response 412 Error
 
+*This model accepts additional fields of type unknown.*
+
 ## Structure
 
 `Response412Error`
@@ -15,6 +17,7 @@
 | `title` | `string \| undefined` | Optional | Error description |
 | `detail` | `string \| undefined` | Optional | Error details |
 | `meta` | [`Meta \| undefined`](../../doc/models/meta.md) | Optional | - |
+| `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
 ## Example (as JSON)
 
@@ -24,7 +27,11 @@
   "id": "clj4ge1234004t9ptdoz34567",
   "statusCode": 412,
   "title": "Precondition Failed",
-  "detail": "\"fieldName\" is required"
+  "detail": "\"fieldName\" is required",
+  "exampleAdditionalProperty": {
+    "key1": "val1",
+    "key2": "val2"
+  }
 }
 ```
 

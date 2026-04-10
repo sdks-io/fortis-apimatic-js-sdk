@@ -6,15 +6,14 @@
 
 import {
   boolean,
-  expandoObject,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
-import { FormatEnum, formatEnumSchema } from './formatEnum.js';
-import { Resource12Enum, resource12EnumSchema } from './resource12Enum.js';
 
 export interface V1WebhooksTransactionRequest {
   /** Number of seconds before another retry is submitted */
@@ -33,8 +32,7 @@ export interface V1WebhooksTransactionRequest {
   basicAuthPassword?: string | null;
   /** An option list of expanded data to send with base data. (i.e. set this field to “contact,account_vault” to get the contact an accountvault used to run a transaction.) */
   expands?: string | null;
-  /** Options include: api-default */
-  format?: FormatEnum | null;
+  format?: unknown;
   /** Flag to indicate whether configuration is active (in effect). */
   isActive: boolean;
   /** The location identifier of the resource you want to recieve postbacks from. */
@@ -53,26 +51,21 @@ export interface V1WebhooksTransactionRequest {
   postbackConfigId?: string | null;
   /** Required when using 'transaction' or 'transactionbatch' resource */
   productTransactionId: string;
-  /**
-   * The resource you want to subscribe the postbacks to.
-   * >Possible values include: 'contact', 'transaction', 'transactionbatch'
-   * >
-   */
-  resource?: Resource12Enum | null;
+  resource?: unknown;
   /** Maximum number of attempts on failure */
   numberOfAttempts: number;
   /** The URL where the postback will be submitted */
   url: string;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const v1WebhooksTransactionRequestSchema: Schema<V1WebhooksTransactionRequest> = expandoObject(
+export const v1WebhooksTransactionRequestSchema: Schema<V1WebhooksTransactionRequest> = typedExpandoObject(
   {
     attemptInterval: ['attempt_interval', optional(nullable(number()))],
     basicAuthUsername: ['basic_auth_username', optional(nullable(string()))],
     basicAuthPassword: ['basic_auth_password', optional(nullable(string()))],
     expands: ['expands', optional(nullable(string()))],
-    format: ['format', optional(nullable(formatEnumSchema))],
+    format: ['format', optional(unknown())],
     isActive: ['is_active', boolean()],
     locationId: ['location_id', string()],
     locationApiId: ['location_api_id', optional(nullable(string()))],
@@ -82,8 +75,10 @@ export const v1WebhooksTransactionRequestSchema: Schema<V1WebhooksTransactionReq
     legacy: ['legacy', optional(boolean())],
     postbackConfigId: ['postback_config_id', optional(nullable(string()))],
     productTransactionId: ['product_transaction_id', string()],
-    resource: ['resource', optional(nullable(resource12EnumSchema))],
+    resource: ['resource', optional(unknown())],
     numberOfAttempts: ['number_of_attempts', number()],
     url: ['url', string()],
-  }
+  },
+  'additionalProperties',
+  optional(unknown())
 );

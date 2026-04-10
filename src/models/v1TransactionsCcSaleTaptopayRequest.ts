@@ -7,41 +7,29 @@
 import {
   array,
   boolean,
-  expandoObject,
   lazy,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
   unknown,
 } from '../schema.js';
 import {
   AdditionalAmount,
   additionalAmountSchema,
 } from './additionalAmount.js';
-import { BillingAddress1, billingAddress1Schema } from './billingAddress1.js';
-import { EbtTypeEnum, ebtTypeEnumSchema } from './ebtTypeEnum.js';
+import { BillingAddress2, billingAddress2Schema } from './billingAddress2.js';
 import {
-  IdentityVerification,
-  identityVerificationSchema,
-} from './identityVerification.js';
-import { IiasIndEnum, iiasIndEnumSchema } from './iiasIndEnum.js';
-import {
-  InitiationTypeEnum,
-  initiationTypeEnumSchema,
-} from './initiationTypeEnum.js';
-import {
-  RecurringFlagEnum,
-  recurringFlagEnumSchema,
-} from './recurringFlagEnum.js';
-import { WalletTypeEnum, walletTypeEnumSchema } from './walletTypeEnum.js';
+  IdentityVerification1,
+  identityVerification1Schema,
+} from './identityVerification1.js';
 
 export interface V1TransactionsCcSaleTaptopayRequest {
   /** Additional amounts */
   additionalAmounts?: AdditionalAmount[];
-  /** Billing Address Object */
-  billingAddress?: BillingAddress1;
+  billingAddress?: BillingAddress2;
   /**
    * Checkin Date - The time difference between checkin_date and checkout_date must be less than or equal to 99 days. NOTE: if checkin_date is in the future, set the advance_deposit to 1
    * >Required if merchant industry type is lodging.
@@ -66,10 +54,8 @@ export interface V1TransactionsCcSaleTaptopayRequest {
   customerId?: string | null;
   /** Description */
   description?: string | null;
-  /** Identity Verification */
-  identityVerification?: IdentityVerification;
-  /** Possible values are '0', '1','2' */
-  iiasInd?: IiasIndEnum | null;
+  identityVerification?: IdentityVerification1;
+  iiasInd?: unknown;
   /** A base64 encoded string for the image.  Used with Check21 ACH transactions. */
   imageFront?: string | null;
   /** A base64 encoded string for the image.  Used with Check21 ACH transactions. */
@@ -80,8 +66,7 @@ export interface V1TransactionsCcSaleTaptopayRequest {
   installmentNumber?: number | null;
   /** If this is a fixed installment plan and installment field is being passed as 1, then this field must have a vlue of 1-999 specifying the total number of installments on the plan. This number must be grater than or equal to installment_number. */
   installmentCount?: number | null;
-  /** Recurring Flag */
-  recurringFlag?: RecurringFlagEnum | null;
+  recurringFlag?: unknown;
   /** Installment Counter */
   installmentCounter?: number | null;
   /** Installment Total */
@@ -152,36 +137,19 @@ export interface V1TransactionsCcSaleTaptopayRequest {
   autoDeclineStreetOverride?: boolean;
   /** Auto Decline Zip Override */
   autoDeclineZipOverride?: boolean;
-  /** EBT Type */
-  ebtType?: EbtTypeEnum | null;
+  ebtType?: unknown;
   /** (ECOMM) Used to supply the Digital Payment Cryptogram obtained from a Digital Secure Remote Payment (DSRP) transaction */
   secureCryptogram?: string | null;
   /** (ECOMM) Directory Server Transaction ID (Such as XID, TAVV) */
   secureDirectoryServerTransactionId?: string | null;
   /** If transaction was processed using a terminal, this field would contain the terminal's serial number */
   terminalSerialNumber?: string | null;
-  /**
-   * This value provides information from where the transaction was initialized (Such as In-App provider)
-   * >000 - Unknown wallet type (i.e., Discover PayButton)
-   * >
-   * >101 - MasterPass by MasterCard
-   * >
-   * >103 - Apple Pay
-   * >
-   * >216 - Google Pay
-   * >
-   * >217 - Samsung Pay
-   * >
-   * >327 - Merchant tokenization program
-   * >
-   */
-  walletType?: WalletTypeEnum | null;
+  walletType?: unknown;
   /** Clerk ID */
   clerkId?: string | null;
   /** Voucher Number */
   voucherNumber?: string | null;
-  /** Initiation Type */
-  initiationType?: InitiationTypeEnum | null;
+  initiationType?: unknown;
   /** If transaction is a bill payment */
   billPayment?: boolean;
   /** Delay Charge */
@@ -200,126 +168,127 @@ export interface V1TransactionsCcSaleTaptopayRequest {
   generalCardData: string;
   /** Identifier of card reader used in Tap to Pay transactions. */
   cardReaderId?: string | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
 export const v1TransactionsCcSaleTaptopayRequestSchema: Schema<V1TransactionsCcSaleTaptopayRequest> = lazy(
   () =>
-    expandoObject({
-      additionalAmounts: [
-        'additional_amounts',
-        optional(array(additionalAmountSchema)),
-      ],
-      billingAddress: ['billing_address', optional(billingAddress1Schema)],
-      checkinDate: ['checkin_date', optional(nullable(string()))],
-      checkoutDate: ['checkout_date', optional(nullable(string()))],
-      clerkNumber: ['clerk_number', optional(nullable(string()))],
-      contactApiId: ['contact_api_id', optional(nullable(string()))],
-      contactId: ['contact_id', optional(nullable(string()))],
-      customData: ['custom_data', optional(unknown())],
-      customerId: ['customer_id', optional(nullable(string()))],
-      description: ['description', optional(nullable(string()))],
-      identityVerification: [
-        'identity_verification',
-        optional(identityVerificationSchema),
-      ],
-      iiasInd: ['iias_ind', optional(nullable(iiasIndEnumSchema))],
-      imageFront: ['image_front', optional(nullable(string()))],
-      imageBack: ['image_back', optional(nullable(string()))],
-      installment: ['installment', optional(boolean())],
-      installmentNumber: ['installment_number', optional(nullable(number()))],
-      installmentCount: ['installment_count', optional(nullable(number()))],
-      recurringFlag: [
-        'recurring_flag',
-        optional(nullable(recurringFlagEnumSchema)),
-      ],
-      installmentCounter: ['installment_counter', optional(nullable(number()))],
-      installmentTotal: ['installment_total', optional(nullable(number()))],
-      subscription: ['subscription', optional(boolean())],
-      standingOrder: ['standing_order', optional(boolean())],
-      locationApiId: ['location_api_id', optional(nullable(string()))],
-      locationId: ['location_id', optional(nullable(string()))],
-      productTransactionId: [
-        'product_transaction_id',
-        optional(nullable(string())),
-      ],
-      advanceDeposit: ['advance_deposit', optional(boolean())],
-      noShow: ['no_show', optional(boolean())],
-      notificationEmailAddress: [
-        'notification_email_address',
-        optional(nullable(string())),
-      ],
-      orderNumber: ['order_number', optional(nullable(string()))],
-      poNumber: ['po_number', optional(nullable(string()))],
-      quickInvoiceId: ['quick_invoice_id', optional(nullable(string()))],
-      recurring: ['recurring', optional(boolean())],
-      recurringNumber: ['recurring_number', optional(nullable(number()))],
-      roomNum: ['room_num', optional(nullable(string()))],
-      roomRate: ['room_rate', optional(nullable(number()))],
-      saveAccount: ['save_account', optional(boolean())],
-      saveAccountTitle: ['save_account_title', optional(nullable(string()))],
-      subtotalAmount: ['subtotal_amount', optional(nullable(number()))],
-      surchargeAmount: ['surcharge_amount', optional(nullable(number()))],
-      tags: ['tags', optional(nullable(array(string())))],
-      tax: ['tax', optional(nullable(number()))],
-      tipAmount: ['tip_amount', optional(nullable(number()))],
-      transactionAmount: ['transaction_amount', optional(nullable(number()))],
-      secondaryAmount: ['secondary_amount', optional(nullable(number()))],
-      transactionApiId: ['transaction_api_id', optional(nullable(string()))],
-      transactionC1: ['transaction_c1', optional(nullable(string()))],
-      transactionC2: ['transaction_c2', optional(nullable(string()))],
-      transactionC3: ['transaction_c3', optional(nullable(string()))],
-      bankFundedOnlyOverride: [
-        'bank_funded_only_override',
-        optional(boolean()),
-      ],
-      allowPartialAuthorizationOverride: [
-        'allow_partial_authorization_override',
-        optional(boolean()),
-      ],
-      autoDeclineCvvOverride: [
-        'auto_decline_cvv_override',
-        optional(boolean()),
-      ],
-      autoDeclineStreetOverride: [
-        'auto_decline_street_override',
-        optional(boolean()),
-      ],
-      autoDeclineZipOverride: [
-        'auto_decline_zip_override',
-        optional(boolean()),
-      ],
-      ebtType: ['ebt_type', optional(nullable(ebtTypeEnumSchema))],
-      secureCryptogram: ['secure_cryptogram', optional(nullable(string()))],
-      secureDirectoryServerTransactionId: [
-        'secure_directory_server_transaction_id',
-        optional(nullable(string())),
-      ],
-      terminalSerialNumber: [
-        'terminal_serial_number',
-        optional(nullable(string())),
-      ],
-      walletType: ['wallet_type', optional(nullable(walletTypeEnumSchema))],
-      clerkId: ['clerk_id', optional(nullable(string()))],
-      voucherNumber: ['voucher_number', optional(nullable(string()))],
-      initiationType: [
-        'initiation_type',
-        optional(nullable(initiationTypeEnumSchema)),
-      ],
-      billPayment: ['bill_payment', optional(boolean())],
-      delayCharge: ['delay_charge', optional(boolean())],
-      deferredAuth: ['deferred_auth', optional(boolean())],
-      miniBar: ['mini_bar', optional(boolean())],
-      ebtFoodEligibleAmount: [
-        'ebt_food_eligible_amount',
-        optional(nullable(number())),
-      ],
-      ebtCashEligibleAmount: [
-        'ebt_cash_eligible_amount',
-        optional(nullable(number())),
-      ],
-      cardDataCryptogram: ['card_data_cryptogram', string()],
-      generalCardData: ['general_card_data', string()],
-      cardReaderId: ['card_reader_id', optional(nullable(string()))],
-    })
+    typedExpandoObject(
+      {
+        additionalAmounts: [
+          'additional_amounts',
+          optional(array(additionalAmountSchema)),
+        ],
+        billingAddress: ['billing_address', optional(billingAddress2Schema)],
+        checkinDate: ['checkin_date', optional(nullable(string()))],
+        checkoutDate: ['checkout_date', optional(nullable(string()))],
+        clerkNumber: ['clerk_number', optional(nullable(string()))],
+        contactApiId: ['contact_api_id', optional(nullable(string()))],
+        contactId: ['contact_id', optional(nullable(string()))],
+        customData: ['custom_data', optional(unknown())],
+        customerId: ['customer_id', optional(nullable(string()))],
+        description: ['description', optional(nullable(string()))],
+        identityVerification: [
+          'identity_verification',
+          optional(identityVerification1Schema),
+        ],
+        iiasInd: ['iias_ind', optional(unknown())],
+        imageFront: ['image_front', optional(nullable(string()))],
+        imageBack: ['image_back', optional(nullable(string()))],
+        installment: ['installment', optional(boolean())],
+        installmentNumber: ['installment_number', optional(nullable(number()))],
+        installmentCount: ['installment_count', optional(nullable(number()))],
+        recurringFlag: ['recurring_flag', optional(unknown())],
+        installmentCounter: [
+          'installment_counter',
+          optional(nullable(number())),
+        ],
+        installmentTotal: ['installment_total', optional(nullable(number()))],
+        subscription: ['subscription', optional(boolean())],
+        standingOrder: ['standing_order', optional(boolean())],
+        locationApiId: ['location_api_id', optional(nullable(string()))],
+        locationId: ['location_id', optional(nullable(string()))],
+        productTransactionId: [
+          'product_transaction_id',
+          optional(nullable(string())),
+        ],
+        advanceDeposit: ['advance_deposit', optional(boolean())],
+        noShow: ['no_show', optional(boolean())],
+        notificationEmailAddress: [
+          'notification_email_address',
+          optional(nullable(string())),
+        ],
+        orderNumber: ['order_number', optional(nullable(string()))],
+        poNumber: ['po_number', optional(nullable(string()))],
+        quickInvoiceId: ['quick_invoice_id', optional(nullable(string()))],
+        recurring: ['recurring', optional(boolean())],
+        recurringNumber: ['recurring_number', optional(nullable(number()))],
+        roomNum: ['room_num', optional(nullable(string()))],
+        roomRate: ['room_rate', optional(nullable(number()))],
+        saveAccount: ['save_account', optional(boolean())],
+        saveAccountTitle: ['save_account_title', optional(nullable(string()))],
+        subtotalAmount: ['subtotal_amount', optional(nullable(number()))],
+        surchargeAmount: ['surcharge_amount', optional(nullable(number()))],
+        tags: ['tags', optional(nullable(array(string())))],
+        tax: ['tax', optional(nullable(number()))],
+        tipAmount: ['tip_amount', optional(nullable(number()))],
+        transactionAmount: ['transaction_amount', optional(nullable(number()))],
+        secondaryAmount: ['secondary_amount', optional(nullable(number()))],
+        transactionApiId: ['transaction_api_id', optional(nullable(string()))],
+        transactionC1: ['transaction_c1', optional(nullable(string()))],
+        transactionC2: ['transaction_c2', optional(nullable(string()))],
+        transactionC3: ['transaction_c3', optional(nullable(string()))],
+        bankFundedOnlyOverride: [
+          'bank_funded_only_override',
+          optional(boolean()),
+        ],
+        allowPartialAuthorizationOverride: [
+          'allow_partial_authorization_override',
+          optional(boolean()),
+        ],
+        autoDeclineCvvOverride: [
+          'auto_decline_cvv_override',
+          optional(boolean()),
+        ],
+        autoDeclineStreetOverride: [
+          'auto_decline_street_override',
+          optional(boolean()),
+        ],
+        autoDeclineZipOverride: [
+          'auto_decline_zip_override',
+          optional(boolean()),
+        ],
+        ebtType: ['ebt_type', optional(unknown())],
+        secureCryptogram: ['secure_cryptogram', optional(nullable(string()))],
+        secureDirectoryServerTransactionId: [
+          'secure_directory_server_transaction_id',
+          optional(nullable(string())),
+        ],
+        terminalSerialNumber: [
+          'terminal_serial_number',
+          optional(nullable(string())),
+        ],
+        walletType: ['wallet_type', optional(unknown())],
+        clerkId: ['clerk_id', optional(nullable(string()))],
+        voucherNumber: ['voucher_number', optional(nullable(string()))],
+        initiationType: ['initiation_type', optional(unknown())],
+        billPayment: ['bill_payment', optional(boolean())],
+        delayCharge: ['delay_charge', optional(boolean())],
+        deferredAuth: ['deferred_auth', optional(boolean())],
+        miniBar: ['mini_bar', optional(boolean())],
+        ebtFoodEligibleAmount: [
+          'ebt_food_eligible_amount',
+          optional(nullable(number())),
+        ],
+        ebtCashEligibleAmount: [
+          'ebt_cash_eligible_amount',
+          optional(nullable(number())),
+        ],
+        cardDataCryptogram: ['card_data_cryptogram', string()],
+        generalCardData: ['general_card_data', string()],
+        cardReaderId: ['card_reader_id', optional(nullable(string()))],
+      },
+      'additionalProperties',
+      optional(unknown())
+    )
 );

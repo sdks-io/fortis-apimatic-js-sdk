@@ -5,12 +5,13 @@
  */
 
 import {
-  expandoObject,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 
 export interface TransactionHistory {
@@ -28,10 +29,10 @@ export interface TransactionHistory {
   createdTs?: number;
   /** Modified Time Stamp */
   modifiedTs?: number;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const transactionHistorySchema: Schema<TransactionHistory> = expandoObject(
+export const transactionHistorySchema: Schema<TransactionHistory> = typedExpandoObject(
   {
     transactionId: ['transaction_id', optional(string())],
     id: ['id', optional(string())],
@@ -40,5 +41,7 @@ export const transactionHistorySchema: Schema<TransactionHistory> = expandoObjec
     locationId: ['location_id', optional(nullable(string()))],
     createdTs: ['created_ts', optional(number())],
     modifiedTs: ['modified_ts', optional(number())],
-  }
+  },
+  'additionalProperties',
+  optional(unknown())
 );

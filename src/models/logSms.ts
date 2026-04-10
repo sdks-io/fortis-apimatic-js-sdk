@@ -5,12 +5,13 @@
  */
 
 import {
-  expandoObject,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 
 /** Log Sms Information on `expand` */
@@ -35,18 +36,22 @@ export interface LogSms {
   createdTs?: number;
   /** User ID Created the register */
   createdUserId?: string;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const logSmsSchema: Schema<LogSms> = expandoObject({
-  id: ['id', optional(string())],
-  body: ['body', optional(nullable(string()))],
-  reasonModel: ['reason_model', optional(string())],
-  reasonModelId: ['reason_model_id', optional(string())],
-  providerId: ['provider_id', optional(string())],
-  status: ['status', optional(string())],
-  sender: ['sender', optional(string())],
-  recipient: ['recipient', optional(string())],
-  createdTs: ['created_ts', optional(number())],
-  createdUserId: ['created_user_id', optional(string())],
-});
+export const logSmsSchema: Schema<LogSms> = typedExpandoObject(
+  {
+    id: ['id', optional(string())],
+    body: ['body', optional(nullable(string()))],
+    reasonModel: ['reason_model', optional(string())],
+    reasonModelId: ['reason_model_id', optional(string())],
+    providerId: ['provider_id', optional(string())],
+    status: ['status', optional(string())],
+    sender: ['sender', optional(string())],
+    recipient: ['recipient', optional(string())],
+    createdTs: ['created_ts', optional(number())],
+    createdUserId: ['created_user_id', optional(string())],
+  },
+  'additionalProperties',
+  optional(unknown())
+);

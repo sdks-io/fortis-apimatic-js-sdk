@@ -3,6 +3,8 @@
 
 Primary Location Information on `expand`
 
+*This model accepts additional fields of type unknown.*
+
 ## Structure
 
 `PrimaryLocation`
@@ -15,7 +17,7 @@ Primary Location Information on `expand`
 | `createdTs` | `number \| undefined` | Optional | Created Time Stamp |
 | `modifiedTs` | `number \| undefined` | Optional | Modified Time Stamp |
 | `accountNumber` | `string \| null \| undefined` | Optional | Account number<br><br>**Constraints**: *Maximum Length*: `32`, *Pattern*: `^[a-zA-Z0-9\-_]+$` |
-| `address` | [`Address1 \| undefined`](../../doc/models/address-1.md) | Optional | Address |
+| `address` | [`Address6 \| undefined`](../../doc/models/address-6.md) | Optional | - |
 | `brandingDomainId` | `string \| null \| undefined` | Optional | GUID for Branding Domain<br><br>**Constraints**: *Pattern*: `^(([0-9a-fA-F\-]{24,36})\|(([0-9a-fA-F]{8})-(([0-9a-fA-F]{4}\-){3})([0-9a-fA-F]{12})))$` |
 | `contactEmailTrxReceiptDefault` | `boolean \| undefined` | Optional | If true, will email contact receipt for any transaction |
 | `defaultAch` | `string \| null \| undefined` | Optional | GUID for Location's default ACH Product Transaction<br><br>**Constraints**: *Minimum Length*: `24`, *Maximum Length*: `36` |
@@ -35,10 +37,11 @@ Primary Location Information on `expand`
 | `showContactNotes` | `boolean \| undefined` | Optional | If set to true will show 'Notes' tab on Contact |
 | `showContactFiles` | `boolean \| undefined` | Optional | If set to true will show 'Files' tab on Contact |
 | `createdUserId` | `string \| null \| undefined` | Optional | User ID Created the register<br><br>**Constraints**: *Pattern*: `^(([0-9a-fA-F\-]{24,36})\|(([0-9a-fA-F]{8})-(([0-9a-fA-F]{4}\-){3})([0-9a-fA-F]{12})))$` |
-| `locationType` | [`LocationTypeEnum \| null \| undefined`](../../doc/models/location-type-enum.md) | Optional | Location Type |
+| `locationType` | `unknown \| undefined` | Optional | - |
 | `parentName` | `string \| null \| undefined` | Optional | Name of the parent location |
 | `ticketHashKey` | `string \| null \| undefined` | Optional | Ticket Hash Key<br><br>**Constraints**: *Maximum Length*: `36` |
 | `additionalAccess` | [`AdditionalAccess \| undefined`](../../doc/models/additional-access.md) | Optional | - |
+| `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
 ## Example (as JSON)
 
@@ -67,14 +70,24 @@ Primary Location Information on `expand`
   "show_contact_notes": true,
   "show_contact_files": true,
   "created_user_id": "11e95f8ec39de8fbdb0a4f1a",
-  "location_type": "merchant",
   "ticket_hash_key": "A5F443CADF4AE34BBCAADF4",
   "address": {
     "city": "city6",
     "state": "state2",
     "postal_code": "postal_code8",
-    "country": "US",
-    "street": "street6"
+    "country": {
+      "key1": "val1",
+      "key2": "val2"
+    },
+    "street": "street6",
+    "exampleAdditionalProperty": {
+      "key1": "val1",
+      "key2": "val2"
+    }
+  },
+  "exampleAdditionalProperty": {
+    "key1": "val1",
+    "key2": "val2"
   }
 }
 ```

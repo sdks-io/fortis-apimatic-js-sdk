@@ -5,13 +5,13 @@
  */
 
 import {
-  expandoObject,
   nullable,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
-import { CountryEnum, countryEnumSchema } from './countryEnum.js';
 
 /** Address */
 export interface Address2 {
@@ -21,17 +21,20 @@ export interface Address2 {
   state?: string | null;
   /** Postal code */
   postalCode?: string | null;
-  /** An alpha 2 format country code of US or CA. */
-  country?: CountryEnum | null;
+  country?: unknown;
   /** Street */
   street?: string | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const address2Schema: Schema<Address2> = expandoObject({
-  city: ['city', optional(nullable(string()))],
-  state: ['state', optional(nullable(string()))],
-  postalCode: ['postal_code', optional(nullable(string()))],
-  country: ['country', optional(nullable(countryEnumSchema))],
-  street: ['street', optional(nullable(string()))],
-});
+export const address2Schema: Schema<Address2> = typedExpandoObject(
+  {
+    city: ['city', optional(nullable(string()))],
+    state: ['state', optional(nullable(string()))],
+    postalCode: ['postal_code', optional(nullable(string()))],
+    country: ['country', optional(unknown())],
+    street: ['street', optional(nullable(string()))],
+  },
+  'additionalProperties',
+  optional(unknown())
+);

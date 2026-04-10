@@ -5,12 +5,13 @@
  */
 
 import {
-  expandoObject,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 
 /** The Primary Principal. */
@@ -41,10 +42,10 @@ export interface PrimaryPrincipal1 {
   ownershipPercent?: number | null;
   /** Signer's phone number */
   phoneNumber?: string | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const primaryPrincipal1Schema: Schema<PrimaryPrincipal1> = expandoObject(
+export const primaryPrincipal1Schema: Schema<PrimaryPrincipal1> = typedExpandoObject(
   {
     firstName: ['first_name', string()],
     lastName: ['last_name', string()],
@@ -59,5 +60,7 @@ export const primaryPrincipal1Schema: Schema<PrimaryPrincipal1> = expandoObject(
     ssn: ['ssn', optional(nullable(string()))],
     ownershipPercent: ['ownership_percent', optional(nullable(number()))],
     phoneNumber: ['phone_number', optional(nullable(string()))],
-  }
+  },
+  'additionalProperties',
+  optional(unknown())
 );

@@ -5,21 +5,14 @@
  */
 
 import {
-  expandoObject,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
-import {
-  ProcessMethodEnum,
-  processMethodEnumSchema,
-} from './processMethodEnum.js';
-import {
-  ReportExportTypeEnum,
-  reportExportTypeEnumSchema,
-} from './reportExportTypeEnum.js';
 
 /** Ui Prefs */
 export interface UiPrefs {
@@ -27,25 +20,21 @@ export interface UiPrefs {
   entryPage?: string | null;
   /** Ui Prefs Page Size */
   pageSize?: number | null;
-  /** Ui Prefs Export Type */
-  reportExportType?: ReportExportTypeEnum | null;
-  /** Ui Prefs Process Method */
-  processMethod?: ProcessMethodEnum | null;
+  reportExportType?: unknown;
+  processMethod?: unknown;
   /** Ui Prefs Default Termianl */
   defaultTerminal?: string | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const uiPrefsSchema: Schema<UiPrefs> = expandoObject({
-  entryPage: ['entry_page', optional(nullable(string()))],
-  pageSize: ['page_size', optional(nullable(number()))],
-  reportExportType: [
-    'report_export_type',
-    optional(nullable(reportExportTypeEnumSchema)),
-  ],
-  processMethod: [
-    'process_method',
-    optional(nullable(processMethodEnumSchema)),
-  ],
-  defaultTerminal: ['default_terminal', optional(nullable(string()))],
-});
+export const uiPrefsSchema: Schema<UiPrefs> = typedExpandoObject(
+  {
+    entryPage: ['entry_page', optional(nullable(string()))],
+    pageSize: ['page_size', optional(nullable(number()))],
+    reportExportType: ['report_export_type', optional(unknown())],
+    processMethod: ['process_method', optional(unknown())],
+    defaultTerminal: ['default_terminal', optional(nullable(string()))],
+  },
+  'additionalProperties',
+  optional(unknown())
+);

@@ -7,48 +7,39 @@
 import {
   array,
   boolean,
-  expandoObject,
   lazy,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
-import {
-  AchProductTransaction,
-  achProductTransactionSchema,
-} from './achProductTransaction.js';
-import {
-  CcProductTransaction,
-  ccProductTransactionSchema,
-} from './ccProductTransaction.js';
 import { Changelog, changelogSchema } from './changelog.js';
-import { Contact1, contact1Schema } from './contact1.js';
-import { CreatedUser, createdUserSchema } from './createdUser.js';
-import { EmailBlacklist, emailBlacklistSchema } from './emailBlacklist.js';
+import { Contact3, contact3Schema } from './contact3.js';
+import { EmailBlacklist1, emailBlacklist1Schema } from './emailBlacklist1.js';
 import { File, fileSchema } from './file.js';
 import { ItemList, itemListSchema } from './itemList.js';
-import { Location, locationSchema } from './location.js';
+import { Location18, location18Schema } from './location18.js';
 import { LogEmail, logEmailSchema } from './logEmail.js';
-import { LogSms, logSmsSchema } from './logSms.js';
-import { ModifiedUser, modifiedUserSchema } from './modifiedUser.js';
+import { LogSms1, logSms1Schema } from './logSms1.js';
 import {
-  QuickInvoiceSetting,
-  quickInvoiceSettingSchema,
-} from './quickInvoiceSetting.js';
+  ProductTransaction1,
+  productTransaction1Schema,
+} from './productTransaction1.js';
+import {
+  QuickInvoiceSetting1,
+  quickInvoiceSetting1Schema,
+} from './quickInvoiceSetting1.js';
 import {
   QuickInvoiceView,
   quickInvoiceViewSchema,
 } from './quickInvoiceView.js';
-import { SmsBlacklist, smsBlacklistSchema } from './smsBlacklist.js';
-import {
-  StatusCode14Enum,
-  statusCode14EnumSchema,
-} from './statusCode14Enum.js';
-import { StatusIdEnum, statusIdEnumSchema } from './statusIdEnum.js';
+import { SmsBlacklist1, smsBlacklist1Schema } from './smsBlacklist1.js';
 import { Tag, tagSchema } from './tag.js';
 import { Transaction, transactionSchema } from './transaction.js';
+import { User9, user9Schema } from './user9.js';
 
 export interface Data18 {
   /** Location ID */
@@ -95,10 +86,8 @@ export interface Data18 {
   amountDue?: number | null;
   /** Notification email */
   notificationEmail?: string | null;
-  /** (DEPRECATED) Status Id */
-  statusId?: StatusIdEnum | null;
-  /** Status Code */
-  statusCode?: StatusCode14Enum | null;
+  statusId?: unknown;
+  statusCode?: unknown;
   /** Note */
   note?: string | null;
   /** Notification days before due date */
@@ -145,135 +134,129 @@ export interface Data18 {
   paymentStatusId?: number | null;
   /** Register is active */
   isActive?: boolean;
-  /** Quick Invoice Setting Information on `expand` */
-  quickInvoiceSetting?: QuickInvoiceSetting;
+  quickInvoiceSetting?: QuickInvoiceSetting1;
   /** Quick Invoice View Information on `expand` */
   quickInvoiceViews?: QuickInvoiceView[];
-  /** Location Information on `expand` */
-  location?: Location;
-  /** User Information on `expand` */
-  createdUser?: CreatedUser;
-  /** Modified User Information on `expand` */
-  modifiedUser?: ModifiedUser;
+  location?: Location18;
+  createdUser?: User9;
+  modifiedUser?: User9;
   /** Changelog Information on `expand` */
   changelogs?: Changelog[];
-  /** Contact Information on `expand` */
-  contact?: Contact1;
+  contact?: Contact3;
   /** Log Email Information on `expand` */
   logEmails?: LogEmail[];
-  /** Log Sms Information on `expand` */
-  logSms?: LogSms;
+  logSms?: LogSms1;
   /** Transaction Information on `expand` */
   transactions?: Transaction[];
-  /** Cc Product Transaction Information on `expand` */
-  ccProductTransaction?: CcProductTransaction;
-  /** Ach Product Transaction Information on `expand` */
-  achProductTransaction?: AchProductTransaction;
-  /** Email Blacklist Information on `expand` */
-  emailBlacklist?: EmailBlacklist;
-  /** Sms Blacklist Information on `expand` */
-  smsBlacklist?: SmsBlacklist;
+  ccProductTransaction?: ProductTransaction1;
+  achProductTransaction?: ProductTransaction1;
+  emailBlacklist?: EmailBlacklist1;
+  smsBlacklist?: SmsBlacklist1;
   /** Payment Url Information on `expand` */
   paymentUrl?: string | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
 export const data18Schema: Schema<Data18> = lazy(() =>
-  expandoObject({
-    locationId: ['location_id', optional(nullable(string()))],
-    title: ['title', optional(string())],
-    ccProductTransactionId: [
-      'cc_product_transaction_id',
-      optional(nullable(string())),
-    ],
-    achProductTransactionId: [
-      'ach_product_transaction_id',
-      optional(nullable(string())),
-    ],
-    dueDate: ['due_date', optional(string())],
-    itemList: ['item_list', optional(array(itemListSchema))],
-    allowOverpayment: ['allow_overpayment', optional(boolean())],
-    bankFundedOnlyOverride: [
-      'bank_funded_only_override',
-      optional(nullable(boolean())),
-    ],
-    email: ['email', optional(nullable(string()))],
-    contactId: ['contact_id', optional(nullable(string()))],
-    contactApiId: ['contact_api_id', optional(nullable(string()))],
-    quickInvoiceApiId: ['quick_invoice_api_id', optional(nullable(string()))],
-    customerId: ['customer_id', optional(nullable(string()))],
-    expireDate: ['expire_date', optional(nullable(string()))],
-    allowPartialPay: ['allow_partial_pay', optional(boolean())],
-    attachFilesToEmail: ['attach_files_to_email', optional(boolean())],
-    sendEmail: ['send_email', optional(boolean())],
-    invoiceNumber: ['invoice_number', optional(nullable(string()))],
-    itemHeader: ['item_header', optional(nullable(string()))],
-    itemFooter: ['item_footer', optional(nullable(string()))],
-    amountDue: ['amount_due', optional(nullable(number()))],
-    notificationEmail: ['notification_email', optional(nullable(string()))],
-    statusId: ['status_id', optional(nullable(statusIdEnumSchema))],
-    statusCode: ['status_code', optional(nullable(statusCode14EnumSchema))],
-    note: ['note', optional(nullable(string()))],
-    notificationDaysBeforeDueDate: [
-      'notification_days_before_due_date',
-      optional(nullable(number())),
-    ],
-    notificationDaysAfterDueDate: [
-      'notification_days_after_due_date',
-      optional(nullable(number())),
-    ],
-    notificationOnDueDate: ['notification_on_due_date', optional(boolean())],
-    sendTextToPay: ['send_text_to_pay', optional(boolean())],
-    files: ['files', optional(array(fileSchema))],
-    remainingBalance: ['remaining_balance', optional(nullable(number()))],
-    singlePaymentMinAmount: [
-      'single_payment_min_amount',
-      optional(nullable(number())),
-    ],
-    singlePaymentMaxAmount: [
-      'single_payment_max_amount',
-      optional(nullable(number())),
-    ],
-    cellPhone: ['cell_phone', optional(nullable(string()))],
-    tags: ['tags', optional(array(tagSchema))],
-    quickInvoiceC1: ['quick_invoice_c1', optional(nullable(string()))],
-    quickInvoiceC2: ['quick_invoice_c2', optional(nullable(string()))],
-    quickInvoiceC3: ['quick_invoice_c3', optional(nullable(string()))],
-    autoReopen: ['auto_reopen', optional(boolean())],
-    id: ['id', optional(string())],
-    createdTs: ['created_ts', optional(number())],
-    modifiedTs: ['modified_ts', optional(number())],
-    createdUserId: ['created_user_id', optional(nullable(string()))],
-    modifiedUserId: ['modified_user_id', optional(nullable(string()))],
-    active: ['active', optional(boolean())],
-    paymentStatusId: ['payment_status_id', optional(nullable(number()))],
-    isActive: ['is_active', optional(boolean())],
-    quickInvoiceSetting: [
-      'quick_invoice_setting',
-      optional(quickInvoiceSettingSchema),
-    ],
-    quickInvoiceViews: [
-      'quick_invoice_views',
-      optional(array(quickInvoiceViewSchema)),
-    ],
-    location: ['location', optional(locationSchema)],
-    createdUser: ['created_user', optional(createdUserSchema)],
-    modifiedUser: ['modified_user', optional(modifiedUserSchema)],
-    changelogs: ['changelogs', optional(array(changelogSchema))],
-    contact: ['contact', optional(contact1Schema)],
-    logEmails: ['log_emails', optional(array(logEmailSchema))],
-    logSms: ['log_sms', optional(logSmsSchema)],
-    transactions: ['transactions', optional(array(transactionSchema))],
-    ccProductTransaction: [
-      'cc_product_transaction',
-      optional(ccProductTransactionSchema),
-    ],
-    achProductTransaction: [
-      'ach_product_transaction',
-      optional(achProductTransactionSchema),
-    ],
-    emailBlacklist: ['email_blacklist', optional(emailBlacklistSchema)],
-    smsBlacklist: ['sms_blacklist', optional(smsBlacklistSchema)],
-    paymentUrl: ['payment_url', optional(nullable(string()))],
-  })
+  typedExpandoObject(
+    {
+      locationId: ['location_id', optional(nullable(string()))],
+      title: ['title', optional(string())],
+      ccProductTransactionId: [
+        'cc_product_transaction_id',
+        optional(nullable(string())),
+      ],
+      achProductTransactionId: [
+        'ach_product_transaction_id',
+        optional(nullable(string())),
+      ],
+      dueDate: ['due_date', optional(string())],
+      itemList: ['item_list', optional(array(itemListSchema))],
+      allowOverpayment: ['allow_overpayment', optional(boolean())],
+      bankFundedOnlyOverride: [
+        'bank_funded_only_override',
+        optional(nullable(boolean())),
+      ],
+      email: ['email', optional(nullable(string()))],
+      contactId: ['contact_id', optional(nullable(string()))],
+      contactApiId: ['contact_api_id', optional(nullable(string()))],
+      quickInvoiceApiId: ['quick_invoice_api_id', optional(nullable(string()))],
+      customerId: ['customer_id', optional(nullable(string()))],
+      expireDate: ['expire_date', optional(nullable(string()))],
+      allowPartialPay: ['allow_partial_pay', optional(boolean())],
+      attachFilesToEmail: ['attach_files_to_email', optional(boolean())],
+      sendEmail: ['send_email', optional(boolean())],
+      invoiceNumber: ['invoice_number', optional(nullable(string()))],
+      itemHeader: ['item_header', optional(nullable(string()))],
+      itemFooter: ['item_footer', optional(nullable(string()))],
+      amountDue: ['amount_due', optional(nullable(number()))],
+      notificationEmail: ['notification_email', optional(nullable(string()))],
+      statusId: ['status_id', optional(unknown())],
+      statusCode: ['status_code', optional(unknown())],
+      note: ['note', optional(nullable(string()))],
+      notificationDaysBeforeDueDate: [
+        'notification_days_before_due_date',
+        optional(nullable(number())),
+      ],
+      notificationDaysAfterDueDate: [
+        'notification_days_after_due_date',
+        optional(nullable(number())),
+      ],
+      notificationOnDueDate: ['notification_on_due_date', optional(boolean())],
+      sendTextToPay: ['send_text_to_pay', optional(boolean())],
+      files: ['files', optional(array(fileSchema))],
+      remainingBalance: ['remaining_balance', optional(nullable(number()))],
+      singlePaymentMinAmount: [
+        'single_payment_min_amount',
+        optional(nullable(number())),
+      ],
+      singlePaymentMaxAmount: [
+        'single_payment_max_amount',
+        optional(nullable(number())),
+      ],
+      cellPhone: ['cell_phone', optional(nullable(string()))],
+      tags: ['tags', optional(array(tagSchema))],
+      quickInvoiceC1: ['quick_invoice_c1', optional(nullable(string()))],
+      quickInvoiceC2: ['quick_invoice_c2', optional(nullable(string()))],
+      quickInvoiceC3: ['quick_invoice_c3', optional(nullable(string()))],
+      autoReopen: ['auto_reopen', optional(boolean())],
+      id: ['id', optional(string())],
+      createdTs: ['created_ts', optional(number())],
+      modifiedTs: ['modified_ts', optional(number())],
+      createdUserId: ['created_user_id', optional(nullable(string()))],
+      modifiedUserId: ['modified_user_id', optional(nullable(string()))],
+      active: ['active', optional(boolean())],
+      paymentStatusId: ['payment_status_id', optional(nullable(number()))],
+      isActive: ['is_active', optional(boolean())],
+      quickInvoiceSetting: [
+        'quick_invoice_setting',
+        optional(quickInvoiceSetting1Schema),
+      ],
+      quickInvoiceViews: [
+        'quick_invoice_views',
+        optional(array(quickInvoiceViewSchema)),
+      ],
+      location: ['location', optional(location18Schema)],
+      createdUser: ['created_user', optional(user9Schema)],
+      modifiedUser: ['modified_user', optional(user9Schema)],
+      changelogs: ['changelogs', optional(array(changelogSchema))],
+      contact: ['contact', optional(contact3Schema)],
+      logEmails: ['log_emails', optional(array(logEmailSchema))],
+      logSms: ['log_sms', optional(logSms1Schema)],
+      transactions: ['transactions', optional(array(transactionSchema))],
+      ccProductTransaction: [
+        'cc_product_transaction',
+        optional(productTransaction1Schema),
+      ],
+      achProductTransaction: [
+        'ach_product_transaction',
+        optional(productTransaction1Schema),
+      ],
+      emailBlacklist: ['email_blacklist', optional(emailBlacklist1Schema)],
+      smsBlacklist: ['sms_blacklist', optional(smsBlacklist1Schema)],
+      paymentUrl: ['payment_url', optional(nullable(string()))],
+    },
+    'additionalProperties',
+    optional(unknown())
+  )
 );

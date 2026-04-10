@@ -6,12 +6,13 @@
 
 import {
   boolean,
-  expandoObject,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 
 /** Email Blacklist Information on `expand` */
@@ -24,12 +25,16 @@ export interface EmailBlacklist {
   detail?: boolean;
   /** Created Time Stamp */
   createdTs?: number | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const emailBlacklistSchema: Schema<EmailBlacklist> = expandoObject({
-  id: ['id', optional(nullable(string()))],
-  isBlacklisted: ['isBlacklisted', optional(boolean())],
-  detail: ['detail', optional(boolean())],
-  createdTs: ['created_ts', optional(nullable(number()))],
-});
+export const emailBlacklistSchema: Schema<EmailBlacklist> = typedExpandoObject(
+  {
+    id: ['id', optional(nullable(string()))],
+    isBlacklisted: ['isBlacklisted', optional(boolean())],
+    detail: ['detail', optional(boolean())],
+    createdTs: ['created_ts', optional(nullable(number()))],
+  },
+  'additionalProperties',
+  optional(unknown())
+);

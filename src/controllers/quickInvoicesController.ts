@@ -5,13 +5,13 @@
  */
 
 import { ApiResponse, RequestOptions } from '../core.js';
-import { EmailEnum, emailEnumSchema } from '../models/emailEnum.js';
-import { Expand17Enum, expand17EnumSchema } from '../models/expand17Enum.js';
-import { Field41Enum, field41EnumSchema } from '../models/field41Enum.js';
+import { Email, emailSchema } from '../models/email.js';
+import { Expand17, expand17Schema } from '../models/expand17.js';
+import { Field41, field41Schema } from '../models/field41.js';
 import { FilterBy, filterBySchema } from '../models/filterBy.js';
-import { Format1Enum, format1EnumSchema } from '../models/format1Enum.js';
+import { Format1, format1Schema } from '../models/format1.js';
 import { Order21, order21Schema } from '../models/order21.js';
-import { Page, pageSchema } from '../models/page.js';
+import { Page1, page1Schema } from '../models/page1.js';
 import {
   ResponseQuickInvoice,
   responseQuickInvoiceSchema,
@@ -24,7 +24,7 @@ import {
   ResponseQuickInvoicesCollection,
   responseQuickInvoicesCollectionSchema,
 } from '../models/responseQuickInvoicesCollection.js';
-import { SmsEnum, smsEnumSchema } from '../models/smsEnum.js';
+import { Sms, smsSchema } from '../models/sms.js';
 import {
   V1QuickInvoicesRequest,
   v1QuickInvoicesRequestSchema,
@@ -39,7 +39,7 @@ import {
 } from '../models/v1QuickInvoicesTransactionRequest.js';
 import { array, optional, string } from '../schema.js';
 import { BaseController } from './baseController.js';
-import { Response401tokenError } from '../errors/response401tokenError.js';
+import { Response401TokenError } from '../errors/response401TokenError.js';
 import { Response412Error } from '../errors/response412Error.js';
 
 export class QuickInvoicesController extends BaseController {
@@ -53,80 +53,80 @@ export class QuickInvoicesController extends BaseController {
    *                                                      request.
    * @return Response from the API call
    */
-  async createANewQuickInvoice(
+  async createanewquickinvoice(
     body: V1QuickInvoicesRequest,
-    expand?: Expand17Enum[],
+    expand?: Expand17[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseQuickInvoice>> {
     const req = this.createRequest('POST', '/v1/quick-invoices');
     const mapped = req.prepareArgs({
       body: [body, v1QuickInvoicesRequestSchema],
-      expand: [expand, optional(array(expand17EnumSchema))],
+      expand: [expand, optional(array(expand17Schema))],
     });
     req.header('Content-Type', 'application/json');
     req.query('expand', mapped.expand);
     req.json(mapped.body);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseQuickInvoiceSchema, requestOptions);
   }
 
   /**
-   * @param page       Use this field to specify paginate your results, by using page size and
-   *                                     number. You can use one of the following methods: >/endpoint?page={ "number":
-   *                                     1, "size": 50 } > >/endpoint?page[number]=1&page[size]=50 >
+   * @param page       Use this field to specify paginate your results, by using page size and number.
+   *                                   You can use one of the following methods: >/endpoint?page={ "number": 1, "size":
+   *                                   50 } > >/endpoint?page[number]=1&page[size]=50 >
    * @param order      Criteria used in query string parameters to order results.  Most fields from
-   *                                     the endpoint results can be used as a `key`.  Unsupported fields or operators
-   *                                     will return a `412`.  Must be encoded, or use syntax that does not require
-   *                                     encoding. >/endpoint?order[0][key]=created_ts&order[0][operator]=asc >
-   *                                     >/endpoint?order=[{ "key": "created_ts", "operator": "asc"}] > >/endpoint?
-   *                                     order=[{ "key": "balance", "operator": "desc"},{ "key": "created_ts",
-   *                                     "operator": "asc"}] >
-   * @param filterBy   Filter criteria that can be used in query string parameters.  Most fields
-   *                                     from the endpoint results can be used as a `key`.  Unsupported fields or
-   *                                     operators will return a `412`. Must be encoded, or use syntax that does not
-   *                                     require encoding. >?
-   *                                     filter_by[0][key]=first_name&filter_by[0][operator]==&filter_by[0][value]=Stev
-   *                                     e > >/endpoint?filter_by=[{ "key": "first_name", "operator": "=", "value":
-   *                                     "Fred" }] > >/endpoint?filter_by=[{ "key": "account_type", "operator": "=",
-   *                                     "value": "VISA" }] > >/endpoint?filter_by=[{ "key": "created_ts", "operator":
-   *                                     ">=", "value": "946702799" }, { "key": "created_ts", "operator": "<=", value:
-   *                                     "1695061891" }] > >/endpoint?filter_by=[{ "key": "last_name", "operator": "IN",
-   *                                     "value": "Williams,Brown,Allman" }] >
+   *                                   the endpoint results can be used as a `key`.  Unsupported fields or operators
+   *                                   will return a `412`.  Must be encoded, or use syntax that does not require
+   *                                   encoding. >/endpoint?order[0][key]=created_ts&order[0][operator]=asc >
+   *                                   >/endpoint?order=[{ "key": "created_ts", "operator": "asc"}] > >/endpoint?
+   *                                   order=[{ "key": "balance", "operator": "desc"},{ "key": "created_ts", "operator":
+   *                                   "asc"}] >
+   * @param filterBy   Filter criteria that can be used in query string parameters.  Most fields from
+   *                                   the endpoint results can be used as a `key`.  Unsupported fields or operators
+   *                                   will return a `412`. Must be encoded, or use syntax that does not require
+   *                                   encoding. >?
+   *                                   filter_by[0][key]=first_name&filter_by[0][operator]==&filter_by[0][value]=Steve
+   *                                   > >/endpoint?filter_by=[{ "key": "first_name", "operator": "=", "value": "Fred"
+   *                                   }] > >/endpoint?filter_by=[{ "key": "account_type", "operator": "=", "value":
+   *                                   "VISA" }] > >/endpoint?filter_by=[{ "key": "created_ts", "operator": ">=",
+   *                                   "value": "946702799" }, { "key": "created_ts", "operator": "<=", value:
+   *                                   "1695061891" }] > >/endpoint?filter_by=[{ "key": "last_name", "operator": "IN",
+   *                                   "value": "Williams,Brown,Allman" }] >
    * @param expand     Most endpoints in the API have a way to retrieve extra data related to the
-   *                                     current record being retrieved. For example, if the API request is for the
-   *                                     accountvaults endpoint, and the end user also needs to know which contact the
-   *                                     token belongs to, this data can be returned in the accountvaults endpoint
-   *                                     request.
+   *                                   current record being retrieved. For example, if the API request is for the
+   *                                   accountvaults endpoint, and the end user also needs to know which contact the
+   *                                   token belongs to, this data can be returned in the accountvaults endpoint
+   *                                   request.
    * @param format     Reporting format, valid values: csv, tsv
-   * @param typeahead  You can use any `field_name` from this endpoint results to order the list
-   *                                     using the value provided as filter for the same `field_name`. It will be
-   *                                     ordered using the following rules: 1) Exact match, 2) Starts with, 3) Contains.
-   *                                     >/endpoint?filter={ "field_name": "Value" }&_typeahead=field_name >
+   * @param typeahead  You can use any `field_name` from this endpoint results to order the list using
+   *                                   the value provided as filter for the same `field_name`. It will be ordered using
+   *                                   the following rules: 1) Exact match, 2) Starts with, 3) Contains. >/endpoint?
+   *                                   filter={ "field_name": "Value" }&_typeahead=field_name >
    * @param fields     You can use any `field_name` from this endpoint results to filter the list of
-   *                                     fields returned on the response.
+   *                                   fields returned on the response.
    * @return Response from the API call
    */
-  async listAllQuickInvoicesRelated(
-    page?: Page,
+  async listallquickinvoicesrelated(
+    page?: Page1,
     order?: Order21[],
     filterBy?: FilterBy[],
-    expand?: Expand17Enum[],
-    format?: Format1Enum,
+    expand?: Expand17[],
+    format?: Format1,
     typeahead?: string,
-    fields?: Field41Enum[],
+    fields?: Field41[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseQuickInvoicesCollection>> {
     const req = this.createRequest('GET', '/v1/quick-invoices');
     const mapped = req.prepareArgs({
-      page: [page, optional(pageSchema)],
+      page: [page, optional(page1Schema)],
       order: [order, optional(array(order21Schema))],
       filterBy: [filterBy, optional(array(filterBySchema))],
-      expand: [expand, optional(array(expand17EnumSchema))],
-      format: [format, optional(format1EnumSchema)],
+      expand: [expand, optional(array(expand17Schema))],
+      format: [format, optional(format1Schema)],
       typeahead: [typeahead, optional(string())],
-      fields: [fields, optional(array(field41EnumSchema))],
+      fields: [fields, optional(array(field41Schema))],
     });
     req.query('page', mapped.page);
     req.query('order', mapped.order);
@@ -135,7 +135,7 @@ export class QuickInvoicesController extends BaseController {
     req.query('_format', mapped.format);
     req.query('_typeahead', mapped.typeahead);
     req.query('fields', mapped.fields);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(
       responseQuickInvoicesCollectionSchema,
@@ -146,10 +146,10 @@ export class QuickInvoicesController extends BaseController {
   /**
    * @param quickInvoiceId   Quick Invoice ID
    * @param expand           Most endpoints in the API have a way to retrieve extra data related to the
-   *                                      current record being retrieved. For example, if the API request is for the
-   *                                      accountvaults endpoint, and the end user also needs to know which contact the
-   *                                      token belongs to, this data can be returned in the accountvaults endpoint
-   *                                      request.
+   *                                     current record being retrieved. For example, if the API request is for the
+   *                                     accountvaults endpoint, and the end user also needs to know which contact the
+   *                                     token belongs to, this data can be returned in the accountvaults endpoint
+   *                                     request.
    * @param email            Resend Email
    * @param sms              Resend SMS
    * @return Response from the API call
@@ -157,22 +157,22 @@ export class QuickInvoicesController extends BaseController {
   async resend(
     quickInvoiceId: string,
     expand?: string[],
-    email?: EmailEnum,
-    sms?: SmsEnum,
+    email?: Email,
+    sms?: Sms,
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseQuickInvoiceResend>> {
     const req = this.createRequest('POST');
     const mapped = req.prepareArgs({
       quickInvoiceId: [quickInvoiceId, string()],
       expand: [expand, optional(array(string()))],
-      email: [email, optional(emailEnumSchema)],
-      sms: [sms, optional(smsEnumSchema)],
+      email: [email, optional(emailSchema)],
+      sms: [sms, optional(smsSchema)],
     });
     req.query('expand', mapped.expand);
     req.query('email', mapped.email);
     req.query('sms', mapped.sms);
     req.appendTemplatePath`/v1/quick-invoices/${mapped.quickInvoiceId}/resend`;
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseQuickInvoiceResendSchema, requestOptions);
   }
@@ -182,7 +182,7 @@ export class QuickInvoicesController extends BaseController {
    * @param body
    * @return Response from the API call
    */
-  async associateTransactionWithOuickInvoice(
+  async associateTransactionwithOuickInvoice(
     quickInvoiceId: string,
     body: V1QuickInvoicesTransactionRequest,
     requestOptions?: RequestOptions
@@ -195,7 +195,7 @@ export class QuickInvoicesController extends BaseController {
     req.header('Content-Type', 'application/json');
     req.json(mapped.body);
     req.appendTemplatePath`/v1/quick-invoices/${mapped.quickInvoiceId}/transaction`;
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseQuickInvoiceSchema, requestOptions);
@@ -206,7 +206,7 @@ export class QuickInvoicesController extends BaseController {
    * @param body
    * @return Response from the API call
    */
-  async removeTransactionFromQuickInvoice(
+  async removetransactionfromQuickInvoice(
     quickInvoiceId: string,
     body: V1QuickInvoicesTransactionRequest,
     requestOptions?: RequestOptions
@@ -219,7 +219,7 @@ export class QuickInvoicesController extends BaseController {
     req.header('Content-Type', 'application/json');
     req.json(mapped.body);
     req.appendTemplatePath`/v1/quick-invoices/${mapped.quickInvoiceId}/transaction`;
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseQuickInvoiceSchema, requestOptions);
@@ -229,7 +229,7 @@ export class QuickInvoicesController extends BaseController {
    * @param quickInvoiceId   Quick Invoice ID
    * @return Response from the API call
    */
-  async deleteQuickInvoice(
+  async deletequickInvoice(
     quickInvoiceId: string,
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseQuickInvoice>> {
@@ -238,38 +238,38 @@ export class QuickInvoicesController extends BaseController {
       quickInvoiceId: [quickInvoiceId, string()],
     });
     req.appendTemplatePath`/v1/quick-invoices/${mapped.quickInvoiceId}`;
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseQuickInvoiceSchema, requestOptions);
   }
 
   /**
    * @param quickInvoiceId   Quick Invoice ID
-   * @param expand           Most endpoints in the API have a way to retrieve extra data related to
-   *                                           the current record being retrieved. For example, if the API request is
-   *                                           for the accountvaults endpoint, and the end user also needs to know
-   *                                           which contact the token belongs to, this data can be returned in the
-   *                                           accountvaults endpoint request.
-   * @param fields           You can use any `field_name` from this endpoint results to filter the
-   *                                           list of fields returned on the response.
+   * @param expand           Most endpoints in the API have a way to retrieve extra data related to the
+   *                                       current record being retrieved. For example, if the API request is for the
+   *                                       accountvaults endpoint, and the end user also needs to know which contact
+   *                                       the token belongs to, this data can be returned in the accountvaults
+   *                                       endpoint request.
+   * @param fields           You can use any `field_name` from this endpoint results to filter the list
+   *                                       of fields returned on the response.
    * @return Response from the API call
    */
-  async viewSingleQuickInvoiceRecord(
+  async viewsinglequickinvoicerecord(
     quickInvoiceId: string,
-    expand?: Expand17Enum[],
-    fields?: Field41Enum[],
+    expand?: Expand17[],
+    fields?: Field41[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseQuickInvoice>> {
     const req = this.createRequest('GET');
     const mapped = req.prepareArgs({
       quickInvoiceId: [quickInvoiceId, string()],
-      expand: [expand, optional(array(expand17EnumSchema))],
-      fields: [fields, optional(array(field41EnumSchema))],
+      expand: [expand, optional(array(expand17Schema))],
+      fields: [fields, optional(array(field41Schema))],
     });
     req.query('expand', mapped.expand);
     req.query('fields', mapped.fields);
     req.appendTemplatePath`/v1/quick-invoices/${mapped.quickInvoiceId}`;
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseQuickInvoiceSchema, requestOptions);
   }
@@ -288,23 +288,23 @@ export class QuickInvoicesController extends BaseController {
    *                                                           in the accountvaults endpoint request.
    * @return Response from the API call
    */
-  async updateQuickInvoice(
+  async updatequickinvoice(
     quickInvoiceId: string,
     body: V1QuickInvoicesRequest1,
-    expand?: Expand17Enum[],
+    expand?: Expand17[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseQuickInvoice>> {
     const req = this.createRequest('PATCH');
     const mapped = req.prepareArgs({
       quickInvoiceId: [quickInvoiceId, string()],
       body: [body, v1QuickInvoicesRequest1Schema],
-      expand: [expand, optional(array(expand17EnumSchema))],
+      expand: [expand, optional(array(expand17Schema))],
     });
     req.header('Content-Type', 'application/json');
     req.query('expand', mapped.expand);
     req.json(mapped.body);
     req.appendTemplatePath`/v1/quick-invoices/${mapped.quickInvoiceId}`;
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseQuickInvoiceSchema, requestOptions);
@@ -314,7 +314,7 @@ export class QuickInvoicesController extends BaseController {
    * @param quickInvoiceId   Quick Invoice ID
    * @return Response from the API call
    */
-  async reopenQuickInvoice(
+  async reopenquickinvoice(
     quickInvoiceId: string,
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponseQuickInvoice>> {
@@ -323,7 +323,7 @@ export class QuickInvoicesController extends BaseController {
       quickInvoiceId: [quickInvoiceId, string()],
     });
     req.appendTemplatePath`/v1/quick-invoices/${mapped.quickInvoiceId}/reopen`;
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responseQuickInvoiceSchema, requestOptions);
   }

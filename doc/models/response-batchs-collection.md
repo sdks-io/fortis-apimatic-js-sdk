@@ -1,6 +1,8 @@
 
 # Response Batchs Collection
 
+*This model accepts additional fields of type unknown.*
+
 ## Structure
 
 `ResponseBatchsCollection`
@@ -9,11 +11,12 @@
 
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
-| `type` | [`Type1Enum \| undefined`](../../doc/models/type-1-enum.md) | Optional | Resource Type<br><br>**Default**: `Type1Enum.BatchsCollection` |
+| `type` | [`Type1 \| undefined`](../../doc/models/type-1.md) | Optional | - |
 | `list` | [`List[] \| undefined`](../../doc/models/list.md) | Optional | Resource Members |
-| `links` | [`Links \| undefined`](../../doc/models/links.md) | Optional | Pagination page links |
-| `pagination` | [`Pagination \| undefined`](../../doc/models/pagination.md) | Optional | Pagination info |
-| `sort` | [`Sort \| undefined`](../../doc/models/sort.md) | Optional | Sort information used on the results |
+| `links` | [`Links1 \| undefined`](../../doc/models/links-1.md) | Optional | - |
+| `pagination` | [`Pagination1 \| undefined`](../../doc/models/pagination-1.md) | Optional | - |
+| `sort` | [`Sort1 \| undefined`](../../doc/models/sort-1.md) | Optional | - |
+| `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
 ## Example (as JSON)
 
@@ -26,21 +29,33 @@
       "created_ts": 56,
       "product_transaction_id": "product_transaction_id6",
       "processing_status_id": 5,
-      "batch_num": 224
+      "batch_num": 224,
+      "exampleAdditionalProperty": {
+        "key1": "val1",
+        "key2": "val2"
+      }
     },
     {
       "id": "id2",
       "created_ts": 56,
       "product_transaction_id": "product_transaction_id6",
       "processing_status_id": 5,
-      "batch_num": 224
+      "batch_num": 224,
+      "exampleAdditionalProperty": {
+        "key1": "val1",
+        "key2": "val2"
+      }
     },
     {
       "id": "id2",
       "created_ts": 56,
       "product_transaction_id": "product_transaction_id6",
       "processing_status_id": 5,
-      "batch_num": 224
+      "batch_num": 224,
+      "exampleAdditionalProperty": {
+        "key1": "val1",
+        "key2": "val2"
+      }
     }
   ],
   "links": {
@@ -48,31 +63,59 @@
     "first": "first0",
     "previous": "previous2",
     "next": "next2",
-    "last": "last4"
+    "last": "last4",
+    "exampleAdditionalProperty": {
+      "key1": "val1",
+      "key2": "val2"
+    }
   },
   "pagination": {
     "type": "Pagination",
     "total_count": 100,
     "page_count": 212,
     "page_number": 28,
-    "page_size": 6
+    "page_size": 6,
+    "exampleAdditionalProperty": {
+      "key1": "val1",
+      "key2": "val2"
+    }
   },
   "sort": {
     "type": "Sorting",
     "fields": [
       {
         "field": "field2",
-        "order": "asc"
+        "order": "asc",
+        "exampleAdditionalProperty": {
+          "key1": "val1",
+          "key2": "val2"
+        }
       },
       {
         "field": "field2",
-        "order": "asc"
+        "order": "asc",
+        "exampleAdditionalProperty": {
+          "key1": "val1",
+          "key2": "val2"
+        }
       },
       {
         "field": "field2",
-        "order": "asc"
+        "order": "asc",
+        "exampleAdditionalProperty": {
+          "key1": "val1",
+          "key2": "val2"
+        }
       }
-    ]
+    ],
+    "exampleAdditionalProperty": {
+      "key1": "val1",
+      "key2": "val2"
+    }
+  },
+  "exampleAdditionalProperty": {
+    "key1": "val1",
+    "key2": "val2"
   }
 }
 ```

@@ -5,13 +5,14 @@
  */
 
 import {
-  expandoObject,
   nullable,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
-import { AddressTypeEnum, addressTypeEnumSchema } from './addressTypeEnum.js';
+import { AddressType, addressTypeSchema } from './addressType.js';
 
 /** Array of merchant addresses. */
 export interface Address81 {
@@ -27,17 +28,20 @@ export interface Address81 {
   postalCode: string;
   /** Country of address. */
   countryCode: string;
-  /** Address type of address. */
-  addressType: AddressTypeEnum;
-  [key: string]: unknown;
+  addressType: AddressType;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const address81Schema: Schema<Address81> = expandoObject({
-  addressLine1: ['address_line_1', string()],
-  addressLine2: ['address_line_2', optional(nullable(string()))],
-  city: ['city', string()],
-  stateProvince: ['state_province', string()],
-  postalCode: ['postal_code', string()],
-  countryCode: ['country_code', string()],
-  addressType: ['address_type', addressTypeEnumSchema],
-});
+export const address81Schema: Schema<Address81> = typedExpandoObject(
+  {
+    addressLine1: ['address_line_1', string()],
+    addressLine2: ['address_line_2', optional(nullable(string()))],
+    city: ['city', string()],
+    stateProvince: ['state_province', string()],
+    postalCode: ['postal_code', string()],
+    countryCode: ['country_code', string()],
+    addressType: ['address_type', addressTypeSchema],
+  },
+  'additionalProperties',
+  optional(unknown())
+);

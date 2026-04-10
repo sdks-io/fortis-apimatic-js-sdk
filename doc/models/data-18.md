@@ -1,6 +1,8 @@
 
 # Data 18
 
+*This model accepts additional fields of type unknown.*
+
 ## Structure
 
 `Data18`
@@ -31,8 +33,8 @@
 | `itemFooter` | `string \| null \| undefined` | Optional | Item footer<br><br>**Constraints**: *Maximum Length*: `250` |
 | `amountDue` | `number \| null \| undefined` | Optional | Amount Due |
 | `notificationEmail` | `string \| null \| undefined` | Optional | Notification email<br><br>**Constraints**: *Maximum Length*: `640` |
-| `statusId` | [`StatusIdEnum \| null \| undefined`](../../doc/models/status-id-enum.md) | Optional | (DEPRECATED) Status Id |
-| `statusCode` | [`StatusCode14Enum \| null \| undefined`](../../doc/models/status-code-14-enum.md) | Optional | Status Code |
+| `statusId` | `unknown \| undefined` | Optional | - |
+| `statusCode` | `unknown \| undefined` | Optional | - |
 | `note` | `string \| null \| undefined` | Optional | Note<br><br>**Constraints**: *Maximum Length*: `200` |
 | `notificationDaysBeforeDueDate` | `number \| null \| undefined` | Optional | Notification days before due date<br><br>**Constraints**: `>= 0`, `<= 99` |
 | `notificationDaysAfterDueDate` | `number \| null \| undefined` | Optional | Notification days after due date<br><br>**Constraints**: `>= 0`, `<= 99` |
@@ -56,21 +58,22 @@
 | `active` | `boolean \| undefined` | Optional | Active status |
 | `paymentStatusId` | `number \| null \| undefined` | Optional | Payment Status Id<br><br>**Constraints**: `>= 1`, `<= 3` |
 | `isActive` | `boolean \| undefined` | Optional | Register is active |
-| `quickInvoiceSetting` | [`QuickInvoiceSetting \| undefined`](../../doc/models/quick-invoice-setting.md) | Optional | Quick Invoice Setting Information on `expand` |
+| `quickInvoiceSetting` | [`QuickInvoiceSetting1 \| undefined`](../../doc/models/quick-invoice-setting-1.md) | Optional | - |
 | `quickInvoiceViews` | [`QuickInvoiceView[] \| undefined`](../../doc/models/quick-invoice-view.md) | Optional | Quick Invoice View Information on `expand` |
-| `location` | [`Location \| undefined`](../../doc/models/location.md) | Optional | Location Information on `expand` |
-| `createdUser` | [`CreatedUser \| undefined`](../../doc/models/created-user.md) | Optional | User Information on `expand` |
-| `modifiedUser` | [`ModifiedUser \| undefined`](../../doc/models/modified-user.md) | Optional | Modified User Information on `expand` |
+| `location` | [`Location18 \| undefined`](../../doc/models/location-18.md) | Optional | - |
+| `createdUser` | [`User9 \| undefined`](../../doc/models/user-9.md) | Optional | - |
+| `modifiedUser` | [`User9 \| undefined`](../../doc/models/user-9.md) | Optional | - |
 | `changelogs` | [`Changelog[] \| undefined`](../../doc/models/changelog.md) | Optional | Changelog Information on `expand` |
-| `contact` | [`Contact1 \| undefined`](../../doc/models/contact-1.md) | Optional | Contact Information on `expand` |
+| `contact` | [`Contact3 \| undefined`](../../doc/models/contact-3.md) | Optional | - |
 | `logEmails` | [`LogEmail[] \| undefined`](../../doc/models/log-email.md) | Optional | Log Email Information on `expand` |
-| `logSms` | [`LogSms \| undefined`](../../doc/models/log-sms.md) | Optional | Log Sms Information on `expand` |
+| `logSms` | [`LogSms1 \| undefined`](../../doc/models/log-sms-1.md) | Optional | - |
 | `transactions` | [`Transaction[] \| undefined`](../../doc/models/transaction.md) | Optional | Transaction Information on `expand` |
-| `ccProductTransaction` | [`CcProductTransaction \| undefined`](../../doc/models/cc-product-transaction.md) | Optional | Cc Product Transaction Information on `expand` |
-| `achProductTransaction` | [`AchProductTransaction \| undefined`](../../doc/models/ach-product-transaction.md) | Optional | Ach Product Transaction Information on `expand` |
-| `emailBlacklist` | [`EmailBlacklist \| undefined`](../../doc/models/email-blacklist.md) | Optional | Email Blacklist Information on `expand` |
-| `smsBlacklist` | [`SmsBlacklist \| undefined`](../../doc/models/sms-blacklist.md) | Optional | Sms Blacklist Information on `expand` |
+| `ccProductTransaction` | [`ProductTransaction1 \| undefined`](../../doc/models/product-transaction-1.md) | Optional | - |
+| `achProductTransaction` | [`ProductTransaction1 \| undefined`](../../doc/models/product-transaction-1.md) | Optional | - |
+| `emailBlacklist` | [`EmailBlacklist1 \| undefined`](../../doc/models/email-blacklist-1.md) | Optional | - |
+| `smsBlacklist` | [`SmsBlacklist1 \| undefined`](../../doc/models/sms-blacklist-1.md) | Optional | - |
 | `paymentUrl` | `string \| null \| undefined` | Optional | Payment Url Information on `expand` |
+| `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
 ## Example (as JSON)
 
@@ -97,8 +100,6 @@
   "item_footer": "Thank you",
   "amount_due": 245.36,
   "notification_email": "email@domain.com",
-  "status_id": 1,
-  "status_code": 1,
   "note": "some note",
   "notification_days_before_due_date": 3,
   "notification_days_after_due_date": 7,
@@ -119,7 +120,11 @@
   "modified_user_id": "11e95f8ec39de8fbdb0a4f1a",
   "active": true,
   "payment_status_id": 1,
-  "is_active": true
+  "is_active": true,
+  "exampleAdditionalProperty": {
+    "key1": "val1",
+    "key2": "val2"
+  }
 }
 ```
 

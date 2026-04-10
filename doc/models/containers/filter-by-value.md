@@ -9,6 +9,6 @@
 
 | Type |
 |  --- |
-| [`FilterByValueCase0`](../../../doc/models/containers/filter-by-value-case-0.md) |
+| `number` |
 | [`FilterByValueCase1`](../../../doc/models/containers/filter-by-value-case-1.md) |
 

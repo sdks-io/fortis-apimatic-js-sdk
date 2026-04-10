@@ -6,25 +6,22 @@
 
 import {
   boolean,
-  expandoObject,
   lazy,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
-import { AchSecCode3Enum, achSecCode3EnumSchema } from './achSecCode3Enum.js';
-import { BillingAddress, billingAddressSchema } from './billingAddress.js';
+import { BillingAddress7, billingAddress7Schema } from './billingAddress7.js';
 import {
-  IdentityVerification2,
-  identityVerification2Schema,
-} from './identityVerification2.js';
+  IdentityVerification5,
+  identityVerification5Schema,
+} from './identityVerification5.js';
 import { Joi4, joi4Schema } from './joi4.js';
-import {
-  WalletProviderEnum,
-  walletProviderEnumSchema,
-} from './walletProviderEnum.js';
+import { WalletProvider, walletProviderSchema } from './walletProvider.js';
 
 export interface V1TokensWalletRequest {
   /**
@@ -57,16 +54,13 @@ export interface V1TokensWalletRequest {
   tokenC2?: string | null;
   /** Custom field 3 for API users to store custom data */
   tokenC3?: string | null;
-  /** SEC code for the account */
-  achSecCode?: AchSecCode3Enum | null;
-  /** Billing Address Object */
-  billingAddress?: BillingAddress;
+  achSecCode?: unknown;
+  billingAddress?: BillingAddress7;
   /** Used to associate the Token with a Contact. */
   contactId?: string | null;
   /** Used to store a customer identification number. */
   customerId?: string | null;
-  /** Identity verification */
-  identityVerification?: IdentityVerification2;
+  identityVerification?: IdentityVerification5;
   /** A valid Location Id associated with the Contact for this Token */
   locationId: string;
   /** Can be used to pull payment info from a previous token api id. */
@@ -108,77 +102,86 @@ export interface V1TokensWalletRequest {
   joi?: Joi4;
   /** Wallet Data */
   walletData: string;
-  /** Wallet Provider */
-  walletProvider: WalletProviderEnum;
+  walletProvider: WalletProvider;
   /** Wallet Key ID */
   walletKeyId?: string | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
 export const v1TokensWalletRequestSchema: Schema<V1TokensWalletRequest> = lazy(
   () =>
-    expandoObject({
-      accountHolderName: ['account_holder_name', optional(nullable(string()))],
-      accountVaultApiId: ['account_vault_api_id', optional(nullable(string()))],
-      tokenApiId: ['token_api_id', optional(nullable(string()))],
-      accountvaultC1: ['accountvault_c1', optional(nullable(string()))],
-      accountvaultC2: ['accountvault_c2', optional(nullable(string()))],
-      accountvaultC3: ['accountvault_c3', optional(nullable(string()))],
-      tokenC1: ['token_c1', optional(nullable(string()))],
-      tokenC2: ['token_c2', optional(nullable(string()))],
-      tokenC3: ['token_c3', optional(nullable(string()))],
-      achSecCode: ['ach_sec_code', optional(nullable(achSecCode3EnumSchema))],
-      billingAddress: ['billing_address', optional(billingAddressSchema)],
-      contactId: ['contact_id', optional(nullable(string()))],
-      customerId: ['customer_id', optional(nullable(string()))],
-      identityVerification: [
-        'identity_verification',
-        optional(identityVerification2Schema),
-      ],
-      locationId: ['location_id', string()],
-      previousAccountVaultApiId: [
-        'previous_account_vault_api_id',
-        optional(nullable(string())),
-      ],
-      previousTokenApiId: [
-        'previous_token_api_id',
-        optional(nullable(string())),
-      ],
-      previousAccountVaultId: [
-        'previous_account_vault_id',
-        optional(nullable(string())),
-      ],
-      previousTokenId: ['previous_token_id', optional(nullable(string()))],
-      previousTransactionId: [
-        'previous_transaction_id',
-        optional(nullable(string())),
-      ],
-      accountNumber: ['account_number', optional(nullable(string()))],
-      termsAgree: ['terms_agree', optional(boolean())],
-      termsAgreeIp: ['terms_agree_ip', optional(nullable(string()))],
-      title: ['title', optional(nullable(string()))],
-      tokenImportId: ['token_import_id', optional(nullable(string()))],
-      secureDirectoryServerTransactionId: [
-        'secure_directory_server_transaction_id',
-        optional(nullable(string())),
-      ],
-      secureProtocolVersion: [
-        'secure_protocol_version',
-        optional(nullable(number())),
-      ],
-      secureAuthData: ['secure_auth_data', optional(nullable(string()))],
-      secureCollectionIndicator: [
-        'secure_collection_indicator',
-        optional(nullable(number())),
-      ],
-      threeDsServerTransId: [
-        'three_ds_server_trans_id',
-        optional(nullable(string())),
-      ],
-      acsTransactionId: ['acs_transaction_id', optional(nullable(string()))],
-      joi: ['_joi', optional(joi4Schema)],
-      walletData: ['wallet_data', string()],
-      walletProvider: ['wallet_provider', walletProviderEnumSchema],
-      walletKeyId: ['wallet_key_id', optional(nullable(string()))],
-    })
+    typedExpandoObject(
+      {
+        accountHolderName: [
+          'account_holder_name',
+          optional(nullable(string())),
+        ],
+        accountVaultApiId: [
+          'account_vault_api_id',
+          optional(nullable(string())),
+        ],
+        tokenApiId: ['token_api_id', optional(nullable(string()))],
+        accountvaultC1: ['accountvault_c1', optional(nullable(string()))],
+        accountvaultC2: ['accountvault_c2', optional(nullable(string()))],
+        accountvaultC3: ['accountvault_c3', optional(nullable(string()))],
+        tokenC1: ['token_c1', optional(nullable(string()))],
+        tokenC2: ['token_c2', optional(nullable(string()))],
+        tokenC3: ['token_c3', optional(nullable(string()))],
+        achSecCode: ['ach_sec_code', optional(unknown())],
+        billingAddress: ['billing_address', optional(billingAddress7Schema)],
+        contactId: ['contact_id', optional(nullable(string()))],
+        customerId: ['customer_id', optional(nullable(string()))],
+        identityVerification: [
+          'identity_verification',
+          optional(identityVerification5Schema),
+        ],
+        locationId: ['location_id', string()],
+        previousAccountVaultApiId: [
+          'previous_account_vault_api_id',
+          optional(nullable(string())),
+        ],
+        previousTokenApiId: [
+          'previous_token_api_id',
+          optional(nullable(string())),
+        ],
+        previousAccountVaultId: [
+          'previous_account_vault_id',
+          optional(nullable(string())),
+        ],
+        previousTokenId: ['previous_token_id', optional(nullable(string()))],
+        previousTransactionId: [
+          'previous_transaction_id',
+          optional(nullable(string())),
+        ],
+        accountNumber: ['account_number', optional(nullable(string()))],
+        termsAgree: ['terms_agree', optional(boolean())],
+        termsAgreeIp: ['terms_agree_ip', optional(nullable(string()))],
+        title: ['title', optional(nullable(string()))],
+        tokenImportId: ['token_import_id', optional(nullable(string()))],
+        secureDirectoryServerTransactionId: [
+          'secure_directory_server_transaction_id',
+          optional(nullable(string())),
+        ],
+        secureProtocolVersion: [
+          'secure_protocol_version',
+          optional(nullable(number())),
+        ],
+        secureAuthData: ['secure_auth_data', optional(nullable(string()))],
+        secureCollectionIndicator: [
+          'secure_collection_indicator',
+          optional(nullable(number())),
+        ],
+        threeDsServerTransId: [
+          'three_ds_server_trans_id',
+          optional(nullable(string())),
+        ],
+        acsTransactionId: ['acs_transaction_id', optional(nullable(string()))],
+        joi: ['_joi', optional(joi4Schema)],
+        walletData: ['wallet_data', string()],
+        walletProvider: ['wallet_provider', walletProviderSchema],
+        walletKeyId: ['wallet_key_id', optional(nullable(string()))],
+      },
+      'additionalProperties',
+      optional(unknown())
+    )
 );

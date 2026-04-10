@@ -7,11 +7,12 @@
 import {
   array,
   boolean,
-  expandoObject,
   nullable,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 
 export interface Field18 {
@@ -31,16 +32,20 @@ export interface Field18 {
   visible?: boolean;
   /** Value */
   value?: string | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const field18Schema: Schema<Field18> = expandoObject({
-  id: ['id', optional(string())],
-  label: ['label', optional(string())],
-  fieldType: ['field_type', optional(string())],
-  position: ['position', optional(array(string()))],
-  required: ['required', optional(boolean())],
-  readonly: ['readonly', optional(boolean())],
-  visible: ['visible', optional(boolean())],
-  value: ['value', optional(nullable(string()))],
-});
+export const field18Schema: Schema<Field18> = typedExpandoObject(
+  {
+    id: ['id', optional(string())],
+    label: ['label', optional(string())],
+    fieldType: ['field_type', optional(string())],
+    position: ['position', optional(array(string()))],
+    required: ['required', optional(boolean())],
+    readonly: ['readonly', optional(boolean())],
+    visible: ['visible', optional(boolean())],
+    value: ['value', optional(nullable(string()))],
+  },
+  'additionalProperties',
+  optional(unknown())
+);

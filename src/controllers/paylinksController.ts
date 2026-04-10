@@ -5,14 +5,14 @@
  */
 
 import { ApiResponse, RequestOptions } from '../core.js';
-import { EmailEnum, emailEnumSchema } from '../models/emailEnum.js';
-import { Expand17Enum, expand17EnumSchema } from '../models/expand17Enum.js';
-import { Expand18Enum, expand18EnumSchema } from '../models/expand18Enum.js';
-import { Field39Enum, field39EnumSchema } from '../models/field39Enum.js';
+import { Email, emailSchema } from '../models/email.js';
+import { Expand17, expand17Schema } from '../models/expand17.js';
+import { Expand18, expand18Schema } from '../models/expand18.js';
+import { Field39, field39Schema } from '../models/field39.js';
 import { FilterBy, filterBySchema } from '../models/filterBy.js';
-import { Format1Enum, format1EnumSchema } from '../models/format1Enum.js';
+import { Format1, format1Schema } from '../models/format1.js';
 import { Order21, order21Schema } from '../models/order21.js';
-import { Page, pageSchema } from '../models/page.js';
+import { Page1, page1Schema } from '../models/page1.js';
 import {
   ResponsePaylink,
   responsePaylinkSchema,
@@ -21,7 +21,7 @@ import {
   ResponsePaylinksCollection,
   responsePaylinksCollectionSchema,
 } from '../models/responsePaylinksCollection.js';
-import { SmsEnum, smsEnumSchema } from '../models/smsEnum.js';
+import { Sms, smsSchema } from '../models/sms.js';
 import {
   V1PaylinksRequest,
   v1PaylinksRequestSchema,
@@ -32,7 +32,7 @@ import {
 } from '../models/v1PaylinksRequest1.js';
 import { array, optional, string } from '../schema.js';
 import { BaseController } from './baseController.js';
-import { Response401tokenError } from '../errors/response401tokenError.js';
+import { Response401TokenError } from '../errors/response401TokenError.js';
 import { Response412Error } from '../errors/response412Error.js';
 
 export class PaylinksController extends BaseController {
@@ -48,20 +48,20 @@ export class PaylinksController extends BaseController {
    *                                                 can be returned in the accountvaults endpoint request.
    * @return Response from the API call
    */
-  async createANewPaylink(
+  async createanewPaylink(
     body: V1PaylinksRequest,
-    expand?: Expand17Enum[],
+    expand?: Expand17[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponsePaylink>> {
     const req = this.createRequest('POST', '/v1/paylinks');
     const mapped = req.prepareArgs({
       body: [body, v1PaylinksRequestSchema],
-      expand: [expand, optional(array(expand17EnumSchema))],
+      expand: [expand, optional(array(expand17Schema))],
     });
     req.header('Content-Type', 'application/json');
     req.query('expand', mapped.expand);
     req.json(mapped.body);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responsePaylinkSchema, requestOptions);
@@ -70,60 +70,60 @@ export class PaylinksController extends BaseController {
   /**
    * Pull in all Paylinks associated with the location_id.
    *
-   * @param page       Use this field to specify paginate your results, by using page size and
-   *                                     number. You can use one of the following methods: >/endpoint?page={ "number":
-   *                                     1, "size": 50 } > >/endpoint?page[number]=1&page[size]=50 >
+   * @param page       Use this field to specify paginate your results, by using page size and number.
+   *                                   You can use one of the following methods: >/endpoint?page={ "number": 1, "size":
+   *                                   50 } > >/endpoint?page[number]=1&page[size]=50 >
    * @param order      Criteria used in query string parameters to order results.  Most fields from
-   *                                     the endpoint results can be used as a `key`.  Unsupported fields or operators
-   *                                     will return a `412`.  Must be encoded, or use syntax that does not require
-   *                                     encoding. >/endpoint?order[0][key]=created_ts&order[0][operator]=asc >
-   *                                     >/endpoint?order=[{ "key": "created_ts", "operator": "asc"}] > >/endpoint?
-   *                                     order=[{ "key": "balance", "operator": "desc"},{ "key": "created_ts",
-   *                                     "operator": "asc"}] >
-   * @param filterBy   Filter criteria that can be used in query string parameters.  Most fields
-   *                                     from the endpoint results can be used as a `key`.  Unsupported fields or
-   *                                     operators will return a `412`. Must be encoded, or use syntax that does not
-   *                                     require encoding. >?
-   *                                     filter_by[0][key]=first_name&filter_by[0][operator]==&filter_by[0][value]=Stev
-   *                                     e > >/endpoint?filter_by=[{ "key": "first_name", "operator": "=", "value":
-   *                                     "Fred" }] > >/endpoint?filter_by=[{ "key": "account_type", "operator": "=",
-   *                                     "value": "VISA" }] > >/endpoint?filter_by=[{ "key": "created_ts", "operator":
-   *                                     ">=", "value": "946702799" }, { "key": "created_ts", "operator": "<=", value:
-   *                                     "1695061891" }] > >/endpoint?filter_by=[{ "key": "last_name", "operator": "IN",
-   *                                     "value": "Williams,Brown,Allman" }] >
+   *                                   the endpoint results can be used as a `key`.  Unsupported fields or operators
+   *                                   will return a `412`.  Must be encoded, or use syntax that does not require
+   *                                   encoding. >/endpoint?order[0][key]=created_ts&order[0][operator]=asc >
+   *                                   >/endpoint?order=[{ "key": "created_ts", "operator": "asc"}] > >/endpoint?
+   *                                   order=[{ "key": "balance", "operator": "desc"},{ "key": "created_ts", "operator":
+   *                                   "asc"}] >
+   * @param filterBy   Filter criteria that can be used in query string parameters.  Most fields from
+   *                                   the endpoint results can be used as a `key`.  Unsupported fields or operators
+   *                                   will return a `412`. Must be encoded, or use syntax that does not require
+   *                                   encoding. >?
+   *                                   filter_by[0][key]=first_name&filter_by[0][operator]==&filter_by[0][value]=Steve
+   *                                   > >/endpoint?filter_by=[{ "key": "first_name", "operator": "=", "value": "Fred"
+   *                                   }] > >/endpoint?filter_by=[{ "key": "account_type", "operator": "=", "value":
+   *                                   "VISA" }] > >/endpoint?filter_by=[{ "key": "created_ts", "operator": ">=",
+   *                                   "value": "946702799" }, { "key": "created_ts", "operator": "<=", value:
+   *                                   "1695061891" }] > >/endpoint?filter_by=[{ "key": "last_name", "operator": "IN",
+   *                                   "value": "Williams,Brown,Allman" }] >
    * @param expand     Most endpoints in the API have a way to retrieve extra data related to the
-   *                                     current record being retrieved. For example, if the API request is for the
-   *                                     accountvaults endpoint, and the end user also needs to know which contact the
-   *                                     token belongs to, this data can be returned in the accountvaults endpoint
-   *                                     request.
+   *                                   current record being retrieved. For example, if the API request is for the
+   *                                   accountvaults endpoint, and the end user also needs to know which contact the
+   *                                   token belongs to, this data can be returned in the accountvaults endpoint
+   *                                   request.
    * @param format     Reporting format, valid values: csv, tsv
-   * @param typeahead  You can use any `field_name` from this endpoint results to order the list
-   *                                     using the value provided as filter for the same `field_name`. It will be
-   *                                     ordered using the following rules: 1) Exact match, 2) Starts with, 3) Contains.
-   *                                     >/endpoint?filter={ "field_name": "Value" }&_typeahead=field_name >
+   * @param typeahead  You can use any `field_name` from this endpoint results to order the list using
+   *                                   the value provided as filter for the same `field_name`. It will be ordered using
+   *                                   the following rules: 1) Exact match, 2) Starts with, 3) Contains. >/endpoint?
+   *                                   filter={ "field_name": "Value" }&_typeahead=field_name >
    * @param fields     You can use any `field_name` from this endpoint results to filter the list of
-   *                                     fields returned on the response.
+   *                                   fields returned on the response.
    * @return Response from the API call
    */
-  async listAllPaylinks(
-    page?: Page,
+  async listallPaylinks(
+    page?: Page1,
     order?: Order21[],
     filterBy?: FilterBy[],
-    expand?: Expand18Enum[],
-    format?: Format1Enum,
+    expand?: Expand18[],
+    format?: Format1,
     typeahead?: string,
-    fields?: Field39Enum[],
+    fields?: Field39[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponsePaylinksCollection>> {
     const req = this.createRequest('GET', '/v1/paylinks');
     const mapped = req.prepareArgs({
-      page: [page, optional(pageSchema)],
+      page: [page, optional(page1Schema)],
       order: [order, optional(array(order21Schema))],
       filterBy: [filterBy, optional(array(filterBySchema))],
-      expand: [expand, optional(array(expand18EnumSchema))],
-      format: [format, optional(format1EnumSchema)],
+      expand: [expand, optional(array(expand18Schema))],
+      format: [format, optional(format1Schema)],
       typeahead: [typeahead, optional(string())],
-      fields: [fields, optional(array(field39EnumSchema))],
+      fields: [fields, optional(array(field39Schema))],
     });
     req.query('page', mapped.page);
     req.query('order', mapped.order);
@@ -132,7 +132,7 @@ export class PaylinksController extends BaseController {
     req.query('_format', mapped.format);
     req.query('_typeahead', mapped.typeahead);
     req.query('fields', mapped.fields);
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responsePaylinksCollectionSchema, requestOptions);
   }
@@ -150,7 +150,7 @@ export class PaylinksController extends BaseController {
     const req = this.createRequest('DELETE');
     const mapped = req.prepareArgs({ paylinkId: [paylinkId, string()] });
     req.appendTemplatePath`/v1/paylinks/${mapped.paylinkId}`;
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responsePaylinkSchema, requestOptions);
   }
@@ -160,30 +160,29 @@ export class PaylinksController extends BaseController {
    *
    * @param paylinkId  System generatedPaylink Id
    * @param expand     Most endpoints in the API have a way to retrieve extra data related to the
-   *                                     current record being retrieved. For example, if the API request is for the
-   *                                     accountvaults endpoint, and the end user also needs to know which contact the
-   *                                     token belongs to, this data can be returned in the accountvaults endpoint
-   *                                     request.
+   *                                 current record being retrieved. For example, if the API request is for the
+   *                                 accountvaults endpoint, and the end user also needs to know which contact the
+   *                                 token belongs to, this data can be returned in the accountvaults endpoint request.
    * @param fields     You can use any `field_name` from this endpoint results to filter the list of
-   *                                     fields returned on the response.
+   *                                 fields returned on the response.
    * @return Response from the API call
    */
   async viewSinglePaylink(
     paylinkId: string,
-    expand?: Expand18Enum[],
-    fields?: Field39Enum[],
+    expand?: Expand18[],
+    fields?: Field39[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponsePaylink>> {
     const req = this.createRequest('GET');
     const mapped = req.prepareArgs({
       paylinkId: [paylinkId, string()],
-      expand: [expand, optional(array(expand18EnumSchema))],
-      fields: [fields, optional(array(field39EnumSchema))],
+      expand: [expand, optional(array(expand18Schema))],
+      fields: [fields, optional(array(field39Schema))],
     });
     req.query('expand', mapped.expand);
     req.query('fields', mapped.fields);
     req.appendTemplatePath`/v1/paylinks/${mapped.paylinkId}`;
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responsePaylinkSchema, requestOptions);
   }
@@ -203,20 +202,20 @@ export class PaylinksController extends BaseController {
   async updatePaylink(
     paylinkId: string,
     body: V1PaylinksRequest1,
-    expand?: Expand17Enum[],
+    expand?: Expand17[],
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponsePaylink>> {
     const req = this.createRequest('PATCH');
     const mapped = req.prepareArgs({
       paylinkId: [paylinkId, string()],
       body: [body, v1PaylinksRequest1Schema],
-      expand: [expand, optional(array(expand17EnumSchema))],
+      expand: [expand, optional(array(expand17Schema))],
     });
     req.header('Content-Type', 'application/json');
     req.query('expand', mapped.expand);
     req.json(mapped.body);
     req.appendTemplatePath`/v1/paylinks/${mapped.paylinkId}`;
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.throwOn(412, Response412Error, 'Precondition Failed');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responsePaylinkSchema, requestOptions);
@@ -227,33 +226,32 @@ export class PaylinksController extends BaseController {
    *
    * @param paylinkId  System generatedPaylink Id
    * @param expand     Most endpoints in the API have a way to retrieve extra data related to the
-   *                                     current record being retrieved. For example, if the API request is for the
-   *                                     accountvaults endpoint, and the end user also needs to know which contact the
-   *                                     token belongs to, this data can be returned in the accountvaults endpoint
-   *                                     request.
+   *                                 current record being retrieved. For example, if the API request is for the
+   *                                 accountvaults endpoint, and the end user also needs to know which contact the
+   *                                 token belongs to, this data can be returned in the accountvaults endpoint request.
    * @param email      Resend Email
    * @param sms        Resend SMS
    * @return Response from the API call
    */
   async resendPaylink(
     paylinkId: string,
-    expand?: Expand17Enum[],
-    email?: EmailEnum,
-    sms?: SmsEnum,
+    expand?: Expand17[],
+    email?: Email,
+    sms?: Sms,
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<ResponsePaylink>> {
     const req = this.createRequest('PUT');
     const mapped = req.prepareArgs({
       paylinkId: [paylinkId, string()],
-      expand: [expand, optional(array(expand17EnumSchema))],
-      email: [email, optional(emailEnumSchema)],
-      sms: [sms, optional(smsEnumSchema)],
+      expand: [expand, optional(array(expand17Schema))],
+      email: [email, optional(emailSchema)],
+      sms: [sms, optional(smsSchema)],
     });
     req.query('expand', mapped.expand);
     req.query('email', mapped.email);
     req.query('sms', mapped.sms);
     req.appendTemplatePath`/v1/paylinks/${mapped.paylinkId}/resend`;
-    req.throwOn(401, Response401tokenError, 'Unauthorized');
+    req.throwOn(401, Response401TokenError, 'Unauthorized');
     req.authenticate([{ userId: true, userApiKey: true, developerId: true }]);
     return req.callAsJson(responsePaylinkSchema, requestOptions);
   }

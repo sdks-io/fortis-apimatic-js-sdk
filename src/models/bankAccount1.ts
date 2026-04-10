@@ -7,15 +7,13 @@
 import {
   array,
   boolean,
-  expandoObject,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
-import {
-  AccountType12Enum,
-  accountType12EnumSchema,
-} from './accountType12Enum.js';
+import { AccountType12, accountType12Schema } from './accountType12.js';
 
 /**
  * Array of bank account objects.
@@ -35,18 +33,21 @@ export interface BankAccount1 {
    * >
    */
   isPrimary?: boolean;
-  /** Account type. Either "checking" or "savings" */
-  accountType: AccountType12Enum;
+  accountType: AccountType12;
   /** Array of deposit types. ('fees', 'adjustments', 'returns') */
   altDepositTypes?: string[];
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const bankAccount1Schema: Schema<BankAccount1> = expandoObject({
-  accountHolderName: ['account_holder_name', string()],
-  routingNumber: ['routing_number', string()],
-  accountNumber: ['account_number', string()],
-  isPrimary: ['is_primary', optional(boolean())],
-  accountType: ['account_type', accountType12EnumSchema],
-  altDepositTypes: ['alt_deposit_types', optional(array(string()))],
-});
+export const bankAccount1Schema: Schema<BankAccount1> = typedExpandoObject(
+  {
+    accountHolderName: ['account_holder_name', string()],
+    routingNumber: ['routing_number', string()],
+    accountNumber: ['account_number', string()],
+    isPrimary: ['is_primary', optional(boolean())],
+    accountType: ['account_type', accountType12Schema],
+    altDepositTypes: ['alt_deposit_types', optional(array(string()))],
+  },
+  'additionalProperties',
+  optional(unknown())
+);

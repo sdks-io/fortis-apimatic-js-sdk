@@ -6,16 +6,16 @@
 
 import {
   array,
-  expandoObject,
   lazy,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 import { LineItem13, lineItem13Schema } from './lineItem13.js';
-import { TaxExemptEnum, taxExemptEnumSchema } from './taxExemptEnum.js';
 
 /** Level 3 data object */
 export interface Level3Data {
@@ -35,8 +35,7 @@ export interface Level3Data {
   shiptoZipCode?: string | null;
   /** Amount of any value added taxes ,Can accept Two (2) decimal places. */
   taxAmount?: number | null;
-  /** Sales Tax Exempt. Allowed values: “1”, “0”. */
-  taxExempt?: TaxExemptEnum | null;
+  taxExempt?: unknown;
   /** Customer VAT Registration */
   customerVatRegistration?: string | null;
   /** Merchant VAT Registration */
@@ -51,38 +50,45 @@ export interface Level3Data {
   uniqueVatRefNumber?: string | null;
   /** Array of line items in transaction */
   lineItems?: LineItem13[];
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
 export const level3DataSchema: Schema<Level3Data> = lazy(() =>
-  expandoObject({
-    destinationCountryCode: [
-      'destination_country_code',
-      optional(nullable(string())),
-    ],
-    dutyAmount: ['duty_amount', optional(nullable(number()))],
-    freightAmount: ['freight_amount', optional(nullable(number()))],
-    nationalTax: ['national_tax', optional(nullable(number()))],
-    salesTax: ['sales_tax', optional(nullable(number()))],
-    shipfromZipCode: ['shipfrom_zip_code', optional(nullable(string()))],
-    shiptoZipCode: ['shipto_zip_code', optional(nullable(string()))],
-    taxAmount: ['tax_amount', optional(nullable(number()))],
-    taxExempt: ['tax_exempt', optional(nullable(taxExemptEnumSchema))],
-    customerVatRegistration: [
-      'customer_vat_registration',
-      optional(nullable(string())),
-    ],
-    merchantVatRegistration: [
-      'merchant_vat_registration',
-      optional(nullable(string())),
-    ],
-    orderDate: ['order_date', optional(nullable(string()))],
-    summaryCommodityCode: [
-      'summary_commodity_code',
-      optional(nullable(string())),
-    ],
-    taxRate: ['tax_rate', optional(nullable(number()))],
-    uniqueVatRefNumber: ['unique_vat_ref_number', optional(nullable(string()))],
-    lineItems: ['line_items', optional(array(lineItem13Schema))],
-  })
+  typedExpandoObject(
+    {
+      destinationCountryCode: [
+        'destination_country_code',
+        optional(nullable(string())),
+      ],
+      dutyAmount: ['duty_amount', optional(nullable(number()))],
+      freightAmount: ['freight_amount', optional(nullable(number()))],
+      nationalTax: ['national_tax', optional(nullable(number()))],
+      salesTax: ['sales_tax', optional(nullable(number()))],
+      shipfromZipCode: ['shipfrom_zip_code', optional(nullable(string()))],
+      shiptoZipCode: ['shipto_zip_code', optional(nullable(string()))],
+      taxAmount: ['tax_amount', optional(nullable(number()))],
+      taxExempt: ['tax_exempt', optional(unknown())],
+      customerVatRegistration: [
+        'customer_vat_registration',
+        optional(nullable(string())),
+      ],
+      merchantVatRegistration: [
+        'merchant_vat_registration',
+        optional(nullable(string())),
+      ],
+      orderDate: ['order_date', optional(nullable(string()))],
+      summaryCommodityCode: [
+        'summary_commodity_code',
+        optional(nullable(string())),
+      ],
+      taxRate: ['tax_rate', optional(nullable(number()))],
+      uniqueVatRefNumber: [
+        'unique_vat_ref_number',
+        optional(nullable(string())),
+      ],
+      lineItems: ['line_items', optional(array(lineItem13Schema))],
+    },
+    'additionalProperties',
+    optional(unknown())
+  )
 );

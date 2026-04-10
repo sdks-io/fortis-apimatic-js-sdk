@@ -5,12 +5,13 @@
  */
 
 import {
-  expandoObject,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 
 /** Terminal Cvm Information on `expand` */
@@ -33,17 +34,24 @@ export interface TerminalCvm {
   createdUserId?: string;
   /** Last User ID that updated the register */
   modifiedUserId?: string;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const terminalCvmSchema: Schema<TerminalCvm> = expandoObject({
-  terminalManufacturerCode: ['terminal_manufacturer_code', optional(number())],
-  title: ['title', optional(string())],
-  contactData: ['contact_data', optional(nullable(string()))],
-  contactlessData: ['contactless_data', optional(nullable(string()))],
-  id: ['id', optional(string())],
-  createdTs: ['created_ts', optional(number())],
-  modifiedTs: ['modified_ts', optional(number())],
-  createdUserId: ['created_user_id', optional(string())],
-  modifiedUserId: ['modified_user_id', optional(string())],
-});
+export const terminalCvmSchema: Schema<TerminalCvm> = typedExpandoObject(
+  {
+    terminalManufacturerCode: [
+      'terminal_manufacturer_code',
+      optional(number()),
+    ],
+    title: ['title', optional(string())],
+    contactData: ['contact_data', optional(nullable(string()))],
+    contactlessData: ['contactless_data', optional(nullable(string()))],
+    id: ['id', optional(string())],
+    createdTs: ['created_ts', optional(number())],
+    modifiedTs: ['modified_ts', optional(number())],
+    createdUserId: ['created_user_id', optional(string())],
+    modifiedUserId: ['modified_user_id', optional(string())],
+  },
+  'additionalProperties',
+  optional(unknown())
+);

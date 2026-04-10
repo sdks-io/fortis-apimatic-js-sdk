@@ -5,12 +5,13 @@
  */
 
 import {
-  expandoObject,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 
 /** Reason Code Information on `expand` */
@@ -19,10 +20,14 @@ export interface ReasonCode {
   id?: number | null;
   /** Title */
   title?: string;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const reasonCodeSchema: Schema<ReasonCode> = expandoObject({
-  id: ['id', optional(nullable(number()))],
-  title: ['title', optional(string())],
-});
+export const reasonCodeSchema: Schema<ReasonCode> = typedExpandoObject(
+  {
+    id: ['id', optional(nullable(number()))],
+    title: ['title', optional(string())],
+  },
+  'additionalProperties',
+  optional(unknown())
+);

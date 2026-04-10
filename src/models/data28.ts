@@ -5,11 +5,12 @@
  */
 
 import {
-  expandoObject,
   nullable,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 
 export interface Data28 {
@@ -77,25 +78,29 @@ export interface Data28 {
    * 04 PayPal
    */
   issuingNetwork?: string | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const data28Schema: Schema<Data28> = expandoObject({
-  issuerBankName: ['issuer_bank_name', optional(string())],
-  countryCode: ['country_code', optional(string())],
-  detailCardProduct: ['detail_card_product', optional(string())],
-  detailCardIndicator: ['detail_card_indicator', optional(string())],
-  fsaIndicator: ['fsa_indicator', optional(string())],
-  prepaidIndicator: ['prepaid_indicator', optional(string())],
-  productId: ['product_id', optional(string())],
-  regulatorIndicator: ['regulator_indicator', optional(string())],
-  visaProductSubType: ['visa_product_sub_type', optional(nullable(string()))],
-  visaLargeTicketIndicator: [
-    'visa_large_ticket_indicator',
-    optional(nullable(string())),
-  ],
-  accountFundSource: ['account_fund_source', optional(string())],
-  cardClass: ['card_class', optional(nullable(string()))],
-  tokenInd: ['token_ind', optional(nullable(string()))],
-  issuingNetwork: ['issuing_network', optional(nullable(string()))],
-});
+export const data28Schema: Schema<Data28> = typedExpandoObject(
+  {
+    issuerBankName: ['issuer_bank_name', optional(string())],
+    countryCode: ['country_code', optional(string())],
+    detailCardProduct: ['detail_card_product', optional(string())],
+    detailCardIndicator: ['detail_card_indicator', optional(string())],
+    fsaIndicator: ['fsa_indicator', optional(string())],
+    prepaidIndicator: ['prepaid_indicator', optional(string())],
+    productId: ['product_id', optional(string())],
+    regulatorIndicator: ['regulator_indicator', optional(string())],
+    visaProductSubType: ['visa_product_sub_type', optional(nullable(string()))],
+    visaLargeTicketIndicator: [
+      'visa_large_ticket_indicator',
+      optional(nullable(string())),
+    ],
+    accountFundSource: ['account_fund_source', optional(string())],
+    cardClass: ['card_class', optional(nullable(string()))],
+    tokenInd: ['token_ind', optional(nullable(string()))],
+    issuingNetwork: ['issuing_network', optional(nullable(string()))],
+  },
+  'additionalProperties',
+  optional(unknown())
+);

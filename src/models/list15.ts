@@ -5,15 +5,16 @@
  */
 
 import {
-  expandoObject,
   lazy,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
-import { BillingAddress5, billingAddress5Schema } from './billingAddress5.js';
+import { BillingAddress9, billingAddress9Schema } from './billingAddress9.js';
 import {
   List15LocationId,
   list15LocationIdSchema,
@@ -36,8 +37,7 @@ export interface List15 {
    * >
    */
   accountNumber?: string;
-  /** Billing Address Object */
-  billingAddress?: BillingAddress5;
+  billingAddress?: BillingAddress9;
   /** Used to associate the Ticket with a Contact. */
   contactId?: string | null;
   /** Used to associate the Ticket with a Contact. */
@@ -52,22 +52,26 @@ export interface List15 {
   createdTs?: number;
   /** User ID Created the register */
   createdUserId?: string | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
 export const list15Schema: Schema<List15> = lazy(() =>
-  expandoObject({
-    accountHolderName: ['account_holder_name', optional(nullable(string()))],
-    expDate: ['exp_date', optional(string())],
-    cvv: ['cvv', optional(nullable(string()))],
-    accountNumber: ['account_number', optional(string())],
-    billingAddress: ['billing_address', optional(billingAddress5Schema)],
-    contactId: ['contact_id', optional(nullable(string()))],
-    contactApiId: ['contact_api_id', optional(nullable(string()))],
-    locationId: ['location_id', optional(list15LocationIdSchema)],
-    locationApiId: ['location_api_id', optional(nullable(string()))],
-    id: ['id', optional(string())],
-    createdTs: ['created_ts', optional(number())],
-    createdUserId: ['created_user_id', optional(nullable(string()))],
-  })
+  typedExpandoObject(
+    {
+      accountHolderName: ['account_holder_name', optional(nullable(string()))],
+      expDate: ['exp_date', optional(string())],
+      cvv: ['cvv', optional(nullable(string()))],
+      accountNumber: ['account_number', optional(string())],
+      billingAddress: ['billing_address', optional(billingAddress9Schema)],
+      contactId: ['contact_id', optional(nullable(string()))],
+      contactApiId: ['contact_api_id', optional(nullable(string()))],
+      locationId: ['location_id', optional(list15LocationIdSchema)],
+      locationApiId: ['location_api_id', optional(nullable(string()))],
+      id: ['id', optional(string())],
+      createdTs: ['created_ts', optional(number())],
+      createdUserId: ['created_user_id', optional(nullable(string()))],
+    },
+    'additionalProperties',
+    optional(unknown())
+  )
 );

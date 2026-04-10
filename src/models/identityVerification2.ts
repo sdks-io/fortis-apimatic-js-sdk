@@ -5,11 +5,12 @@
  */
 
 import {
-  expandoObject,
   nullable,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 
 /** Identity verification */
@@ -22,14 +23,16 @@ export interface IdentityVerification2 {
   ssn4?: string | null;
   /** Used for certain ACH transactions where Identity Verification is enabled on the terminal being used. */
   dobYear?: string | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const identityVerification2Schema: Schema<IdentityVerification2> = expandoObject(
+export const identityVerification2Schema: Schema<IdentityVerification2> = typedExpandoObject(
   {
     dlState: ['dl_state', optional(nullable(string()))],
     dlNumber: ['dl_number', optional(nullable(string()))],
     ssn4: ['ssn4', optional(nullable(string()))],
     dobYear: ['dob_year', optional(nullable(string()))],
-  }
+  },
+  'additionalProperties',
+  optional(unknown())
 );

@@ -1,6 +1,8 @@
 
 # Data 14
 
+*This model accepts additional fields of type unknown.*
+
 ## Structure
 
 `Data14`
@@ -13,7 +15,7 @@
 | `companyId` | `string \| null \| undefined` | Optional | Company Id |
 | `merchantId` | `string \| undefined` | Optional | Merchant Id |
 | `service` | `string \| null \| undefined` | Optional | Service |
-| `depositTypes` | [`DepositTypeEnum[] \| undefined`](../../doc/models/deposit-type-enum.md) | Optional | - |
+| `depositTypes` | [`DepositType[] \| undefined`](../../doc/models/deposit-type.md) | Optional | - |
 | `depositAmount` | `number \| undefined` | Optional | Deposit Amount |
 | `batchAmount` | `number \| undefined` | Optional | Batch Amount |
 | `adjustmentAmount` | `number \| undefined` | Optional | Adjustment Amount |
@@ -28,6 +30,7 @@
 | `transactionDate` | `string \| undefined` | Optional | Transaction Date<br><br>**Constraints**: *Maximum Length*: `10`, *Pattern*: `^[\d]{4}-[\d]{2}-[\d]{2}$` |
 | `depositAccount` | `string \| undefined` | Optional | Deposit Account |
 | `details` | [`Detail2[] \| undefined`](../../doc/models/detail-2.md) | Optional | - |
+| `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
 ## Example (as JSON)
 
@@ -53,7 +56,11 @@
     "deposit",
     "adjustment",
     "fee"
-  ]
+  ],
+  "exampleAdditionalProperty": {
+    "key1": "val1",
+    "key2": "val2"
+  }
 }
 ```
 

@@ -6,12 +6,13 @@
 
 import {
   boolean,
-  expandoObject,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 
 /** Surcharge Information on `expand` */
@@ -58,38 +59,42 @@ export interface Surcharge {
   createdTs?: number;
   /** Modified Time Stamp */
   modifiedTs?: number;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const surchargeSchema: Schema<Surcharge> = expandoObject({
-  surchargeFee: ['surcharge_fee', optional(number())],
-  surchargeRate: ['surcharge_rate', optional(number())],
-  maxTransactionAmount: [
-    'max_transaction_amount',
-    optional(nullable(number())),
-  ],
-  minFeeAmount: ['min_fee_amount', optional(nullable(number()))],
-  maxFeeAmount: ['max_fee_amount', optional(nullable(number()))],
-  surchargeOnRecurring: ['surcharge_on_recurring', optional(boolean())],
-  refundSurcharges: ['refund_surcharges', optional(boolean())],
-  blindRefundSurcharges: ['blind_refund_surcharges', optional(boolean())],
-  productTransactionId: ['product_transaction_id', optional(string())],
-  runAsSeparateTransaction: [
-    'run_as_separate_transaction',
-    optional(boolean()),
-  ],
-  applyToUserTypeId: ['apply_to_user_type_id', optional(nullable(string()))],
-  title: ['title', optional(nullable(string()))],
-  surchargeLabel: ['surcharge_label', optional(nullable(string()))],
-  surchargeTransactionProductId: [
-    'surcharge_transaction_product_id',
-    optional(nullable(string())),
-  ],
-  stateExceptionCheck: ['state_exception_check', optional(boolean())],
-  compliant: ['compliant', optional(boolean())],
-  id: ['id', optional(string())],
-  createdUserId: ['created_user_id', optional(string())],
-  modifiedUserId: ['modified_user_id', optional(string())],
-  createdTs: ['created_ts', optional(number())],
-  modifiedTs: ['modified_ts', optional(number())],
-});
+export const surchargeSchema: Schema<Surcharge> = typedExpandoObject(
+  {
+    surchargeFee: ['surcharge_fee', optional(number())],
+    surchargeRate: ['surcharge_rate', optional(number())],
+    maxTransactionAmount: [
+      'max_transaction_amount',
+      optional(nullable(number())),
+    ],
+    minFeeAmount: ['min_fee_amount', optional(nullable(number()))],
+    maxFeeAmount: ['max_fee_amount', optional(nullable(number()))],
+    surchargeOnRecurring: ['surcharge_on_recurring', optional(boolean())],
+    refundSurcharges: ['refund_surcharges', optional(boolean())],
+    blindRefundSurcharges: ['blind_refund_surcharges', optional(boolean())],
+    productTransactionId: ['product_transaction_id', optional(string())],
+    runAsSeparateTransaction: [
+      'run_as_separate_transaction',
+      optional(boolean()),
+    ],
+    applyToUserTypeId: ['apply_to_user_type_id', optional(nullable(string()))],
+    title: ['title', optional(nullable(string()))],
+    surchargeLabel: ['surcharge_label', optional(nullable(string()))],
+    surchargeTransactionProductId: [
+      'surcharge_transaction_product_id',
+      optional(nullable(string())),
+    ],
+    stateExceptionCheck: ['state_exception_check', optional(boolean())],
+    compliant: ['compliant', optional(boolean())],
+    id: ['id', optional(string())],
+    createdUserId: ['created_user_id', optional(string())],
+    modifiedUserId: ['modified_user_id', optional(string())],
+    createdTs: ['created_ts', optional(number())],
+    modifiedTs: ['modified_ts', optional(number())],
+  },
+  'additionalProperties',
+  optional(unknown())
+);

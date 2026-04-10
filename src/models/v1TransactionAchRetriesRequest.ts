@@ -5,12 +5,13 @@
  */
 
 import {
-  expandoObject,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 
 export interface V1TransactionAchRetriesRequest {
@@ -18,12 +19,14 @@ export interface V1TransactionAchRetriesRequest {
   rejectedTransactionId: string;
   /** Return Fee. */
   returnFee?: number | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const v1TransactionAchRetriesRequestSchema: Schema<V1TransactionAchRetriesRequest> = expandoObject(
+export const v1TransactionAchRetriesRequestSchema: Schema<V1TransactionAchRetriesRequest> = typedExpandoObject(
   {
     rejectedTransactionId: ['rejected_transaction_id', string()],
     returnFee: ['return_fee', optional(nullable(number()))],
-  }
+  },
+  'additionalProperties',
+  optional(unknown())
 );

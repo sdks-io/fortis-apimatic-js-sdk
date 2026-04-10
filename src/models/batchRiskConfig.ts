@@ -5,11 +5,12 @@
  */
 
 import {
-  expandoObject,
   nullable,
   number,
   optional,
   Schema,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 
 /** Batch Risk Config */
@@ -18,16 +19,20 @@ export interface BatchRiskConfig {
   blindRefundTotalCount?: number | null;
   /** Blind Refund Max Amount */
   blindRefundMaxAmount?: number | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const batchRiskConfigSchema: Schema<BatchRiskConfig> = expandoObject({
-  blindRefundTotalCount: [
-    'blind_refund_total_count',
-    optional(nullable(number())),
-  ],
-  blindRefundMaxAmount: [
-    'blind_refund_max_amount',
-    optional(nullable(number())),
-  ],
-});
+export const batchRiskConfigSchema: Schema<BatchRiskConfig> = typedExpandoObject(
+  {
+    blindRefundTotalCount: [
+      'blind_refund_total_count',
+      optional(nullable(number())),
+    ],
+    blindRefundMaxAmount: [
+      'blind_refund_max_amount',
+      optional(nullable(number())),
+    ],
+  },
+  'additionalProperties',
+  optional(unknown())
+);

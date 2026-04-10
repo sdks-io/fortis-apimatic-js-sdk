@@ -6,11 +6,12 @@
 
 import {
   boolean,
-  expandoObject,
   nullable,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 
 export interface V1DeviceTermsRequest {
@@ -24,15 +25,17 @@ export interface V1DeviceTermsRequest {
   deviceTermApiId?: string | null;
   /** This is the message that is displayed on the screen when prompting for a signature. */
   termsConditions: string;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const v1DeviceTermsRequestSchema: Schema<V1DeviceTermsRequest> = expandoObject(
+export const v1DeviceTermsRequestSchema: Schema<V1DeviceTermsRequest> = typedExpandoObject(
   {
     locationId: ['location_id', string()],
     terminalId: ['terminal_id', string()],
     requireSignature: ['require_signature', boolean()],
     deviceTermApiId: ['device_term_api_id', optional(nullable(string()))],
     termsConditions: ['terms_conditions', string()],
-  }
+  },
+  'additionalProperties',
+  optional(unknown())
 );

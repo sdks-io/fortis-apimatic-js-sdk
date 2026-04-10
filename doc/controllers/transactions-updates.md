@@ -11,7 +11,7 @@ const transactionsUpdatesController = new TransactionsUpdatesController(client);
 ## Methods
 
 * [Void](../../doc/controllers/transactions-updates.md#void)
-* [Void 1](../../doc/controllers/transactions-updates.md#void-1)
+* [Patch Void](../../doc/controllers/transactions-updates.md#patch-void)
 * [Auth Complete](../../doc/controllers/transactions-updates.md#auth-complete)
 * [Auth Increment](../../doc/controllers/transactions-updates.md#auth-increment)
 * [Partial Reversal](../../doc/controllers/transactions-updates.md#partial-reversal)
@@ -26,7 +26,7 @@ Void a transaction
 ```ts
 async mVoid(
   transactionId: string,
-  expand?: Expand60Enum[],
+  expand?: Expand60[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseTransaction>>
 ```
@@ -36,7 +36,7 @@ async mVoid(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `transactionId` | `string` | Template, Required | Transaction ID<br><br>**Constraints**: *Pattern*: `^(([0-9a-fA-F\-]{24,36})\|(([0-9a-fA-F]{8})-(([0-9a-fA-F]{4}\-){3})([0-9a-fA-F]{12})))$` |
-| `expand` | [`Expand60Enum[] \| undefined`](../../doc/models/expand-60-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand60[] \| undefined`](../../doc/models/expand-60.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -68,7 +68,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     }
   }
@@ -1126,18 +1126,18 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 
 
-# Void 1
+# Patch Void
 
 Void a transaction
 
 ```ts
-async void1(
+async patchVoid(
   transactionId: string,
   body: V1TransactionsVoidRequest,
-  expand?: Expand60Enum[],
+  expand?: Expand60[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseTransaction>>
 ```
@@ -1148,7 +1148,7 @@ async void1(
 |  --- | --- | --- | --- |
 | `transactionId` | `string` | Template, Required | Transaction ID<br><br>**Constraints**: *Pattern*: `^(([0-9a-fA-F\-]{24,36})\|(([0-9a-fA-F]{8})-(([0-9a-fA-F]{4}\-){3})([0-9a-fA-F]{12})))$` |
 | `body` | [`V1TransactionsVoidRequest`](../../doc/models/v1-transactions-void-request.md) | Body, Required | - |
-| `expand` | [`Expand60Enum[] \| undefined`](../../doc/models/expand-60-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand60[] \| undefined`](../../doc/models/expand-60.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -1165,7 +1165,7 @@ const body: V1TransactionsVoidRequest = {
 };
 
 try {
-  const response = await transactionsUpdatesController.void1(
+  const response = await transactionsUpdatesController.patchVoid(
     transactionId,
     body
   );
@@ -1187,7 +1187,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -2247,7 +2247,7 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
@@ -2259,7 +2259,7 @@ Perform an auth complete transaction
 async authComplete(
   transactionId: string,
   body: V1TransactionsAuthCompleteRequest,
-  expand?: Expand60Enum[],
+  expand?: Expand60[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseTransaction>>
 ```
@@ -2270,7 +2270,7 @@ async authComplete(
 |  --- | --- | --- | --- |
 | `transactionId` | `string` | Template, Required | Transaction ID<br><br>**Constraints**: *Pattern*: `^(([0-9a-fA-F\-]{24,36})\|(([0-9a-fA-F]{8})-(([0-9a-fA-F]{4}\-){3})([0-9a-fA-F]{12})))$` |
 | `body` | [`V1TransactionsAuthCompleteRequest`](../../doc/models/v1-transactions-auth-complete-request.md) | Body, Required | - |
-| `expand` | [`Expand60Enum[] \| undefined`](../../doc/models/expand-60-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand60[] \| undefined`](../../doc/models/expand-60.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -2290,13 +2290,11 @@ const body: V1TransactionsAuthCompleteRequest = {
   customData: { 'data1': 'custom1', 'data2': 'custom2' },
   customerId: 'customerid',
   description: 'some description',
-  iiasInd: IiasIndEnum.Enum1,
   imageFront: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   imageBack: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   installment: true,
   installmentNumber: 1,
   installmentCount: 1,
-  recurringFlag: RecurringFlagEnum.Yes,
   installmentCounter: 1,
   installmentTotal: 1,
   subscription: false,
@@ -2331,7 +2329,6 @@ const body: V1TransactionsAuthCompleteRequest = {
   autoDeclineCvvOverride: false,
   autoDeclineStreetOverride: false,
   autoDeclineZipOverride: false,
-  ebtType: EbtTypeEnum.FoodStamp,
   deferredAuth: true,
 };
 
@@ -2358,7 +2355,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -3418,7 +3415,7 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
@@ -3430,7 +3427,7 @@ Perform an auth increment transaction
 async authIncrement(
   transactionId: string,
   body: V1TransactionsAuthIncrementRequest,
-  expand?: Expand60Enum[],
+  expand?: Expand60[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseTransaction>>
 ```
@@ -3441,7 +3438,7 @@ async authIncrement(
 |  --- | --- | --- | --- |
 | `transactionId` | `string` | Template, Required | Transaction ID<br><br>**Constraints**: *Pattern*: `^(([0-9a-fA-F\-]{24,36})\|(([0-9a-fA-F]{8})-(([0-9a-fA-F]{4}\-){3})([0-9a-fA-F]{12})))$` |
 | `body` | [`V1TransactionsAuthIncrementRequest`](../../doc/models/v1-transactions-auth-increment-request.md) | Body, Required | - |
-| `expand` | [`Expand60Enum[] \| undefined`](../../doc/models/expand-60-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand60[] \| undefined`](../../doc/models/expand-60.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -3462,13 +3459,11 @@ const body: V1TransactionsAuthIncrementRequest = {
   customData: { 'data1': 'custom1', 'data2': 'custom2' },
   customerId: 'customerid',
   description: 'some description',
-  iiasInd: IiasIndEnum.Enum1,
   imageFront: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   imageBack: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   installment: true,
   installmentNumber: 1,
   installmentCount: 1,
-  recurringFlag: RecurringFlagEnum.Yes,
   installmentCounter: 1,
   installmentTotal: 1,
   subscription: false,
@@ -3502,7 +3497,6 @@ const body: V1TransactionsAuthIncrementRequest = {
   autoDeclineCvvOverride: false,
   autoDeclineStreetOverride: false,
   autoDeclineZipOverride: false,
-  ebtType: EbtTypeEnum.FoodStamp,
   deferredAuth: true,
 };
 
@@ -3529,7 +3523,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -4589,7 +4583,7 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
@@ -4601,7 +4595,7 @@ Perform a partial reversal
 async partialReversal(
   transactionId: string,
   body: V1TransactionsPartialReversalRequest,
-  expand?: Expand60Enum[],
+  expand?: Expand60[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseTransaction>>
 ```
@@ -4612,7 +4606,7 @@ async partialReversal(
 |  --- | --- | --- | --- |
 | `transactionId` | `string` | Template, Required | Transaction ID<br><br>**Constraints**: *Pattern*: `^(([0-9a-fA-F\-]{24,36})\|(([0-9a-fA-F]{8})-(([0-9a-fA-F]{4}\-){3})([0-9a-fA-F]{12})))$` |
 | `body` | [`V1TransactionsPartialReversalRequest`](../../doc/models/v1-transactions-partial-reversal-request.md) | Body, Required | - |
-| `expand` | [`Expand60Enum[] \| undefined`](../../doc/models/expand-60-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand60[] \| undefined`](../../doc/models/expand-60.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -4633,13 +4627,11 @@ const body: V1TransactionsPartialReversalRequest = {
   customData: { 'data1': 'custom1', 'data2': 'custom2' },
   customerId: 'customerid',
   description: 'some description',
-  iiasInd: IiasIndEnum.Enum1,
   imageFront: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   imageBack: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   installment: true,
   installmentNumber: 1,
   installmentCount: 1,
-  recurringFlag: RecurringFlagEnum.Yes,
   installmentCounter: 1,
   installmentTotal: 1,
   subscription: false,
@@ -4673,7 +4665,6 @@ const body: V1TransactionsPartialReversalRequest = {
   autoDeclineCvvOverride: false,
   autoDeclineStreetOverride: false,
   autoDeclineZipOverride: false,
-  ebtType: EbtTypeEnum.FoodStamp,
 };
 
 try {
@@ -4699,7 +4690,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -5759,7 +5750,7 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
@@ -5771,7 +5762,7 @@ Perform a refund transaction
 async refundTransaction(
   transactionId: string,
   body: V1TransactionsRefundRequest,
-  expand?: Expand60Enum[],
+  expand?: Expand60[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseTransaction>>
 ```
@@ -5782,7 +5773,7 @@ async refundTransaction(
 |  --- | --- | --- | --- |
 | `transactionId` | `string` | Template, Required | Transaction ID<br><br>**Constraints**: *Pattern*: `^(([0-9a-fA-F\-]{24,36})\|(([0-9a-fA-F]{8})-(([0-9a-fA-F]{4}\-){3})([0-9a-fA-F]{12})))$` |
 | `body` | [`V1TransactionsRefundRequest`](../../doc/models/v1-transactions-refund-request.md) | Body, Required | - |
-| `expand` | [`Expand60Enum[] \| undefined`](../../doc/models/expand-60-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand60[] \| undefined`](../../doc/models/expand-60.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -5802,13 +5793,11 @@ const body: V1TransactionsRefundRequest = {
   customData: { 'data1': 'custom1', 'data2': 'custom2' },
   customerId: 'customerid',
   description: 'some description',
-  iiasInd: IiasIndEnum.Enum1,
   imageFront: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   imageBack: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   installment: true,
   installmentNumber: 1,
   installmentCount: 1,
-  recurringFlag: RecurringFlagEnum.Yes,
   installmentCounter: 1,
   installmentTotal: 1,
   subscription: false,
@@ -5843,7 +5832,6 @@ const body: V1TransactionsRefundRequest = {
   autoDeclineCvvOverride: false,
   autoDeclineStreetOverride: false,
   autoDeclineZipOverride: false,
-  ebtType: EbtTypeEnum.FoodStamp,
 };
 
 try {
@@ -5869,7 +5857,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -6929,7 +6917,7 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
@@ -6941,7 +6929,7 @@ Increment the authorized transaction amount to include a tip
 async tipAdjustment(
   transactionId: string,
   body: V1TransactionsTipAdjustRequest,
-  expand?: Expand60Enum[],
+  expand?: Expand60[],
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<ResponseTransaction>>
 ```
@@ -6952,7 +6940,7 @@ async tipAdjustment(
 |  --- | --- | --- | --- |
 | `transactionId` | `string` | Template, Required | Transaction ID<br><br>**Constraints**: *Pattern*: `^(([0-9a-fA-F\-]{24,36})\|(([0-9a-fA-F]{8})-(([0-9a-fA-F]{4}\-){3})([0-9a-fA-F]{12})))$` |
 | `body` | [`V1TransactionsTipAdjustRequest`](../../doc/models/v1-transactions-tip-adjust-request.md) | Body, Required | - |
-| `expand` | [`Expand60Enum[] \| undefined`](../../doc/models/expand-60-enum.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required*, *Pattern*: `^[\w]+$` |
+| `expand` | [`Expand60[] \| undefined`](../../doc/models/expand-60.md) | Query, Optional | Most endpoints in the API have a way to retrieve extra data related to the current record being retrieved. For example, if the API request is for the accountvaults endpoint, and the end user also needs to know which contact the token belongs to, this data can be returned in the accountvaults endpoint request.<br><br>**Constraints**: *Unique Items Required* |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -6974,13 +6962,11 @@ const body: V1TransactionsTipAdjustRequest = {
   customData: { 'data1': 'custom1', 'data2': 'custom2' },
   customerId: 'customerid',
   description: 'some description',
-  iiasInd: IiasIndEnum.Enum1,
   imageFront: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   imageBack: 'U29tZVN0cmluZ09idmlvdXNseU5vdEJhc2U2NEVuY29kZWQ=',
   installment: true,
   installmentNumber: 1,
   installmentCount: 1,
-  recurringFlag: RecurringFlagEnum.Yes,
   installmentCounter: 1,
   installmentTotal: 1,
   subscription: false,
@@ -7013,7 +6999,6 @@ const body: V1TransactionsTipAdjustRequest = {
   autoDeclineCvvOverride: false,
   autoDeclineStreetOverride: false,
   autoDeclineZipOverride: false,
-  ebtType: EbtTypeEnum.FoodStamp,
   secureAuthData: 'vVwL7UNHCf8W8M2LAfvRChNHN7c%3D',
   secureProtocolVersion: 2,
   secureCryptogram: 'ZVVEVDJITHpTNE9yNlNHMUh0R0E=',
@@ -7023,7 +7008,6 @@ const body: V1TransactionsTipAdjustRequest = {
   threeDsServerTransId: 'd65e93c3-35ab-41ba-b307-767bfc19eae',
   clerkId: '1234',
   voucherNumber: '1234',
-  initiationType: InitiationTypeEnum.M103,
   billPayment: true,
   delayCharge: true,
   deferredAuth: true,
@@ -7054,7 +7038,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -8114,6 +8098,6 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 

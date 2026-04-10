@@ -5,11 +5,12 @@
  */
 
 import {
-  expandoObject,
   nullable,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
 
 export interface V1TagsRequest1 {
@@ -17,10 +18,14 @@ export interface V1TagsRequest1 {
   locationId?: string | null;
   /** Tag Title */
   title?: string | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const v1TagsRequest1Schema: Schema<V1TagsRequest1> = expandoObject({
-  locationId: ['location_id', optional(nullable(string()))],
-  title: ['title', optional(nullable(string()))],
-});
+export const v1TagsRequest1Schema: Schema<V1TagsRequest1> = typedExpandoObject(
+  {
+    locationId: ['location_id', optional(nullable(string()))],
+    title: ['title', optional(nullable(string()))],
+  },
+  'additionalProperties',
+  optional(unknown())
+);

@@ -7,43 +7,35 @@
 import {
   array,
   boolean,
-  expandoObject,
   lazy,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
-import { AccountVault, accountVaultSchema } from './accountVault.js';
+import { AccountVault1, accountVault1Schema } from './accountVault1.js';
 import { AllTag, allTagSchema } from './allTag.js';
 import { Changelog, changelogSchema } from './changelog.js';
-import { Contact1, contact1Schema } from './contact1.js';
-import { CreatedUser, createdUserSchema } from './createdUser.js';
-import { Forecast, forecastSchema } from './forecast.js';
-import {
-  IntervalTypeEnum,
-  intervalTypeEnumSchema,
-} from './intervalTypeEnum.js';
+import { Contact3, contact3Schema } from './contact3.js';
+import { Forecast1, forecast1Schema } from './forecast1.js';
+import { IntervalType, intervalTypeSchema } from './intervalType.js';
 import { Joi, joiSchema } from './joi.js';
-import { Location, locationSchema } from './location.js';
+import { Location18, location18Schema } from './location18.js';
 import { LogEmail, logEmailSchema } from './logEmail.js';
+import { PaymentMethod1, paymentMethod1Schema } from './paymentMethod1.js';
 import {
-  PaymentMethod1Enum,
-  paymentMethod1EnumSchema,
-} from './paymentMethod1Enum.js';
-import {
-  ProductTransaction,
-  productTransactionSchema,
-} from './productTransaction.js';
+  ProductTransaction1,
+  productTransaction1Schema,
+} from './productTransaction1.js';
 import { RecurringSplit, recurringSplitSchema } from './recurringSplit.js';
-import {
-  RecurringTypeIdEnum,
-  recurringTypeIdEnumSchema,
-} from './recurringTypeIdEnum.js';
-import { Signature, signatureSchema } from './signature.js';
-import { StatusEnum, statusEnumSchema } from './statusEnum.js';
+import { RecurringTypeId, recurringTypeIdSchema } from './recurringTypeId.js';
+import { Signature1, signature1Schema } from './signature1.js';
+import { Status, statusSchema } from './status.js';
 import { Tag, tagSchema } from './tag.js';
+import { User9, user9Schema } from './user9.js';
 
 export interface List11 {
   /** Token ID */
@@ -67,14 +59,12 @@ export interface List11 {
   installmentTotalCount?: number | null;
   /** Interval */
   interval?: number;
-  /** Interval Type */
-  intervalType?: IntervalTypeEnum;
+  intervalType?: IntervalType;
   /** Location ID */
   locationId?: string;
   /** Notification Days */
   notificationDays?: number | null;
-  /** Payment Method */
-  paymentMethod?: PaymentMethod1Enum;
+  paymentMethod?: PaymentMethod1;
   /** Product Transaction ID */
   productTransactionId?: string | null;
   /** Recurring ID */
@@ -83,8 +73,7 @@ export interface List11 {
   recurringApiId?: string | null;
   /** Start date */
   startDate?: string;
-  /** Status */
-  status?: StatusEnum;
+  status?: Status;
   /** Transaction amount */
   transactionAmount?: number;
   /** Terms Agree */
@@ -112,28 +101,21 @@ export interface List11 {
   createdTs?: number;
   /** Modified Time Stamp */
   modifiedTs?: number;
-  /** Recurring Type */
-  recurringTypeId?: RecurringTypeIdEnum;
+  recurringTypeId?: RecurringTypeId;
   /** Installment Amount Total */
   installmentAmountTotal?: number | null;
   /** User ID Created the register */
   createdUserId?: string;
   /** Log Email Information on `expand` */
   logEmails?: LogEmail[];
-  /** Contact Information on `expand` */
-  contact?: Contact1;
-  /** Token Information on `expand` */
-  accountVault?: AccountVault;
-  /** User Information on `expand` */
-  createdUser?: CreatedUser;
-  /** Signature Information on `expand` */
-  signature?: Signature;
+  contact?: Contact3;
+  accountVault?: AccountVault1;
+  createdUser?: User9;
+  signature?: Signature1;
   /** Payment Schedule Information on `expand` */
   paymentSchedule?: string[];
-  /** Location Information on `expand` */
-  location?: Location;
-  /** Product Transaction Information on `expand` */
-  productTransaction?: ProductTransaction;
+  location?: Location18;
+  productTransaction?: ProductTransaction1;
   /** Next Run Date Min Information on `expand` */
   nextRunDateMin?: string;
   /** Next Run Date Max Information on `expand` */
@@ -142,80 +124,83 @@ export interface List11 {
   allTags?: AllTag[];
   /** Changelog Information on `expand` */
   changelogs?: Changelog[];
-  /** Forecast Information on `expand` */
-  forecast?: Forecast;
+  forecast?: Forecast1;
   /** Recurring Split Information on `expand` */
   recurringSplits?: RecurringSplit[];
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
 export const list11Schema: Schema<List11> = lazy(() =>
-  expandoObject({
-    accountVaultId: ['account_vault_id', optional(string())],
-    tokenId: ['token_id', optional(string())],
-    contactId: ['contact_id', optional(nullable(string()))],
-    accountVaultApiId: ['account_vault_api_id', optional(nullable(string()))],
-    tokenApiId: ['token_api_id', optional(nullable(string()))],
-    joi: ['_joi', optional(joiSchema)],
-    active: ['active', optional(boolean())],
-    description: ['description', optional(nullable(string()))],
-    endDate: ['end_date', optional(nullable(string()))],
-    installmentTotalCount: [
-      'installment_total_count',
-      optional(nullable(number())),
-    ],
-    interval: ['interval', optional(number())],
-    intervalType: ['interval_type', optional(intervalTypeEnumSchema)],
-    locationId: ['location_id', optional(string())],
-    notificationDays: ['notification_days', optional(nullable(number()))],
-    paymentMethod: ['payment_method', optional(paymentMethod1EnumSchema)],
-    productTransactionId: [
-      'product_transaction_id',
-      optional(nullable(string())),
-    ],
-    recurringId: ['recurring_id', optional(nullable(string()))],
-    recurringApiId: ['recurring_api_id', optional(nullable(string()))],
-    startDate: ['start_date', optional(string())],
-    status: ['status', optional(statusEnumSchema)],
-    transactionAmount: ['transaction_amount', optional(number())],
-    termsAgree: ['terms_agree', optional(boolean())],
-    termsAgreeIp: ['terms_agree_ip', optional(nullable(string()))],
-    recurringC1: ['recurring_c1', optional(nullable(string()))],
-    recurringC2: ['recurring_c2', optional(nullable(string()))],
-    recurringC3: ['recurring_c3', optional(nullable(string()))],
-    sendToProcAsRecur: ['send_to_proc_as_recur', optional(boolean())],
-    tags: ['tags', optional(array(tagSchema))],
-    secondaryAmount: ['secondary_amount', optional(nullable(number()))],
-    currency: ['currency', optional(string())],
-    id: ['id', optional(string())],
-    nextRunDate: ['next_run_date', optional(string())],
-    createdTs: ['created_ts', optional(number())],
-    modifiedTs: ['modified_ts', optional(number())],
-    recurringTypeId: ['recurring_type_id', optional(recurringTypeIdEnumSchema)],
-    installmentAmountTotal: [
-      'installment_amount_total',
-      optional(nullable(number())),
-    ],
-    createdUserId: ['created_user_id', optional(string())],
-    logEmails: ['log_emails', optional(array(logEmailSchema))],
-    contact: ['contact', optional(contact1Schema)],
-    accountVault: ['account_vault', optional(accountVaultSchema)],
-    createdUser: ['created_user', optional(createdUserSchema)],
-    signature: ['signature', optional(signatureSchema)],
-    paymentSchedule: ['payment_schedule', optional(array(string()))],
-    location: ['location', optional(locationSchema)],
-    productTransaction: [
-      'product_transaction',
-      optional(productTransactionSchema),
-    ],
-    nextRunDateMin: ['next_run_date_min', optional(string())],
-    nextRunDateMax: ['next_run_date_max', optional(string())],
-    allTags: ['all_tags', optional(array(allTagSchema))],
-    changelogs: ['changelogs', optional(array(changelogSchema))],
-    forecast: ['forecast', optional(forecastSchema)],
-    recurringSplits: [
-      'recurring_splits',
-      optional(array(recurringSplitSchema)),
-    ],
-  })
+  typedExpandoObject(
+    {
+      accountVaultId: ['account_vault_id', optional(string())],
+      tokenId: ['token_id', optional(string())],
+      contactId: ['contact_id', optional(nullable(string()))],
+      accountVaultApiId: ['account_vault_api_id', optional(nullable(string()))],
+      tokenApiId: ['token_api_id', optional(nullable(string()))],
+      joi: ['_joi', optional(joiSchema)],
+      active: ['active', optional(boolean())],
+      description: ['description', optional(nullable(string()))],
+      endDate: ['end_date', optional(nullable(string()))],
+      installmentTotalCount: [
+        'installment_total_count',
+        optional(nullable(number())),
+      ],
+      interval: ['interval', optional(number())],
+      intervalType: ['interval_type', optional(intervalTypeSchema)],
+      locationId: ['location_id', optional(string())],
+      notificationDays: ['notification_days', optional(nullable(number()))],
+      paymentMethod: ['payment_method', optional(paymentMethod1Schema)],
+      productTransactionId: [
+        'product_transaction_id',
+        optional(nullable(string())),
+      ],
+      recurringId: ['recurring_id', optional(nullable(string()))],
+      recurringApiId: ['recurring_api_id', optional(nullable(string()))],
+      startDate: ['start_date', optional(string())],
+      status: ['status', optional(statusSchema)],
+      transactionAmount: ['transaction_amount', optional(number())],
+      termsAgree: ['terms_agree', optional(boolean())],
+      termsAgreeIp: ['terms_agree_ip', optional(nullable(string()))],
+      recurringC1: ['recurring_c1', optional(nullable(string()))],
+      recurringC2: ['recurring_c2', optional(nullable(string()))],
+      recurringC3: ['recurring_c3', optional(nullable(string()))],
+      sendToProcAsRecur: ['send_to_proc_as_recur', optional(boolean())],
+      tags: ['tags', optional(array(tagSchema))],
+      secondaryAmount: ['secondary_amount', optional(nullable(number()))],
+      currency: ['currency', optional(string())],
+      id: ['id', optional(string())],
+      nextRunDate: ['next_run_date', optional(string())],
+      createdTs: ['created_ts', optional(number())],
+      modifiedTs: ['modified_ts', optional(number())],
+      recurringTypeId: ['recurring_type_id', optional(recurringTypeIdSchema)],
+      installmentAmountTotal: [
+        'installment_amount_total',
+        optional(nullable(number())),
+      ],
+      createdUserId: ['created_user_id', optional(string())],
+      logEmails: ['log_emails', optional(array(logEmailSchema))],
+      contact: ['contact', optional(contact3Schema)],
+      accountVault: ['account_vault', optional(accountVault1Schema)],
+      createdUser: ['created_user', optional(user9Schema)],
+      signature: ['signature', optional(signature1Schema)],
+      paymentSchedule: ['payment_schedule', optional(array(string()))],
+      location: ['location', optional(location18Schema)],
+      productTransaction: [
+        'product_transaction',
+        optional(productTransaction1Schema),
+      ],
+      nextRunDateMin: ['next_run_date_min', optional(string())],
+      nextRunDateMax: ['next_run_date_max', optional(string())],
+      allTags: ['all_tags', optional(array(allTagSchema))],
+      changelogs: ['changelogs', optional(array(changelogSchema))],
+      forecast: ['forecast', optional(forecast1Schema)],
+      recurringSplits: [
+        'recurring_splits',
+        optional(array(recurringSplitSchema)),
+      ],
+    },
+    'additionalProperties',
+    optional(unknown())
+  )
 );

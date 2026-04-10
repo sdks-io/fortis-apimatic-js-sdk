@@ -5,20 +5,19 @@
  */
 
 import {
-  expandoObject,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
-import { DebitCreditEnum, debitCreditEnumSchema } from './debitCreditEnum.js';
 
 export interface LineItem19 {
   /** Tax identification number of the merchant that reported the alternate tax amount. */
   alternateTaxId?: string | null;
-  /** Indicator used to reflect debit (D) or credit (C) transaction. Allowed values: “D”, “C”. */
-  debitCredit?: DebitCreditEnum | null;
+  debitCredit?: unknown;
   /** Description of the item. */
   description: string;
   /** Total discount amount applied against the line item total ,Can accept Two (2) decimal places. */
@@ -45,21 +44,25 @@ export interface LineItem19 {
   unitCode: string;
   /** Unit cost of the item ,Can accept Four (4) decimal places. */
   unitCost: number;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const lineItem19Schema: Schema<LineItem19> = expandoObject({
-  alternateTaxId: ['alternate_tax_id', optional(nullable(string()))],
-  debitCredit: ['debit_credit', optional(nullable(debitCreditEnumSchema))],
-  description: ['description', string()],
-  discountAmount: ['discount_amount', optional(nullable(number()))],
-  discountRate: ['discount_rate', optional(nullable(number()))],
-  productCode: ['product_code', string()],
-  quantity: ['quantity', optional(nullable(number()))],
-  taxAmount: ['tax_amount', optional(nullable(number()))],
-  taxRate: ['tax_rate', optional(nullable(number()))],
-  taxTypeApplied: ['tax_type_applied', optional(nullable(string()))],
-  taxTypeId: ['tax_type_id', optional(nullable(string()))],
-  unitCode: ['unit_code', string()],
-  unitCost: ['unit_cost', number()],
-});
+export const lineItem19Schema: Schema<LineItem19> = typedExpandoObject(
+  {
+    alternateTaxId: ['alternate_tax_id', optional(nullable(string()))],
+    debitCredit: ['debit_credit', optional(unknown())],
+    description: ['description', string()],
+    discountAmount: ['discount_amount', optional(nullable(number()))],
+    discountRate: ['discount_rate', optional(nullable(number()))],
+    productCode: ['product_code', string()],
+    quantity: ['quantity', optional(nullable(number()))],
+    taxAmount: ['tax_amount', optional(nullable(number()))],
+    taxRate: ['tax_rate', optional(nullable(number()))],
+    taxTypeApplied: ['tax_type_applied', optional(nullable(string()))],
+    taxTypeId: ['tax_type_id', optional(nullable(string()))],
+    unitCode: ['unit_code', string()],
+    unitCost: ['unit_cost', number()],
+  },
+  'additionalProperties',
+  optional(unknown())
+);

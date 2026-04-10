@@ -10,16 +10,16 @@ const level3DataController = new Level3DataController(client);
 
 ## Methods
 
-* [Create a New Level 3 Entry for a Master Card](../../doc/controllers/level-3-data.md#create-a-new-level-3-entry-for-a-master-card)
-* [Create a New Level 3 Entry for a Visa](../../doc/controllers/level-3-data.md#create-a-new-level-3-entry-for-a-visa)
-* [Delete a Single Level 3 Record](../../doc/controllers/level-3-data.md#delete-a-single-level-3-record)
-* [View Single Level 3 Record](../../doc/controllers/level-3-data.md#view-single-level-3-record)
+* [Createanew Level 3 Entryfora Master Card](../../doc/controllers/level-3-data.md#createanew-level-3-entryfora-master-card)
+* [Createanew Level 3 Entryfora Visa](../../doc/controllers/level-3-data.md#createanew-level-3-entryfora-visa)
+* [Deleteasinglelevel 3 Record](../../doc/controllers/level-3-data.md#deleteasinglelevel-3-record)
+* [Viewsinglelevel 3 Record](../../doc/controllers/level-3-data.md#viewsinglelevel-3-record)
 
 
-# Create a New Level 3 Entry for a Master Card
+# Createanew Level 3 Entryfora Master Card
 
 ```ts
-async createANewLevel3EntryForAMasterCard(
+async createanewLevel3EntryforaMasterCard(
   transactionId: string,
   body: V1TransactionsLevel3MasterCardRequest,
   requestOptions?: RequestOptions
@@ -52,7 +52,6 @@ const body: V1TransactionsLevel3MasterCardRequest = {
         unitCode: 'gll',
         unitCost: 10,
         alternateTaxId: '1234',
-        debitCredit: DebitCreditEnum.C,
         discountAmount: 10,
         discountRate: 11,
         quantity: 5,
@@ -70,12 +69,11 @@ const body: V1TransactionsLevel3MasterCardRequest = {
     shipfromZipCode: 'AZ12345',
     shiptoZipCode: 'MI48335',
     taxAmount: 0,
-    taxExempt: TaxExemptEnum.Enum0,
   },
 };
 
 try {
-  const response = await level3DataController.createANewLevel3EntryForAMasterCard(
+  const response = await level3DataController.createanewLevel3EntryforaMasterCard(
     transactionId,
     body
   );
@@ -97,7 +95,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -158,14 +156,14 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# Create a New Level 3 Entry for a Visa
+# Createanew Level 3 Entryfora Visa
 
 ```ts
-async createANewLevel3EntryForAVisa(
+async createanewLevel3EntryforaVisa(
   transactionId: string,
   body: V1TransactionsLevel3VisaRequest,
   requestOptions?: RequestOptions
@@ -213,7 +211,6 @@ const body: V1TransactionsLevel3VisaRequest = {
     shipfromZipCode: 'AZ1234',
     shiptoZipCode: 'FL1234',
     taxAmount: 10,
-    taxExempt: TaxExemptEnum.Enum0,
     customerVatRegistration: '12345678',
     merchantVatRegistration: '123456',
     orderDate: '171006',
@@ -224,7 +221,7 @@ const body: V1TransactionsLevel3VisaRequest = {
 };
 
 try {
-  const response = await level3DataController.createANewLevel3EntryForAVisa(
+  const response = await level3DataController.createanewLevel3EntryforaVisa(
     transactionId,
     body
   );
@@ -246,7 +243,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     } else if (error instanceof Response412Error) {
       console.log(error.result);
@@ -307,14 +304,14 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 | 412 | Precondition Failed | [`Response412Error`](../../doc/models/response-412-error.md) |
 
 
-# Delete a Single Level 3 Record
+# Deleteasinglelevel 3 Record
 
 ```ts
-async deleteASingleLevel3Record(
+async deleteasinglelevel3Record(
   transactionId: string,
   level3Id: string,
   requestOptions?: RequestOptions
@@ -341,7 +338,7 @@ const transactionId = '11e95f8ec39de8fbdb0a4f1a';
 const level3Id = '11e95f8ec39de8fbdb0a4f1a';
 
 try {
-  const response = await level3DataController.deleteASingleLevel3Record(
+  const response = await level3DataController.deleteasinglelevel3Record(
     transactionId,
     level3Id
   );
@@ -363,7 +360,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     }
   }
@@ -422,13 +419,13 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 
 
-# View Single Level 3 Record
+# Viewsinglelevel 3 Record
 
 ```ts
-async viewSingleLevel3Record(
+async viewsinglelevel3Record(
   transactionId: string,
   level3Id: string,
   requestOptions?: RequestOptions
@@ -455,7 +452,7 @@ const transactionId = '11e95f8ec39de8fbdb0a4f1a';
 const level3Id = '11e95f8ec39de8fbdb0a4f1a';
 
 try {
-  const response = await level3DataController.viewSingleLevel3Record(
+  const response = await level3DataController.viewsinglelevel3Record(
     transactionId,
     level3Id
   );
@@ -477,7 +474,7 @@ try {
     console.log(error.headers);
     // Extracting response error body of type `string | Stream`.
     console.log(error.body);
-    if (error instanceof Response401tokenError) {
+    if (error instanceof Response401TokenError) {
       console.log(error.result);
     }
   }
@@ -536,5 +533,5 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 401 | Unauthorized | [`Response401tokenError`](../../doc/models/response-401-token-error.md) |
+| 401 | Unauthorized | [`Response401TokenError`](../../doc/models/response-401-token-error.md) |
 

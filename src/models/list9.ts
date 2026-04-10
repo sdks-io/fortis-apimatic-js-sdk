@@ -7,25 +7,14 @@
 import {
   array,
   boolean,
-  expandoObject,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
-import {
-  DeliveryMethodEnum,
-  deliveryMethodEnumSchema,
-} from './deliveryMethodEnum.js';
-import {
-  PaylinkActionEnum,
-  paylinkActionEnumSchema,
-} from './paylinkActionEnum.js';
-import {
-  StatusCode12Enum,
-  statusCode12EnumSchema,
-} from './statusCode12Enum.js';
 
 export interface List9 {
   /** Location ID */
@@ -52,18 +41,7 @@ export interface List9 {
   displayProductTransactionReceiptDetails?: boolean;
   /** Display Billing Fields to show the billing field inputs in the paylink form */
   displayBillingFields?: boolean;
-  /**
-   * Delivery Method
-   * >0 - Do not send, use the expand parameter of payment_url in the create paylink request to obtain the payment_url to embed into your messaging system.
-   * >
-   * >1 - Email. Will send an email to the provided address in the email field.
-   * >
-   * >2 - SMS. Text message the Paylink. Check with sales rep for cost.
-   * >
-   * >3 - Both
-   * >
-   */
-  deliveryMethod?: DeliveryMethodEnum | null;
+  deliveryMethod?: unknown;
   /** Required if delivery_method is set to 2[SMS], 3[Both email and sms], this will be the recipient of the SMS */
   cellPhone?: string | null;
   /** Add a Description for reporting purposes */
@@ -72,8 +50,7 @@ export interface List9 {
   storeToken?: boolean;
   /** Store Token Title can be used to set the name of the token, sucha John Smith */
   storeTokenTitle?: string | null;
-  /** the action that will be used by the form when making the payment possible values: sale, auth-only */
-  paylinkAction?: PaylinkActionEnum | null;
+  paylinkAction?: unknown;
   /** Bank Funded Only Override */
   bankFundedOnlyOverride?: boolean;
   /** Used to apply tags to a paylink. */
@@ -88,8 +65,7 @@ export interface List9 {
   id?: string;
   /** (DEPRECATED) Status Id */
   statusId?: boolean;
-  /** The various statuses of the paylink.  0=Unpaid | 1=Paid */
-  statusCode?: StatusCode12Enum | null;
+  statusCode?: unknown;
   /** Paylink is still Active */
   active?: boolean;
   /** Created Time Stamp */
@@ -100,60 +76,58 @@ export interface List9 {
   createdUserId?: string | null;
   /** Last User ID that updated the register */
   modifiedUserId?: string | null;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const list9Schema: Schema<List9> = expandoObject({
-  locationId: ['location_id', optional(nullable(string()))],
-  ccProductTransactionId: [
-    'cc_product_transaction_id',
-    optional(nullable(string())),
-  ],
-  email: ['email', optional(nullable(string()))],
-  amountDue: ['amount_due', optional(number())],
-  locationApiId: ['location_api_id', optional(nullable(string()))],
-  contactId: ['contact_id', optional(nullable(string()))],
-  contactApiId: ['contact_api_id', optional(nullable(string()))],
-  paylinkApiId: ['paylink_api_id', optional(nullable(string()))],
-  achProductTransactionId: [
-    'ach_product_transaction_id',
-    optional(nullable(string())),
-  ],
-  expireDate: ['expire_date', optional(nullable(string()))],
-  displayProductTransactionReceiptDetails: [
-    'display_product_transaction_receipt_details',
-    optional(boolean()),
-  ],
-  displayBillingFields: ['display_billing_fields', optional(boolean())],
-  deliveryMethod: [
-    'delivery_method',
-    optional(nullable(deliveryMethodEnumSchema)),
-  ],
-  cellPhone: ['cell_phone', optional(nullable(string()))],
-  description: ['description', optional(nullable(string()))],
-  storeToken: ['store_token', optional(boolean())],
-  storeTokenTitle: ['store_token_title', optional(nullable(string()))],
-  paylinkAction: [
-    'paylink_action',
-    optional(nullable(paylinkActionEnumSchema)),
-  ],
-  bankFundedOnlyOverride: ['bank_funded_only_override', optional(boolean())],
-  tags: ['tags', optional(nullable(array(string())))],
-  redirectUrlDelay: ['redirect_url_delay', optional(nullable(number()))],
-  redirectUrlOnApprove: [
-    'redirect_url_on_approve',
-    optional(nullable(string())),
-  ],
-  redirectUrlOnDecline: [
-    'redirect_url_on_decline',
-    optional(nullable(string())),
-  ],
-  id: ['id', optional(string())],
-  statusId: ['status_id', optional(boolean())],
-  statusCode: ['status_code', optional(nullable(statusCode12EnumSchema))],
-  active: ['active', optional(boolean())],
-  createdTs: ['created_ts', optional(number())],
-  modifiedTs: ['modified_ts', optional(number())],
-  createdUserId: ['created_user_id', optional(nullable(string()))],
-  modifiedUserId: ['modified_user_id', optional(nullable(string()))],
-});
+export const list9Schema: Schema<List9> = typedExpandoObject(
+  {
+    locationId: ['location_id', optional(nullable(string()))],
+    ccProductTransactionId: [
+      'cc_product_transaction_id',
+      optional(nullable(string())),
+    ],
+    email: ['email', optional(nullable(string()))],
+    amountDue: ['amount_due', optional(number())],
+    locationApiId: ['location_api_id', optional(nullable(string()))],
+    contactId: ['contact_id', optional(nullable(string()))],
+    contactApiId: ['contact_api_id', optional(nullable(string()))],
+    paylinkApiId: ['paylink_api_id', optional(nullable(string()))],
+    achProductTransactionId: [
+      'ach_product_transaction_id',
+      optional(nullable(string())),
+    ],
+    expireDate: ['expire_date', optional(nullable(string()))],
+    displayProductTransactionReceiptDetails: [
+      'display_product_transaction_receipt_details',
+      optional(boolean()),
+    ],
+    displayBillingFields: ['display_billing_fields', optional(boolean())],
+    deliveryMethod: ['delivery_method', optional(unknown())],
+    cellPhone: ['cell_phone', optional(nullable(string()))],
+    description: ['description', optional(nullable(string()))],
+    storeToken: ['store_token', optional(boolean())],
+    storeTokenTitle: ['store_token_title', optional(nullable(string()))],
+    paylinkAction: ['paylink_action', optional(unknown())],
+    bankFundedOnlyOverride: ['bank_funded_only_override', optional(boolean())],
+    tags: ['tags', optional(nullable(array(string())))],
+    redirectUrlDelay: ['redirect_url_delay', optional(nullable(number()))],
+    redirectUrlOnApprove: [
+      'redirect_url_on_approve',
+      optional(nullable(string())),
+    ],
+    redirectUrlOnDecline: [
+      'redirect_url_on_decline',
+      optional(nullable(string())),
+    ],
+    id: ['id', optional(string())],
+    statusId: ['status_id', optional(boolean())],
+    statusCode: ['status_code', optional(unknown())],
+    active: ['active', optional(boolean())],
+    createdTs: ['created_ts', optional(number())],
+    modifiedTs: ['modified_ts', optional(number())],
+    createdUserId: ['created_user_id', optional(nullable(string()))],
+    modifiedUserId: ['modified_user_id', optional(nullable(string()))],
+  },
+  'additionalProperties',
+  optional(unknown())
+);

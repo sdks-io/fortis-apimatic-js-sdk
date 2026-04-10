@@ -5,14 +5,14 @@
  */
 
 import {
-  expandoObject,
   nullable,
   number,
   optional,
   Schema,
   string,
+  typedExpandoObject,
+  unknown,
 } from '../schema.js';
-import { ReasonModelEnum, reasonModelEnumSchema } from './reasonModelEnum.js';
 
 export interface LogEmail {
   /** Subject */
@@ -29,8 +29,7 @@ export interface LogEmail {
   domainId?: string | null;
   /** Reason Sent */
   reasonSent?: string | null;
-  /** Reason Model */
-  reasonModel?: ReasonModelEnum | null;
+  reasonModel?: unknown;
   /** Reason Model */
   reasonModelId?: string | null;
   /** Reply To */
@@ -39,20 +38,24 @@ export interface LogEmail {
   id?: string;
   /** Created Time Stamp */
   createdTs?: number;
-  [key: string]: unknown;
+  additionalProperties?: Record<string, unknown>;
 }
 
-export const logEmailSchema: Schema<LogEmail> = expandoObject({
-  subject: ['subject', optional(string())],
-  body: ['body', optional(string())],
-  sourceAddress: ['source_address', optional(string())],
-  returnPath: ['return_path', optional(string())],
-  providerId: ['provider_id', optional(nullable(string()))],
-  domainId: ['domain_id', optional(nullable(string()))],
-  reasonSent: ['reason_sent', optional(nullable(string()))],
-  reasonModel: ['reason_model', optional(nullable(reasonModelEnumSchema))],
-  reasonModelId: ['reason_model_id', optional(nullable(string()))],
-  replyTo: ['reply_to', optional(nullable(string()))],
-  id: ['id', optional(string())],
-  createdTs: ['created_ts', optional(number())],
-});
+export const logEmailSchema: Schema<LogEmail> = typedExpandoObject(
+  {
+    subject: ['subject', optional(string())],
+    body: ['body', optional(string())],
+    sourceAddress: ['source_address', optional(string())],
+    returnPath: ['return_path', optional(string())],
+    providerId: ['provider_id', optional(nullable(string()))],
+    domainId: ['domain_id', optional(nullable(string()))],
+    reasonSent: ['reason_sent', optional(nullable(string()))],
+    reasonModel: ['reason_model', optional(unknown())],
+    reasonModelId: ['reason_model_id', optional(nullable(string()))],
+    replyTo: ['reply_to', optional(nullable(string()))],
+    id: ['id', optional(string())],
+    createdTs: ['created_ts', optional(number())],
+  },
+  'additionalProperties',
+  optional(unknown())
+);
